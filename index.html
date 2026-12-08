@@ -1396,6 +1396,10 @@ function exportsPageHTML(){return `${head("\u2b07\ufe0f Rapports & exports","T\u
 .ece-qbank-overlay{position:fixed;inset:0;background:rgba(58,36,21,.5);z-index:9998;display:none;backdrop-filter:blur(2px)}
 .ece-qbank{position:fixed;inset:3vh 4vw;background:linear-gradient(165deg,#fffdf8,#fdf4e3);border-radius:22px;z-index:9999;display:none;overflow:auto;box-shadow:0 24px 70px rgba(58,36,21,.35);padding:28px 32px;border:1px solid var(--peach)}
 .ece-qbank h2{font-family:'Playfair Display',Georgia,serif;color:var(--brown);margin:0 0 4px}
+.ece-qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.ece-qhead h2{flex:1}
+.ece-close{width:38px;height:38px;min-width:38px;border-radius:50%;background:#fff;border:1px solid var(--peach);color:var(--brown);font-size:17px;font-weight:700;padding:0;line-height:1;display:flex;align-items:center;justify-content:center}
+.ece-close:hover{background:var(--red);border-color:var(--red);color:#fff}
 .ece-qbank .qbsub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
 .ece-qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .ece-qgrid select,.ece-qgrid input,.ece-qbank textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-family:inherit;color:var(--text)}
@@ -1423,7 +1427,7 @@ function exportsPageHTML(){return `${head("\u2b07\ufe0f Rapports & exports","T\u
 </style>
 <div id="eceQBankOverlay" class="ece-qbank-overlay" onclick="closeQuestionBank()"></div>
 <section id="eceQuestionBank" class="ece-qbank" aria-label="Banque de questions">
-  <h2>📝 Banque de questions — Plateforme SISSI</h2>
+  <div class="ece-qhead"><h2>📝 Banque de questions — Plateforme SISSI</h2><button class="ece-close" onclick="closeQuestionBank()" title="Fermer la banque de questions" aria-label="Fermer">✕</button></div>
   <p class="qbsub">Créez, modifiez ou supprimez les questions de chaque module. Cochez la bonne réponse, choisissez la difficulté : tout est enregistré automatiquement dans le navigateur.</p>
   <div class="ece-qgrid">
     <select id="qbTraining"></select>

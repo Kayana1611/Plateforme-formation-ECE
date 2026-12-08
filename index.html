@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.16</title>
+<title>Plateforme SISSI — V2.17</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -176,7 +176,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.16.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.17.</p>
   </div>
  </div>
 </div>
@@ -404,7 +404,7 @@ function buildNav(){
  : session.role==="trainer"
  ? common.concat([["learners","\ud83d\udc65 Mes apprenants"],["corrections","\ud83d\udcbb Exercices \u00e0 corriger"],["results","\ud83d\udcdd Tests & r\u00e9sultats"],["contentedit","\u270f\ufe0f \u00c9dition contenus"],["questionbank","\ud83d\udcdd Banque de questions"],["messages","\ud83d\udcac Messages"]])
  : session.role==="admin"
- ? common.concat([["users","\ud83d\udc65 Utilisateurs"],["catalog","\ud83d\udcda Catalogue"],["testsadmin","\ud83d\udcdd Tests & \u00e9valuations"],["contentedit","\u270f\ufe0f \u00c9dition contenus"],["questionbank","\ud83d\udcdd Banque de questions"],["payments","\ud83d\udcb3 Inscriptions & paiements"],["stats","\ud83d\udcca Statistiques"],["security","\ud83d\udd10 S\u00e9curit\u00e9"]])
+ ? common.concat([["users","\ud83d\udc65 Utilisateurs"],["catalog","\ud83d\udcda Catalogue"],["testsadmin","\ud83d\udcdd Tests & \u00e9valuations"],["contentedit","\u270f\ufe0f \u00c9dition contenus"],["questionbank","\ud83d\udcdd Banque de questions"],["payments","\ud83d\udcb3 Inscriptions & paiements"],["stats","\ud83d\udcca Statistiques"],["exports","\u2b07\ufe0f Rapports & exports"],["security","\ud83d\udd10 S\u00e9curit\u00e9"]])
  : common.concat([["learners","\ud83d\udc65 Suivi des apprenants"],["pilotage","\ud83d\udcca Pilotage global"],["stats","\ud83d\udcc8 Statistiques"],["formations","\ud83d\udcda Activit\u00e9 des formations"],["exports","\u2b07\ufe0f Rapports & exports"]]);
  arr.push(["logout","🚪 Déconnexion"]);
  document.getElementById("nav").innerHTML=arr.map(x=>`<button class="${x[0]===page?'active':''}" onclick="${x[0]==='logout'?'logout()':x[0]==='questionbank'?'openQuestionBank()':`show('${x[0]}')`}">${x[1]}</button>`).join("");
@@ -1200,8 +1200,8 @@ function renderContentEditor(c){
   <label>Corrig\u00e9</label><textarea id="ceExCorrection" class="input" rows="3">${esc(ex.correction)}</textarea>
   <label>Crit\u00e8res d'\u00e9valuation (un par ligne)</label><textarea id="ceExCriteria" class="input" rows="4">${esc((ex.criteria||[]).join("\n"))}</textarea>
   <div style="margin-top:12px"><button class="btn" onclick="saveExerciseOverride()">\ud83d\udcbe Enregistrer l'exercice et le corrig\u00e9</button></div></div>
- <div class="card" style="margin-top:16px"><h3>\U0001F9E9 Exercices multiples du module ${n} (2 ou 3 par validation)</h3>
-  ${elList?elList.map((d,i)=>`<div style="border:1px solid var(--peach);border-radius:12px;padding:12px;margin-top:10px"><b>Exercice ${i+1}</b><label>Titre</label><input id="elTitle_${i}" class="input" value="${esc(d.title||'')}"><label>Consigne (\u00e9nonc\u00e9)</label><textarea id="elBrief_${i}" class="input" rows="2">${esc(d.brief||'')}</textarea><label>Corrig\u00e9</label><textarea id="elCorr_${i}" class="input" rows="2">${esc(d.correction||'')}</textarea><label>Crit\u00e8res d'\u00e9valuation (un par ligne)</label><textarea id="elCrit_${i}" class="input" rows="2">${esc((d.criteria||[]).join("\n"))}</textarea><div style="margin-top:8px"><button class="btn" onclick="elSave(${i})">\ud83d\udcbe Enregistrer</button> <button class="btn secondary" onclick="elDel(${i})">\U0001F5D1 Supprimer</button></div></div>`).join('')+'<div style="margin-top:10px">'+(elList.length<3?`<button class="btn" onclick="elAdd()">\u2795 Ajouter un exercice (${elList.length}/3)</button>`:'<span class="badge ok">3 exercices \u2014 maximum atteint</span>')+' <button class="btn secondary" onclick="elReset()">\u21a9 Revenir \u00e0 l\u2019exercice unique</button></div>':`<p class="muted">Actuellement : 1 exercice par module (\u00e9dit\u00e9 ci-dessus). Activez les exercices multiples pour proposer 2 ou 3 exercices \u00e0 r\u00e9aliser avant la validation du module. Les apprenants devront r\u00e9aliser chaque exercice pour d\u00e9bloquer le questionnaire.</p><button class="btn" onclick="elInitMulti()">\U0001F9E9 Activer plusieurs exercices pour ce module</button>`}
+ <div class="card" style="margin-top:16px"><h3>🧩 Exercices multiples du module ${n} (2 ou 3 par validation)</h3>
+  ${elList?elList.map((d,i)=>`<div style="border:1px solid var(--peach);border-radius:12px;padding:12px;margin-top:10px"><b>Exercice ${i+1}</b><label>Titre</label><input id="elTitle_${i}" class="input" value="${esc(d.title||'')}"><label>Consigne (\u00e9nonc\u00e9)</label><textarea id="elBrief_${i}" class="input" rows="2">${esc(d.brief||'')}</textarea><label>Corrig\u00e9</label><textarea id="elCorr_${i}" class="input" rows="2">${esc(d.correction||'')}</textarea><label>Crit\u00e8res d'\u00e9valuation (un par ligne)</label><textarea id="elCrit_${i}" class="input" rows="2">${esc((d.criteria||[]).join("\n"))}</textarea><div style="margin-top:8px"><button class="btn" onclick="elSave(${i})">\ud83d\udcbe Enregistrer</button> <button class="btn secondary" onclick="elDel(${i})">🗑 Supprimer</button></div></div>`).join('')+'<div style="margin-top:10px">'+(elList.length<3?`<button class="btn" onclick="elAdd()">\u2795 Ajouter un exercice (${elList.length}/3)</button>`:'<span class="badge ok">3 exercices \u2014 maximum atteint</span>')+' <button class="btn secondary" onclick="elReset()">\u21a9 Revenir \u00e0 l\u2019exercice unique</button></div>':`<p class="muted">Actuellement : 1 exercice par module (\u00e9dit\u00e9 ci-dessus). Activez les exercices multiples pour proposer 2 ou 3 exercices \u00e0 r\u00e9aliser avant la validation du module. Les apprenants devront r\u00e9aliser chaque exercice pour d\u00e9bloquer le questionnaire.</p><button class="btn" onclick="elInitMulti()">🧩 Activer plusieurs exercices pour ce module</button>`}
   </div>
  <div class="card" style="margin-top:16px"><h3>\ud83d\udcdd Questionnaire du module</h3><p class="muted">Les questions sont g\u00e9r\u00e9es dans la banque de questions : cr\u00e9ez, modifiez ou supprimez chaque question et sa bonne r\u00e9ponse.</p><button class="btn" onclick="openQuestionBank()">\ud83d\udcdd Ouvrir la banque de questions</button></div>`;
 }
@@ -1302,7 +1302,7 @@ function renderTrainer(c){
   const best=tot?Math.max(...atts.map(a=>a.score)):0;
   const buckets=[[90,100],[70,89],[50,69],[0,49]].map(b=>({lo:b[0],hi:b[1],n:atts.filter(a=>a.score>=b[0]&&a.score<=b[1]).length}));
   const byT={}; atts.forEach(a=>{const k=a.trainingName||'Word Débutant';(byT[k]=byT[k]||[]).push(a);});
-  c.innerHTML=`${head('📊 Tests & résultats','Analyse des résultats des apprenants suivis')}
+  c.innerHTML=`${head('📊 Tests & résultats','Analyse des résultats des apprenants suivis')}<div style="margin-bottom:15px"><button class="btn secondary" onclick="exportResultsCSV()">⬇️ Exporter les résultats (CSV)</button></div>
   <div class="grid g4">
    <div class="card"><div class="muted">Tentatives</div><div class="kpi">${tot}</div><span class="badge doing">Tous tests</span></div>
    <div class="card"><div class="muted">Taux de réussite</div><div class="kpi">${passPct}%</div><div class="progress"><div class="bar green" style="width:${passPct}%"></div></div></div>
@@ -1359,6 +1359,7 @@ function renderAdmin(c){
  else if(page==="payments") c.innerHTML=`${head("💳 Inscriptions & paiements","Gestion en ligne et manuelle")}<div class="grid g3"><div class="card"><h3>Inscriptions</h3><div class="kpi">18</div><p class="muted">12 actives · 6 terminées</p></div><div class="card"><h3>Paiements</h3><div class="kpi">4 860 €</div><p class="muted">Mois en cours</p></div><div class="card"><h3>À traiter</h3><div class="kpi">3</div><button class="btn secondary">Voir</button></div></div>`;
  else if(page==="stats") c.innerHTML=`${head("📊 Statistiques","Pilotage pédagogique et administratif")}<div class="grid g3"><div class="card"><h3>Taux de réussite</h3><div class="kpi">82%</div><div class="progress"><div class="bar green" style="width:82%"></div></div></div><div class="card"><h3>Progression moyenne</h3><div class="kpi">64%</div><div class="progress"><div class="bar" style="width:64%"></div></div></div><div class="card"><h3>Formations actives</h3><div class="kpi">18</div></div></div>`;
  else if(page==="contentedit") renderContentEditor(c);
+ else if(page==="exports") c.innerHTML=exportsPageHTML();
  else c.innerHTML=`${head("🔐 Sécurité","Contrôles et journalisation")}<div class="card"><p>✓ Contrôle des rôles côté application</p><p>✓ Sessions et déconnexion</p><p>✓ Historique des actions pédagogiques</p><p>○ 2FA administrateur — à connecter au backend</p><p>○ Journal serveur — à connecter au backend</p></div>`;
 }
 function openUser(){showModal("<h2>Ajouter un utilisateur</h2><input class='input' placeholder='Nom'><input class='input' placeholder='Email'><select class='input'><option>Apprenant</option><option>Formateur</option></select><button class='btn' onclick='closeModal();toast(\"Utilisateur créé en démo\")'>Créer</button>")}
@@ -1370,43 +1371,76 @@ function renderManager(c){
  else if(page==="pilotage") c.innerHTML=`${head("📊 Pilotage","Indicateurs clés de la plateforme")}<div class="grid g3"><div class="card"><h3>Progression moyenne</h3><div class="kpi">64%</div></div><div class="card"><h3>Score moyen</h3><div class="kpi">81%</div></div><div class="card"><h3>Abandons</h3><div class="kpi">4%</div></div></div>`;
  else if(page==="stats") c.innerHTML=`${head("📈 Statistiques","Analyse par formation")}<div class="card"><table class="table"><tr><th>Formation</th><th>Inscrits</th><th>Progression</th><th>Réussite</th></tr><tr><td>Word</td><td>9</td><td>68%</td><td>86%</td></tr><tr><td>Excel</td><td>6</td><td>59%</td><td>79%</td></tr><tr><td>IA</td><td>3</td><td>72%</td><td>90%</td></tr></table></div>`;
  else if(page==="formations") c.innerHTML=`${head("📚 Formations","Vue catalogue et activité")}<div class="list">${db.trainings.map(t=>`<div class="listrow"><div class="grow"><b>${brandBadge(t.name)}${t.name}</b><div class="muted">${t.modules.length} modules · seuil ${t.threshold}%</div></div><span class="badge ok">Active</span></div>`).join("")}</div>`;
- else c.innerHTML=`${head("⬇️ Exports","Données de pilotage")}<div class="card"><p>Les exports CSV/Excel seront générés depuis les données de production.</p><button class="btn" onclick="downloadJSON()">Exporter les données de démo</button></div>`;
+ else c.innerHTML=exportsPageHTML();
 }
 function downloadJSON(){let b=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sissi-formation-demo.json";a.click();URL.revokeObjectURL(a.href);toast("Export téléchargé")}
+function downloadFile(name,content,mime){const b=new Blob([content],{type:mime}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href);toast("Export t\u00e9l\u00e9charg\u00e9 \u2713")}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function csvRows(rows){return '\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n')}
+function exportResultsCSV(){
+ const rows=[["Apprenant","Email","Date","Formation","Module","Score (%)","Statut"]];
+ db.attempts.forEach(a=>{const u=db.users.find(x=>x.id===a.userId);rows.push([u?displayName(u):'Apprenant inconnu',u?(u.email||''):'',parseResultDate(a.date),a.trainingName||'',moduleLabel(a.trainingName||'Word D\u00e9butant',a.module),a.score,a.status==='passed'?'Valid\u00e9':'\u00c0 revoir']);});
+ downloadFile('sissi-resultats-tests.csv',csvRows(rows),'text/csv;charset=utf-8');
+}
+function exportLearnersCSV(){
+ const rows=[["Apprenant","Email","Formation","Modules valid\u00e9s","Modules total","Progression (%)","Statut"]];
+ allLearners().forEach(u=>{(u.purchasedTrainings||[u.training]).forEach(name=>{const t=db.trainings.find(x=>x.name===name);if(!t)return;const done=t.modules.filter((m,i)=>isModuleValidated(u,name,i+1)).length;const pct=Math.round(done/t.modules.length*100);rows.push([displayName(u),u.email||'',name,done,t.modules.length,pct,pct===100?'Valid\u00e9e':done?'En cours':'\u00c0 commencer']);});});
+ downloadFile('sissi-progression-apprenants.csv',csvRows(rows),'text/csv;charset=utf-8');
+}
+function exportsPageHTML(){return `${head("\u2b07\ufe0f Rapports & exports","T\u00e9l\u00e9chargez vos donn\u00e9es au format CSV, ouvrable directement dans Excel")}<div class="grid g3"><div class="card"><h3>\ud83d\udcca R\u00e9sultats des tests</h3><p class="muted">Toutes les tentatives : apprenant, date, formation, module, score et statut.</p><button class="btn" onclick="exportResultsCSV()">\u2b07\ufe0f Exporter les r\u00e9sultats (CSV)</button></div><div class="card"><h3>\ud83d\udc65 Progression des apprenants</h3><p class="muted">Modules valid\u00e9s et pourcentage de progression, apprenant par apprenant et par formation.</p><button class="btn" onclick="exportLearnersCSV()">\u2b07\ufe0f Exporter la progression (CSV)</button></div><div class="card"><h3>\ud83d\udce6 Sauvegarde compl\u00e8te</h3><p class="muted">Toutes les donn\u00e9es de la plateforme au format JSON (sauvegarde et restauration).</p><button class="btn secondary" onclick="downloadJSON()">\u2b07\ufe0f Exporter la sauvegarde (JSON)</button></div></div>`}
 // Aucun rendu applicatif avant connexion : on reste sur l'écran de connexion.
 </script>
 
 <!-- Banque de questions administrable -->
 <style>
-.ece-qbank-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9998;display:none}
-.ece-qbank{position:fixed;inset:4vh 5vw;background:#fff;border-radius:18px;z-index:9999;display:none;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:24px}
-.ece-qbank h2{margin-top:0}.ece-qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.ece-qgrid select,.ece-qgrid input,.ece-qbank textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #ddd;border-radius:8px}
-.ece-qbank .qrow{border:1px solid #e5e5e5;border-radius:12px;padding:14px;margin:10px 0;background:#fafafa}
+.ece-qbank-overlay{position:fixed;inset:0;background:rgba(58,36,21,.5);z-index:9998;display:none;backdrop-filter:blur(2px)}
+.ece-qbank{position:fixed;inset:3vh 4vw;background:linear-gradient(165deg,#fffdf8,#fdf4e3);border-radius:22px;z-index:9999;display:none;overflow:auto;box-shadow:0 24px 70px rgba(58,36,21,.35);padding:28px 32px;border:1px solid var(--peach)}
+.ece-qbank h2{font-family:'Playfair Display',Georgia,serif;color:var(--brown);margin:0 0 4px}
+.ece-qbank .qbsub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.ece-qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.ece-qgrid select,.ece-qgrid input,.ece-qbank textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-family:inherit;color:var(--text)}
+.ece-qgrid select:focus,.ece-qgrid input:focus,.ece-qbank textarea:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+.ece-qbank .qrow{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:10px 0;background:#fffdf6;box-shadow:0 1px 4px rgba(136,40,16,.06)}
+.ece-qrow-top{display:flex;align-items:flex-start;gap:10px}
+.ece-qrow-top strong{flex:1;font-size:14.5px}
+.ece-qbadge{background:linear-gradient(90deg,#fdf3e0,#fbe8cd);color:var(--brown);font-size:11px;padding:3px 10px;border-radius:999px;white-space:nowrap;font-weight:600}
+.ece-answers{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.ece-ans{font-size:13px}
+.ece-ans.ok{color:var(--green);font-weight:600}
 .ece-qbank .qactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.ece-qbank button{padding:8px 12px;border:0;border-radius:8px;cursor:pointer}
-.ece-qbank .primary{background:#2f7d32;color:#fff}.ece-qbank .danger{background:#b42318;color:#fff}
-@media(max-width:900px){.ece-qgrid{grid-template-columns:1fr 1fr}}
+.ece-qbank button{padding:9px 16px;border:0;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600;font-size:13.5px}
+.ece-qbank .primary{background:linear-gradient(135deg,var(--orange),var(--amber));color:#fff}
+.ece-qbank .danger{background:var(--red);color:#fff}
+.ece-qbank .ghost{background:#fff;border:1px solid var(--peach);color:var(--brown)}
+.ece-count{color:var(--muted);font-size:12.5px;margin:6px 0 2px}
+.ece-editor{border:2px solid var(--orange);border-radius:16px;padding:18px;margin-top:14px;background:#fff}
+.ece-editor h3{margin:0 0 12px;font-family:'Playfair Display',Georgia,serif;color:var(--brown)}
+.ece-editor label{display:block;margin:10px 0 4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.ece-ansrow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.ece-ansrow input[type=radio]{accent-color:var(--orange);width:18px;height:18px}
+.ece-ansrow input[type=text]{flex:1}
+@media(max-width:900px){.ece-qgrid{grid-template-columns:1fr 1fr}.ece-answers{grid-template-columns:1fr}}
 </style>
 <div id="eceQBankOverlay" class="ece-qbank-overlay" onclick="closeQuestionBank()"></div>
 <section id="eceQuestionBank" class="ece-qbank" aria-label="Banque de questions">
   <h2>📝 Banque de questions — Plateforme SISSI</h2>
-  <p>Ajoutez, modifiez ou supprimez les questions et leurs réponses directement depuis l'administration.</p>
+  <p class="qbsub">Créez, modifiez ou supprimez les questions de chaque module. Cochez la bonne réponse, choisissez la difficulté : tout est enregistré automatiquement dans le navigateur.</p>
   <div class="ece-qgrid">
     <select id="qbTraining"></select>
     <select id="qbModule"></select>
-    <select id="qbDifficulty"><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select>
-    <input id="qbSearch" placeholder="Rechercher une question…">
+    <select id="qbDifficulty"><option>Toutes difficultés</option><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select>
+    <input id="qbSearch" placeholder="🔍 Rechercher une question…">
   </div>
   <div class="qactions">
     <button class="primary" onclick="newQuestion()">＋ Nouvelle question</button>
-    <button onclick="closeQuestionBank()">Fermer</button>
+    <button class="ghost" onclick="closeQuestionBank()">Fermer</button>
   </div>
+  <div id="qbEditor"></div>
+  <div class="ece-count" id="qbCount"></div>
   <div id="qbList"></div>
 </section>
 <script>
 (function(){
-  const KEY='ece_question_bank_v1';
   const trainings={
     "Word Débutant":["Découvrir l’environnement Word","Saisir et organiser le texte","Mettre en forme le texte","Imprimer un document simple"],
     "Word Intermédiaire":["Insertions et illustrations","Maîtriser les tableaux","Tabulations et organisation avancée","Mise en page et finitions"],
@@ -1421,57 +1455,85 @@ function downloadJSON(){let b=new Blob([JSON.stringify(db,null,2)],{type:"applic
   const seed=[
     {id:"q-demo-1",training:"Word Débutant",module:0,difficulty:"Débutant",question:"Quel raccourci permet d’enregistrer un document ?",answers:["Ctrl + S","Ctrl + P","Ctrl + N","Ctrl + F"],correct:0}
   ];
+    const KEY='ece_question_bank_v1';
   let bank=JSON.parse(localStorage.getItem(KEY)||"null")||seed;
   localStorage.setItem(KEY,JSON.stringify(bank));
   window.eceQuestionBank=bank;
-
+  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function fillTrainings(){
-    const s=document.getElementById('qbTraining'); if(!s)return;
-    s.innerHTML=Object.keys(trainings).map(t=>`<option>${t}</option>`).join('');
-    s.onchange=fillModules; fillModules();
+    const sel=document.getElementById('qbTraining'); if(!sel)return;
+    sel.innerHTML=Object.keys(trainings).map(t=>`<option>${t}</option>`).join('');
+    sel.onchange=fillModules; fillModules();
   }
   function fillModules(){
-    const t=document.getElementById('qbTraining').value, s=document.getElementById('qbModule');
-    s.innerHTML=(trainings[t]||[]).map((m,i)=>`<option value="${i}">Module ${i+1} — ${m}</option>`).join('');
+    const t=document.getElementById('qbTraining').value, sel=document.getElementById('qbModule');
+    sel.innerHTML=(trainings[t]||[]).map((m,i)=>`<option value="${i}">Module ${i+1} — ${m}</option>`).join('');
     render();
   }
   function filtered(){
-    const t=document.getElementById('qbTraining').value, m=+document.getElementById('qbModule').value;
+    const t=document.getElementById('qbTraining').value, mod=+document.getElementById('qbModule').value;
     const d=document.getElementById('qbDifficulty').value, q=(document.getElementById('qbSearch').value||'').toLowerCase();
-    return bank.filter(x=>x.training===t&&x.module===m&&(x.difficulty===d||!x.difficulty)&&x.question.toLowerCase().includes(q));
+    return bank.filter(x=>x.training===t&&x.module===mod&&(d==='Toutes difficultés'||x.difficulty===d)&&x.question.toLowerCase().includes(q));
   }
   function render(){
     const box=document.getElementById('qbList'); if(!box)return;
     const rows=filtered();
+    const cnt=document.getElementById('qbCount'); if(cnt)cnt.textContent=rows.length+' question(s) dans cette sélection';
     box.innerHTML=rows.length?rows.map(x=>`
       <div class="qrow" data-id="${x.id}">
-        <strong>${escapeHtml(x.question)}</strong>
-        <div>${x.answers.map((a,i)=>`<div>${i===x.correct?'✅':'○'} ${escapeHtml(a)}</div>`).join('')}</div>
+        <div class="ece-qrow-top"><strong>${esc(x.question)}</strong><span class="ece-qbadge">${esc(x.difficulty||'Débutant')}</span></div>
+        <div class="ece-answers">${x.answers.map((a,i)=>`<div class="ece-ans ${i===x.correct?'ok':''}">${i===x.correct?'✓':'○'} ${String.fromCharCode(65+i)}. ${esc(a)}</div>`).join('')}</div>
         <div class="qactions">
-          <button onclick="editQuestion('${x.id}')">✏️ Modifier</button>
+          <button class="ghost" onclick="editQuestion('${x.id}')">✏️ Modifier</button>
           <button class="danger" onclick="deleteQuestion('${x.id}')">🗑️ Supprimer</button>
         </div>
-      </div>`).join(''):'<p>Aucune question dans cette sélection.</p>';
+      </div>`).join(''):'<p class="ece-count">Aucune question dans cette sélection — cliquez sur « ＋ Nouvelle question » pour en créer une.</p>';
   }
-  function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function save(){localStorage.setItem(KEY,JSON.stringify(bank));window.eceQuestionBank=bank;render();}
   window.openQuestionBank=function(){
     document.getElementById('eceQBankOverlay').style.display='block';
-    document.getElementById('eceQuestionBank').style.display='block'; fillTrainings();
+    document.getElementById('eceQuestionBank').style.display='block';
+    const ed=document.getElementById('qbEditor'); if(ed)ed.innerHTML='';
+    fillTrainings();
   };
   window.closeQuestionBank=function(){document.getElementById('eceQBankOverlay').style.display='none';document.getElementById('eceQuestionBank').style.display='none';};
   window.newQuestion=function(){
-    const t=document.getElementById('qbTraining').value,m=+document.getElementById('qbModule').value;
-    const q={id:'q-'+Date.now(),training:t,module:m,difficulty:document.getElementById('qbDifficulty').value,question:"Nouvelle question",answers:["Réponse A","Réponse B","Réponse C","Réponse D"],correct:0};
+    const t=document.getElementById('qbTraining').value,mod=+document.getElementById('qbModule').value;
+    let diff=document.getElementById('qbDifficulty').value;
+    if(!diff||diff==='Toutes difficultés')diff='Débutant';
+    const q={id:'q-'+Date.now(),training:t,module:mod,difficulty:diff,question:'',answers:['','','',''],correct:0,_draft:true};
     bank.push(q); save(); editQuestion(q.id);
   };
   window.editQuestion=function(id){
     const x=bank.find(q=>q.id===id); if(!x)return;
-    const q=prompt("Question :",x.question); if(q===null)return; x.question=q;
-    x.answers=x.answers.map((a,i)=>{const v=prompt("Réponse "+String.fromCharCode(65+i)+" :",a); return v===null?a:v;});
-    const c=prompt("Numéro de la bonne réponse (1 à 4) :",String(x.correct+1));
-    if(c!==null&&/^[1-4]$/.test(c))x.correct=+c-1;
+    const box=document.getElementById('qbEditor'); if(!box)return;
+    box.innerHTML=`<div class="ece-editor"><h3>✏️ ${x.question?'Modifier la question':'Nouvelle question'}</h3>
+      <label>Énoncé de la question</label>
+      <textarea id="qeQuestion" rows="2" placeholder="Saisissez l'énoncé…">${esc(x.question)}</textarea>
+      <label>Réponses — cochez la bonne réponse</label>
+      ${x.answers.map((a,i)=>`<div class="ece-ansrow"><input type="radio" name="qeCorrect" value="${i}" ${i===x.correct?'checked':''}><input type="text" id="qeAnswer_${i}" value="${esc(a)}" placeholder="Réponse ${String.fromCharCode(65+i)}"></div>`).join('')}
+      <label>Difficulté</label>
+      <select id="qeDifficulty"><option${x.difficulty==='Débutant'?' selected':''}>Débutant</option><option${x.difficulty==='Intermédiaire'?' selected':''}>Intermédiaire</option><option${x.difficulty==='Avancé'?' selected':''}>Avancé</option></select>
+      <div class="qactions" style="margin-top:14px"><button class="primary" onclick="saveQuestionEdit('${x.id}')">💾 Enregistrer</button> <button class="ghost" onclick="cancelQuestionEdit()">Annuler</button></div></div>`;
+  };
+  window.saveQuestionEdit=function(id){
+    const x=bank.find(q=>q.id===id); if(!x)return;
+    const qt=(document.getElementById('qeQuestion')||{}).value;
+    if(!qt||!qt.trim()){alert("L'énoncé de la question est obligatoire.");return;}
+    x.question=qt.trim();
+    x.answers=[0,1,2,3].map(i=>{const el=document.getElementById('qeAnswer_'+i);return el&&el.value?el.value.trim():'';});
+    if(x.answers.some(a=>!a)){alert("Renseignez les 4 réponses.");return;}
+    const ck=document.querySelector('input[name="qeCorrect"]:checked');
+    x.correct=ck?+ck.value:0;
+    const de=document.getElementById('qeDifficulty'); if(de)x.difficulty=de.value;
+    delete x._draft;
     save();
+    const ed=document.getElementById('qbEditor'); if(ed)ed.innerHTML='';
+  };
+  window.cancelQuestionEdit=function(){
+    bank=bank.filter(q=>!(q._draft&&q.id));
+    save();
+    const ed=document.getElementById('qbEditor'); if(ed)ed.innerHTML='';
   };
   window.deleteQuestion=function(id){
     if(!confirm("Supprimer cette question ?"))return;

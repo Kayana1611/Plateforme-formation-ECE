@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.52</title>
+<title>Plateforme SISSI — V2.53</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit}
 .card h3 svg.stepico,.card h3 svg.brandico{vertical-align:-6px;margin-right:10px}
 h2 svg.brandico{vertical-align:-7px;margin-right:10px}
 .brandico{flex:none;margin-right:10px;vertical-align:-7px}
-/* V2.52 : design affine - logo agrandi, filigrane discret, touches dorées */
+/* V2.53 : design affine - logo agrandi, filigrane discret, touches dorées */
 .card{position:relative}
 .card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda6b8c,transparent);pointer-events:none}
 .modalbox{position:relative}
@@ -89,14 +89,14 @@ body{font-size:16px}
 .seclabel{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
 .ftitle{font-size:1.28em;font-weight:800;color:var(--brown)}
 b>span.ftitle,h2 span.ftitle,h3 span.ftitle{display:inline}
-/* V2.52 : en-tete de page formation - les deux parties de la ligne
+/* V2.53 : en-tete de page formation - les deux parties de la ligne
 "Ma formation - Excel Perfectionnement" ont exactement la meme taille
 d'ecriture (le span ftitle ne grossit plus a l'interieur d'un h2) */
 h2 span.ftitle{font-size:1em}
-/* V2.52 : mode sombre - reponses du test lisibles : la reponse selectionnee
+/* V2.53 : mode sombre - reponses du test lisibles : la reponse selectionnee
 garde son fond beige clair mais reprend une police foncee lisible */
 body.dark .option.selected{color:#4a2c12}
-/* V2.52 : page de connexion - grand logo en arriere-plan et decoupe en deux
+/* V2.53 : page de connexion - grand logo en arriere-plan et decoupe en deux
 panneaux pleine hauteur : marque opaque a gauche, formulaire en verre depoli
 legerement transparent a droite ; variantes mode sombre incluses */
 .login{padding:0}
@@ -111,6 +111,20 @@ body.dark .logchips span{background:#243040d9;border-color:#2c3a4d;color:#ffd98a
 .loginbox{width:min(480px,92vw);margin:auto;background:rgba(253,246,227,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #f0e2c6}
 body.dark .loginbox{background:rgba(19,26,38,.8);border-color:#2c3a4d}
 @media(max-width:900px){.loginwrap{grid-template-columns:1fr}.loginbrand{padding:42px 22px 30px;border-right:0;border-bottom:1px solid #f0e2c6}.loginbox{margin:34px auto 44px}body.dark .loginbrand{border-bottom-color:#2c3a4d}}
+/* V2.53 : page de connexion style photo - paysage alpin enneige (SVG inline)
+dans le panneau de marque, textes en clair lisibles par-dessus ; formulaire
+opaque papier a droite avec petit logo rond */
+.loginbrand{position:relative;overflow:hidden;color:#fff;background:#e0813a}
+.alps{position:absolute;inset:0;width:100%;height:100%;display:block}
+.brandscrim{position:absolute;inset:0;background:linear-gradient(180deg,#6d3a1626,#88281045 62%,#5c1e0a73)}
+body.dark .brandscrim{background:linear-gradient(180deg,#0f14205c,#0f1426a6)}
+.loginbrand .logo-login,.loginbrand h1,.loginbrand .tagline,.logchips{position:relative;z-index:2}
+.loginbrand h1,.loginbrand h1 span{background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:#fff;color:#fff;text-shadow:0 2px 16px #5c1e0ab3}
+.loginbrand .tagline{color:#fff6e6;text-shadow:0 1px 10px #5c1e0a99}
+.loginbox{width:min(480px,92vw);margin:auto;background:#fdf6e3;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid #f0e2c6}
+body.dark .loginbox{background:#1e2836;border-color:#2c3a4d}
+.minilogo{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:var(--logo) center/contain no-repeat #fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 8px 18px #00000038}
+body.dark .minilogo{box-shadow:0 0 0 3px #1e2836,0 0 0 5px #f0b429,0 8px 18px #00000059}
 .backnav{display:flex;gap:8px;align-items:center;margin-bottom:14px}
 .backnav .btn{background:#fffdf6;color:var(--brown);border:1.5px solid var(--border);box-shadow:none}
 .celebration{position:relative;overflow:hidden;border:2px solid var(--gold);background:linear-gradient(135deg,#fffaf0,#fff)}
@@ -200,7 +214,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.52 : mode sombre anthracite bleu nuit */
+/* V2.53 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#0f1420,#0b0e17 55%,#101623) fixed;color:#f2f6fb}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -234,7 +248,7 @@ body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
 .topflags{margin:0;gap:6px}
 .topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
-/* V2.52 : menu utilisateur (bulle d'initiales) */
+/* V2.53 : menu utilisateur (bulle d'initiales) */
 .usermenu{position:relative;display:inline-flex}
 .userdrop{position:absolute;right:0;top:calc(100% + 8px);background:#fdf6e3;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 14px 34px #00000026;min-width:210px;padding:8px;z-index:60;animation:fadeUp .18s ease both}
 .userdrop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
@@ -246,7 +260,7 @@ body.dark .userdrop{background:#1e2836;border-color:#2c3a4d}
 body.dark .userdrop button{color:#e9eef6}
 body.dark .userdrop button:hover{background:#223042}
 #avatarBtn{cursor:pointer;border:0;font-family:inherit;font-size:18px;padding:0}
-/* V2.52 : connexion lisible + drapeaux SVG + filigrane de connexion */
+/* V2.53 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -267,7 +281,7 @@ body.dark .userdrop button:hover{background:#223042}
 .modalbox .input{font-size:17px}
 .modalbox label{font-size:15px;font-weight:600}
 .modalbox .btn{font-size:16px}
-/* V2.52 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
+/* V2.53 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
 .content{padding:28px 28px 46px}
 .muted{line-height:1.55}
 .badge{letter-spacing:.2px}
@@ -285,7 +299,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .side::-webkit-scrollbar-thumb,.modalbox::-webkit-scrollbar-thumb{background:#e0813a38;border-radius:99px}
 .side::-webkit-scrollbar-track,.modalbox::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* V2.52 : cartes du tableau de bord homogenes + animations petillantes */
+/* V2.53 : cartes du tableau de bord homogenes + animations petillantes */
 .dash3>.card{display:flex;flex-direction:column}
 .dash3 .cardfoot{margin-top:auto;padding-top:14px}
 .btn{position:relative;overflow:hidden}
@@ -300,7 +314,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes heroText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .kpi{transition:transform .25s}
 .card:hover .kpi{transform:scale(1.04)}
-/* V2.52 : cloche de notifications dans la barre du haut */
+/* V2.53 : cloche de notifications dans la barre du haut */
 .notifbell{position:relative}
 #notifBtn{cursor:pointer;border:0;font-family:inherit;font-size:17px;padding:0}
 .notifbadge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--brown));color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #88281040}
@@ -315,7 +329,7 @@ body.dark .notifitem{color:#e9eef6}
 body.dark .notifitem:hover{background:#223042}
 body.dark .notifitem.unread{background:#f0b4291f}
 .notifitem .ndate{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-/* V2.52 : filigrane de fond - douces formes dans les tons du logo */
+/* V2.53 : filigrane de fond - douces formes dans les tons du logo */
 .bgshapes{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at 86% 10%,#ffda6b1f 0px,#ffda6b00 340px),radial-gradient(circle at 10% 92%,#e0813a17 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#ecc28d14 0px,#ecc28d00 300px);animation:bgdrift 36s ease-in-out infinite alternate}
 .bgshapes:before,.bgshapes:after{content:"";position:absolute;border-radius:50%}
 .bgshapes:before{width:420px;height:420px;right:-120px;top:-140px;border:1.5px solid #8828100d;box-shadow:0 0 0 60px #ffda6b0a}
@@ -323,7 +337,7 @@ body.dark .notifitem.unread{background:#f0b4291f}
 @keyframes bgdrift{from{background-position:0 0,0 0,0 0}to{background-position:-40px 24px,30px -20px,-20px -30px}}
 body.dark .bgshapes{background:radial-gradient(circle at 86% 10%,#f0b42914 0px,#f0b42900 340px),radial-gradient(circle at 10% 92%,#e0813a12 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#f0b4290e 0px,#f0b42900 300px)}
 body.dark .bgshapes:before,body.dark .bgshapes:after{border-color:#f0b42914}
-/* V2.52 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
+/* V2.53 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
 body.dark h1,body.dark h2,body.dark h3{background:linear-gradient(120deg,#ffd98a,#f0b429 55%,#e0813a);-webkit-background-clip:text;background-clip:text}
 body.dark .listrow{background:#243040;border-color:#2c3a4d;box-shadow:0 4px 14px #00000059}
 body.dark .kpi{color:#ffd98a}
@@ -335,12 +349,15 @@ body.dark .kpi{color:#ffd98a}
  <div class="loginbglogo" aria-hidden="true"></div>
  <div class="loginwrap">
   <div class="loginbrand">
+   <svg class="alps" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="alpsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset=".55" stop-color="#f0b429"/><stop offset="1" stop-color="#e0813a"/></linearGradient><linearGradient id="alpsNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a55a26"/><stop offset="1" stop-color="#6d3a16"/></linearGradient></defs><rect width="800" height="900" fill="url(#alpsSky)"/><circle cx="612" cy="180" r="95" fill="#fff8e1" opacity=".28"/><circle cx="612" cy="180" r="52" fill="#fffdf4" opacity=".92"/><polygon points="0,560 90,420 160,505 250,355 340,505 430,375 520,495 610,365 700,470 800,415 800,900 0,900" fill="#f2f6fb"/><polygon points="250,355 340,505 288,505" fill="#c9d6e6"/><polygon points="430,375 520,495 468,495" fill="#c9d6e6"/><polygon points="610,365 700,470 648,470" fill="#c9d6e6"/><polygon points="90,420 160,505 118,505" fill="#d7e1ee"/><rect y="470" width="800" height="130" fill="#fff" opacity=".14"/><polygon points="0,640 120,480 210,585 320,455 430,600 540,470 650,590 740,500 800,560 800,900 0,900" fill="#fbfdff"/><polygon points="320,455 430,600 366,600" fill="#d3dfeb"/><polygon points="540,470 650,590 588,590" fill="#d3dfeb"/><path d="M0,900 L0,760 Q140,700 260,730 Q420,770 540,720 Q670,675 800,720 L800,900 Z" fill="url(#alpsNear)"/></svg>
+   <div class="brandscrim" aria-hidden="true"></div>
    <div class="logo-login" role="img" aria-label="Logo SISSI"></div>
    <h1>Plateforme <span>SISSI</span></h1>
    <p class="tagline">Formations bureautique, numérique et IA</p>
    <div class="logchips"><span>📘 Word</span><span>📊 Excel</span><span>💻 DigComp</span><span>🎨 Canva</span><span>🤖 Découverte IA</span><span>🎯 TOSA</span></div>
   </div>
   <div class="loginbox">
+   <div class="minilogo" aria-hidden="true"></div>
    <h2>Connexion à votre espace</h2>
    <p class="muted lead">Accédez à vos formations, tests et ressources</p>
    <div class="langflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="FranÃ§ais" aria-label="FranÃ§ais"><svg width="34" height="23" viewBox="0 0 3 2" role="img" aria-label="Drapeau franÃ§ais"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"><svg width="34" height="23" viewBox="0 0 60 30" role="img" aria-label="Drapeau anglais"><clipPath id="uks"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uks)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button></div>
@@ -357,7 +374,7 @@ body.dark .kpi{color:#ffd98a}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.52.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.53.</p>
   </div>
  </div>
 </div>

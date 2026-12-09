@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.27</title>
+<title>Plateforme SISSI — V2.29</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -171,7 +171,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.27 : mode sombre anthracite bleu nuit */
+/* V2.29 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#10151f,#0b0f16 55%,#0f1520) fixed;color:#e9eef6}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -203,7 +203,9 @@ body.dark .avatar{background:#223042}
 .langflag.active{border-color:var(--orange);background:#fff4e6;box-shadow:0 0 0 3px #e8813a33}
 body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
-/* V2.27 : connexion lisible + drapeaux SVG + filigrane de connexion */
+.topflags{margin:0;gap:6px}
+.topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
+/* V2.29 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -252,14 +254,14 @@ body.dark .langflag.active{background:#223042}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.27.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.29.</p>
   </div>
  </div>
 </div>
 
 <div id="app" class="app hidden">
 <aside class="side"><div class="logo-side" role="img" aria-label="Logo SISSI"></div><div class="brand">Plateforme <span>SISSI</span></div><div id="nav" class="nav"></div></aside>
-<main class="main"><header class="top"><span id="roleLabel" class="muted"></span><select id="langSel" class="input" style="width:auto;padding:7px 10px;margin:0" onchange="setLang(this.value)"><option value="fr">🇫🇷 FR</option><option value="en">🇬🇧 EN</option></select><button id="darkBtn" class="btn secondary" style="padding:7px 12px" onclick="toggleDark()" title="Mode sombre / Dark mode">🌙</button><span>🔔</span><div class="avatar">S</div></header><div id="content" class="content"></div></main>
+<main class="main"><header class="top"><span id="roleLabel" class="muted"></span><div class="langflags topflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="Français" aria-label="Français"><svg width="26" height="18" viewBox="0 0 3 2" role="img" aria-label="Français"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"><svg width="26" height="18" viewBox="0 0 60 30" role="img" aria-label="English"><clipPath id="uksT"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uktT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uksT)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uktT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button></div><button id="darkBtn" class="btn secondary" style="padding:7px 12px" onclick="toggleDark()" title="Mode sombre / Dark mode">🌙</button><span>🔔</span><div class="avatar">S</div></header><div id="content" class="content"></div></main>
 </div>
 <div id="modal" class="modal hidden"><div id="modalbox" class="modalbox"></div></div><div id="toast" class="toast"></div>
 <div class="watermark" aria-hidden="true"></div>
@@ -505,6 +507,211 @@ function applyStaticI18N(){
  const su=lb.querySelector('.loginsignup'); if(su)su.innerHTML=T('Pas encore de compte ? ','No account yet? ')+'<a href="javascript:void(0)" onclick="openSignup()">'+T('S\u2019inscrire','Sign up')+'</a>';
  document.querySelectorAll('.langflag').forEach(f=>f.classList.toggle('active',f.dataset.lang===LANG));
 }
+
+const I18N_DICT={
+"🏆 Passeport de compétences":"🏆 Skills passport",
+"Mis à jour à partir des validations des modules":"Updated from module validations",
+"📄 Mes documents":"📄 My documents",
+"Attestations générées par la plateforme — imprimez ou enregistrez en PDF":"Certificates generated by the platform — print or save as PDF",
+"💬 Messagerie":"💬 Messaging",
+"Échangez avec votre formateur":"Chat with your trainer",
+"👤 Mon profil":"👤 My profile",
+"Informations et sécurité":"Information and security",
+"📊 Mes scores et ma progression":"📊 My scores and progress",
+"Historique, moyennes et évolution de vos résultats":"History, averages and progress of your results",
+"💻 Mes exercices":"💻 My exercises",
+"Les exercices pratiques doivent être réalisés avant le questionnaire de validation":"Practical exercises must be completed before the validation quiz",
+"🎯 Simulateur TOSA — Résultat":"🎯 TOSA simulator — Result",
+"Votre score sur 1000 points · échelle officielle TOSA":"Your score out of 1000 points · official TOSA scale",
+"🎯 Simulateur de test TOSA":"🎯 TOSA test simulator",
+"Entraîneur aux tests de positionnement TOSA : 15 questions, 15 minutes, score sur 1000":"TOSA placement test trainer: 15 questions, 15 minutes, score out of 1000",
+"📂 Mes ressources":"📂 My resources",
+"Supports pédagogiques et liens des sites partenaires":"Learning materials and partner site links",
+"✏️ Édition des contenus":"✏️ Content editing",
+"Modifiez les leçons (cours, mémo), les exercices et leurs corrigés, et les titres de modules":"Edit the lessons (course, memo), the exercises and their answer keys, and module titles",
+"👥 Utilisateurs":"👥 Users",
+"Créer, modifier et gérer les droits":"Create, edit and manage permissions",
+"📚 Catalogue":"📚 Catalog",
+"Formations disponibles":"Available trainings",
+"📝 Tests":"📝 Tests",
+"Paramétrage du moteur d’évaluation":"Assessment engine settings",
+"💳 Inscriptions & paiements":"💳 Enrolment & payments",
+"Gestion en ligne et manuelle":"Online and manual management",
+"📊 Statistiques":"📊 Statistics",
+"Pilotage pédagogique et administratif":"Academic and administrative oversight",
+"🔒 Sécurité":"🔒 Security",
+"Contrôles et journalisation":"Controls and logging",
+"📊 Pilotage":"📊 Overview",
+"Indicateurs clés de la plateforme":"Key platform indicators",
+"📈 Statistiques":"📈 Statistics",
+"Analyse par formation":"Analysis by training",
+"📚 Formations":"📚 Trainings",
+"Vue catalogue et activité":"Catalog view and activity",
+"⬇️ Rapports & exports":"⬇️ Reports & exports",
+"Téléchargez vos données au format CSV, ouvrable directement dans Excel":"Download your data as CSV, openable directly in Excel",
+"Continuer ma formation →":"Continue my training →",
+"Commencer le module →":"Start the module →",
+"Ouvrir le cours":"Open the lesson",
+"Ouvrir le mémo":"Open the memo",
+"Passer le test":"Take the test",
+"Voir mes scores":"View my scores",
+"Nouveau test":"New test",
+"Déposer mon exercice":"Submit my exercise",
+"✓ J’ai consulté le cours":"✓ I have read the lesson",
+"✓ J’ai réalisé cet exercice":"✓ I completed this exercise",
+"← Module précédent":"← Previous module",
+"Module suivant →":"Next module →",
+"Retour à la formation":"Back to training",
+"📄 Attestation":"📄 Certificate",
+"📅 Dates":"📅 Dates",
+"Ouvrir":"Open",
+"Accéder":"Access",
+"📤 Envoyer":"📤 Send",
+"💾 Enregistrer":"💾 Save",
+"Enregistrer":"Save",
+"Annuler":"Cancel",
+"Modifier":"Edit",
+"✏️ Modifier":"✏️ Edit",
+"🗑️ Supprimer":"🗑️ Delete",
+"+ Ajouter une ressource":"+ Add a resource",
+"+ Ajouter un lien partenaire":"+ Add a partner link",
+"+ Ajouter un apprenant":"+ Add a learner",
+"+ Ajouter un utilisateur":"+ Add a user",
+"＋ Nouvelle question":"＋ New question",
+"+ Nouvelle session":"+ New session",
+"⬇️ Exporter les résultats (CSV)":"⬇️ Export results (CSV)",
+"Retirer validation":"Remove validation",
+"↩ Retirer la correction":"↩ Remove the correction",
+"Revoir":"Review",
+"Répondre":"Answer",
+"Suivante →":"Next →",
+"← Page précédente":"← Previous page",
+"Réinitialiser":"Reset",
+"Créer mon compte":"Create my account",
+"🔑 Modifier mon mot de passe":"🔑 Change my password",
+"Modifier le seuil":"Change threshold",
+"Enregistrer les dates":"Save dates",
+"Enregistrer les droits":"Save permissions",
+"🔑 Mot de passe":"🔑 Password",
+"📊 Suivi":"📊 Tracking",
+"Démarrer":"Start",
+"Continuer":"Continue",
+"Fermer":"Close",
+"✓ Revoir le cours du module":"✓ Review the module lesson",
+"En cours":"In progress",
+"Accessible":"Accessible",
+"🔒 Verrouillée":"🔒 Locked",
+"✓ Formation validée":"✓ Training completed",
+"À commencer":"Not started",
+"Validée":"Completed",
+"Active":"Active",
+"Progression":"Progress",
+"Moyenne générale":"Overall average",
+"Modules validés":"Modules validated",
+"Tests réussis":"Tests passed",
+"Ma formation":"My training",
+"À faire":"To do",
+"Prochaine étape":"Next step",
+"Prochaines sessions":"Upcoming sessions",
+"Meilleur score":"Best score",
+"Apprenant":"Learner",
+"Apprenants":"Learners",
+"Formateur":"Trainer",
+"Formation":"Training",
+"Nom":"Name",
+"Rôle":"Role",
+"Statut":"Status",
+"Actions":"Actions",
+"Question":"Question",
+"Score":"Score",
+"Mois":"Months",
+"Corrigé":"Answer key",
+"Corrigés":"Answer keys",
+"Moyenne":"Average",
+"Temps passé":"Time spent",
+"Mot de passe oublié ?":"Forgot password?",
+"Se souvenir de moi":"Remember me",
+"Créer un compte apprenant":"Create a learner account",
+"Nom complet":"Full name",
+"Adresse e-mail":"Email address",
+"Formation souhaitée":"Desired training",
+"Votre adresse e-mail":"Your email address",
+"Nouveau mot de passe":"New password",
+"Confirmer le mot de passe":"Confirm password",
+"Bonne réponse":"Correct answer",
+"Mauvaise réponse":"Wrong answer",
+"Questions":"Questions",
+"Résultat":"Result",
+"Résultats":"Results",
+"Détail":"Details",
+"Historique des tests":"Test history",
+"Évolution de mes scores":"My score trends",
+"Bilan de compétences":"Skills summary",
+"Ma progression":"My progress",
+"Leçon":"Lesson",
+"Cours":"Course",
+"Mémo":"Memo",
+"Exercices du module":"Module exercises",
+"Exercice":"Exercise",
+"Exercices":"Exercises",
+"Ressources":"Resources",
+"Liens partenaires":"Partner links",
+"Sessions":"Sessions",
+"Calendrier":"Calendar",
+"Notifications":"Notifications",
+"Aucune notification":"No notifications",
+"Mes sessions":"My sessions"
+};
+const I18N_PARTIAL=[
+["module(s) validé(s)","module(s) validated"],
+["modules validés","modules validated"],
+["Temps passé :","Time spent:"],
+["temps passé","time spent"],
+["accès jusqu’au","access until"],
+["Activation :","Activation:"],
+["Fin :","End:"],
+["Seuil de validation","Pass threshold"],
+["Seuil : ","Threshold: "],
+["Seuil ","Threshold "],
+["seuil ","threshold "],
+["Bonne réponse :","Correct answer:"],
+["Votre réponse :","Your answer:"],
+["Explication :","Explanation:"],
+["la bonne réponse est","the correct answer is"],
+["Voici votre tableau de bord","Here is your dashboard"],
+["du jour sélectionné","of the selected day"],
+["Sessions du mois","Sessions of the month"],
+["Aucune session sur cette période.","No sessions in this period."],
+["Aucune formation attribuée.","No training assigned."],
+["sur 1000","out of 1000"],
+["passé le test","taken the test"],
+["Créer un compte apprenant","Create a learner account"],
+["Dates de formation","Training dates"],
+["Établies par votre formateur","Set by your trainer"],
+["lecture seule","read-only"],
+["Du ","From "],
+[" au "," to "]
+];
+function i18nRoots(){ const r=[document.getElementById('content')]; const m=document.querySelector('.modalbox'); if(m)r.push(m); return r.filter(Boolean); }
+function translateContent(){
+ if(LANG!=='en')return;
+ i18nRoots().forEach(root=>{
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+  const nodes=[]; let nd; while(nd=w.nextNode())nodes.push(nd);
+  nodes.forEach(t=>{
+   let s=t.nodeValue; if(!s||!s.trim())return;
+   const key=s.trim();
+   if(I18N_DICT[key]!==undefined){ t.nodeValue=s.replace(key,I18N_DICT[key]); return; }
+   let out=s, hit=false;
+   I18N_PARTIAL.forEach(p=>{ if(out.indexOf(p[0])>=0){ out=out.split(p[0]).join(p[1]); hit=true; } });
+   if(hit)t.nodeValue=out;
+  });
+ });
+ document.querySelectorAll('#content input[placeholder],.modalbox input[placeholder],.modalbox textarea[placeholder]').forEach(el=>{
+  const v=el.getAttribute('placeholder'); if(v&&I18N_DICT[v])el.setAttribute('placeholder',I18N_DICT[v]);
+ });
+}
+
 function applyI18N(){
  applyStaticI18N();
  const b=document.getElementById('darkBtn'); if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\ufe0f':'\ud83c\udf19';
@@ -518,6 +725,7 @@ function applyI18N(){
  c.querySelectorAll('.seclabel').forEach(el=>{const t=el.textContent.trim();if(secPairs[t])el.textContent=secPairs[t];});
  const btnPairs={'Continuer ma formation \u2192':'Continue my training \u2192','Commencer le module \u2192':'Start the module \u2192','Passer le test':'Take the test','Ouvrir le cours':'Open the lesson','Voir mes scores':'View my scores'};
  c.querySelectorAll('button').forEach(el=>{const t=el.textContent.trim();if(btnPairs[t])el.textContent=btnPairs[t];});
+ translateContent();
 }
 function buildNav(){
  let common=[["dashboard","🏠 Tableau de bord"]];
@@ -582,6 +790,11 @@ function trainerLearners(){ const t=currentUser(); return db.users.filter(u=>u.r
 function learnerAccessLabel(u,name){ const pct=progressForUserTraining(u,name); return pct>=100?"Formation validée":pct>0?"En cours":"Accessible"; }
 function isModuleValidated(u,name,moduleNo){ return !!u?.trainingStates?.[name]?.moduleState?.[String(moduleNo)]?.test && !db.validationInvalidations?.[u?.id]?.[name]?.[String(moduleNo)]; }
 function progressForUserTraining(u,name){ const t=db.trainings.find(x=>x.name===name); if(!t) return 0; return Math.round(t.modules.filter((m,i)=>isModuleValidated(u,name,i+1)).length/t.modules.length*100); }
+function learnerAccessDatesHTML(u){
+ const names=(u.purchasedTrainings||[]).filter(n=>ensureTrainingAccess(u,n));
+ if(!names.length)return '<p class="muted">Aucune formation attribu\u00e9e.</p>';
+ return '<div class="list" style="margin-top:8px">'+names.map(n=>{const a=ensureTrainingAccess(u,n),st=accessStatus(u,n);return `<div class="listrow"><div class="grow"><b>${n}</b><div class="muted">Du ${formatDateFR(a.startDate)} au ${formatDateFR(a.endDate)}</div></div><span class="badge ${st.className}">${st.label}</span></div>`;}).join('')+'</div>';
+}
 function toggleLearnerAccess(userId,name,checked){ const u=db.users.find(x=>x.id===userId); if(!u)return; normalizeLearner(u); if(checked){if(!u.purchasedTrainings.includes(name))u.purchasedTrainings.push(name); ensureTrainingAccess(u,name);} else {u.purchasedTrainings=u.purchasedTrainings.filter(x=>x!==name); if(u.trainingAccess)delete u.trainingAccess[name]; if(u.activeTraining===name)u.activeTraining=u.purchasedTrainings[0]||null;} save(); render(); toast(checked?`Accès ${name} accordé`:`Accès ${name} retiré`); }
 function openTrainingDates(userId,name){ const u=db.users.find(x=>x.id===userId); if(!u||!u.purchasedTrainings?.includes(name))return; const a=ensureTrainingAccess(u,name); const st=accessStatus(u,name); showModal(`<h2>📅 Dates d’accès — ${name}</h2><p class="muted">${displayName(u)} · statut actuel : <span class="badge ${st.className}">${st.label}</span></p><label>Date d’activation</label><input id="accessStart" class="input" type="date" value="${a.startDate||''}" autocomplete="off"><label>Date de fin</label><input id="accessEnd" class="input" type="date" value="${a.endDate||''}" autocomplete="off"><div style="margin-top:15px"><button class="btn" type="button" onclick="saveTrainingDates(${userId},${q(name)})">Enregistrer les dates</button> <button class="btn secondary" type="button" onclick="closeModal()">Annuler</button></div>`); }
 function saveTrainingDates(userId,name){ const u=db.users.find(x=>x.id===userId); if(!u||!u.purchasedTrainings?.includes(name)){toast('Cette formation n’est plus attribuée.');return;} const start=document.getElementById('accessStart')?.value||'', end=document.getElementById('accessEnd')?.value||''; if(!start||!end){toast('Sélectionnez les deux dates.');return;} if(end<start){toast('La date de fin doit être postérieure ou égale à la date d’activation.');return;} normalizeLearner(u); u.trainingAccess=u.trainingAccess||{}; u.trainingAccess[name]={startDate:start,endDate:end}; save(); closeModal(); render(); toast('Dates d’accès enregistrées ✓'); }
@@ -756,6 +969,7 @@ function renderLearner(c){
   const nx=moduleIndex();
   const accEnd=(typeof ensureTrainingAccess==='function')?ensureTrainingAccess(currentUser(),t.name):null;
   const endAccess=(accEnd&&accEnd.endDate)?formatDateFR(accEnd.endDate):(currentUser().expiryDate||"18/02/2027");
+  const startAccess=(accEnd&&accEnd.startDate)?formatDateFR(accEnd.startDate):null;
   const todoTest=t.modules.findIndex((m,i)=>{const s3=ms?.[String(i+1)];return s3?.unlocked&&s3?.course&&!s3?.test});
   const todoEx=t.modules.findIndex((m,i)=>{const s3=ms?.[String(i+1)];return s3?.test&&!s3?.exercise});
   const todoCourse=(todoTest<0&&todoEx<0)?t.modules.findIndex((m,i)=>{const s3=ms?.[String(i+1)];return s3?.unlocked&&!s3?.course}):-1;
@@ -767,7 +981,7 @@ function renderLearner(c){
   c.innerHTML=`
   <div class="hero"><div><h1>Bonjour ${currentUser().firstName||"Sissi"} \ud83d\udc4b</h1><div class="muted">${t.name} \u00b7 parcours personnalis\u00e9 \u00b7 acc\u00e8s jusqu'au ${endAccess}</div></div><button class="btn light" onclick="show('formation')">Continuer ma formation \u2192</button></div>
 <div class="grid g3">
-   <div class="card"><div class="seclabel">Ma formation</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3><div class="row"><b class="grow">Progression</b><b>${progress()}%</b></div><div class="progress" style="margin-top:8px"><div class="bar" style="width:${progress()}%"></div></div><p class="muted" style="margin:10px 0 0">${validated} / ${nb} module(s) valid\u00e9(s) \u00b7 acc\u00e8s jusqu'au ${endAccess} \u00b7 \u23f1\ufe0f Temps pass\u00e9 : ${fmtDuration(trainingTime(t.name))}</p><button class="btn" style="margin-top:12px" onclick="show('formation')">Continuer ma formation \u2192</button></div>
+   <div class="card"><div class="seclabel">Ma formation</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3><div class="row"><b class="grow">Progression</b><b>${progress()}%</b></div><div class="progress" style="margin-top:8px"><div class="bar" style="width:${progress()}%"></div></div><p class="muted" style="margin:10px 0 0">${validated} / ${nb} module(s) valid\u00e9(s) \u00b7 ${startAccess?`Du ${startAccess} au ${endAccess}`:`Acc\u00e8s jusqu'au ${endAccess}`} \u00b7 \u23f1\ufe0f Temps pass\u00e9 : ${fmtDuration(trainingTime(t.name))}</p><button class="btn" style="margin-top:12px" onclick="show('formation')">Continuer ma formation \u2192</button></div>
    <div class="card"><div class="seclabel">\u00c0 faire</div>${todoHTML}<p class="muted" style="margin:12px 0 0">\ud83d\udd14 ${db.notifications.filter(n=>n.userId===1&&!n.read).length} notification(s) non lue(s) \u00b7 <a href="javascript:void(0)" onclick="markNotifications()">tout marquer comme lues</a></p></div>
    <div class="card"><div class="seclabel">Prochaine \u00e9tape</div><p><b>Module ${nx+1} \u2014 ${t.modules[nx][0]}</b><br><span class="muted">${ms?.[String(nx+1)]?.test?"R\u00e9aliser l'exercice d\u00e9bloqu\u00e9.":"Consulter le cours puis valider le test du module."}</span></p><button class="btn" onclick="show('formation')">Commencer le module \u2192</button></div>
   </div>
@@ -790,7 +1004,9 @@ function renderLearner(c){
    const previousDone=previous?progressForTraining(previous)===100:true;
    const accessible=idx===0||previousDone;
    const module1Score=bestScoreForModule(name,1);
-   return `<div class="listrow" style="display:block"><div class="row"><div class="grow"><b>${brandBadge(name)}<span class="ftitle">${name}</span></b>${isCurrent?' <span class="badge doing">En cours</span>':''}<div class="muted">${done} / ${t?t.modules.length:0} module(s) validé(s) · ${pct}%</div></div><span class="badge ${pct===100?'ok':accessible?'doing':'lock'}">${pct===100?'✓ Formation validée':accessible?'Accessible':'🔒 Verrouillée'}</span>${pct===100?`<button class="btn secondary" onclick="openAttestation(${session.userId},${q(name)})">📄 Attestation</button>`:''}<button class="btn ${isCurrent?'':'secondary'}" ${accessible?'':'disabled'} onclick="setActiveTraining('${name.replace(/'/g,"\'")}')">${isCurrent?'Ouvrir':'Accéder'}</button></div><div class="progress" style="margin-top:10px"><div class="bar ${pct===100?'green':''}" style="width:${pct}%"></div></div>${module1Score?`<div class="muted" style="margin-top:8px">Module 1 : <b>${module1Score}%</b> · Test validé ✓</div>`:''}</div>`;
+   const accL=(typeof ensureTrainingAccess==='function')?ensureTrainingAccess(currentUser(),name):{};
+   const stL=(typeof accessStatus==='function')?accessStatus(currentUser(),name):{label:'',className:''};
+   return `<div class="listrow" style="display:block"><div class="row"><div class="grow"><b>${brandBadge(name)}<span class="ftitle">${name}</span></b>${isCurrent?' <span class="badge doing">En cours</span>':''}<div class="muted">${done} / ${t?t.modules.length:0} module(s) validé(s) · ${pct}%</div></div><span class="badge ${pct===100?'ok':accessible?'doing':'lock'}">${pct===100?'✓ Formation validée':accessible?'Accessible':'🔒 Verrouillée'}</span>${pct===100?`<button class="btn secondary" onclick="openAttestation(${session.userId},${q(name)})">📄 Attestation</button>`:''}<button class="btn ${isCurrent?'':'secondary'}" ${accessible?'':'disabled'} onclick="setActiveTraining('${name.replace(/'/g,"\'")}')">${isCurrent?'Ouvrir':'Accéder'}</button></div><div class="progress" style="margin-top:10px"><div class="bar ${pct===100?'green':''}" style="width:${pct}%"></div></div><div class="muted" style="margin-top:6px">📅 Du ${formatDateFR(accL.startDate)} au ${formatDateFR(accL.endDate)} \u00b7 ${stL.label}</div>${module1Score?`<div class="muted" style="margin-top:8px">Module 1 : <b>${module1Score}%</b> · Test validé ✓</div>`:''}</div>`;
  }).join('')}</div>
  <p class="muted" style="margin:10px 0 0">Le niveau suivant devient accessible automatiquement lorsque tous les modules du niveau actuel sont validés.</p></div>;`;
  }
@@ -813,7 +1029,7 @@ function renderLearner(c){
  else if(page==="resources") renderResources(c);
  else if(page==="documents"){ const bought=purchasedTrainings(); c.innerHTML=`${head("📄 Mes documents","Attestations générées par la plateforme — imprimez ou enregistrez en PDF")}<div class="list">${bought.map(name=>{const t=db.trainings.find(x=>x.name===name);const done=validatedModulesForTraining(name);const pct=progressForTraining(name);return `<div class="listrow"><div class="grow"><b>${brandBadge(name)}${name}</b><div class="muted">${done} / ${t?t.modules.length:0} module(s) validé(s) · ${pct}%</div></div><span class="badge ${pct===100?'ok':done?'doing':'lock'}">${pct===100?'✓ Formation validée':done?'En cours':'À commencer'}</span><button class="btn ${done?'':'secondary'}" ${done?'':'disabled'} onclick="openAttestation(${session.userId},${q(name)})">📄 Attestation</button></div>`}).join('')||'<div class="muted">Aucune formation attribuée.</div>'}</div><div class="card" style="margin-top:16px"><h3>📊 Bilan de compétences</h3><p class="muted">Retrouvez le détail de vos résultats dans vos scores et auprès de votre formateur.</p><button class="btn secondary" onclick="show('scores')">Voir mes scores</button></div>`; }
  else if(page==="messages"){ markLearnerMessagesRead(); const msgs=db.messages.filter(m=>m.from===session.userId||m.to===session.userId).slice().sort((a,b)=>b.id-a.id); c.innerHTML=`${backNav('dashboard','← Retour au tableau de bord')}${head("💬 Messagerie","Échangez avec votre formateur")}<div class="grid g2"><div class="card"><h3>✉️ Écrire à mon formateur</h3><textarea id="learnerMsgText" class="input" rows="4" placeholder="Votre message…"></textarea><div style="margin-top:12px"><button class="btn" onclick="learnerSendMessage()">📤 Envoyer</button></div></div><div class="card"><h3>📨 Messages (${msgs.length})</h3><div class="list" style="max-height:420px;overflow:auto">${msgs.map(m=>{const other=db.users.find(x=>x.id===(m.from===session.userId?m.to:m.from));const dir=m.from===session.userId?'Vous → '+(other?displayName(other):'formateur'):(other?displayName(other):'Formateur')+' → vous';return `<div class="listrow"><div class="grow"><b>${dir}</b><div style="margin-top:4px">${escHTML(m.text)}</div><div class="muted" style="margin-top:4px">${m.date||''}</div></div><button class="btn secondary" onclick="deleteMessage(${m.id})">🗑</button></div>`}).join('')||'<div class="muted">Aucun message pour le moment.</div>'}</div></div></div>`; }
- else if(page==="profile") { const u=currentUser(); const active=u.activeTraining||u.training||"—"; c.innerHTML=`${head("👤 Mon profil","Informations et sécurité")}<div class="card"><p><b>Nom :</b> ${displayName(u)}</p><p><b>Email :</b> ${u.email||"—"}</p><p><b>Formation :</b> ${active}</p><p><b>Activation :</b> ${u.activationDate||"—"}</p><p><b>Fin d’accès :</b> ${u.expiryDate||"—"}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn secondary" onclick="openProfile()">Modifier</button><button class="btn" onclick="openChangeOwnPassword()">🔑 Modifier mon mot de passe</button></div></div>`; }
+ else if(page==="profile") { const u=currentUser(); const active=u.activeTraining||u.training||"—"; c.innerHTML=`${head("👤 Mon profil","Informations et sécurité")}<div class="card"><p><b>Nom :</b> ${displayName(u)}</p><p><b>Email :</b> ${u.email||"—"}</p><p><b>Formation :</b> ${active}</p><div style="margin-top:12px"><h3 style="margin:0 0 4px">📅 Dates de formation</h3><p class="muted" style="margin:0 0 8px">Établies par votre formateur · lecture seule</p>${learnerAccessDatesHTML(u)}</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn secondary" onclick="openProfile()">Modifier</button><button class="btn" onclick="openChangeOwnPassword()">🔑 Modifier mon mot de passe</button></div></div>`; }
 }
 function bestScore(){let a=db.attempts.filter(x=>x.userId===1);return a.length?Math.max(...a.map(x=>x.score)):84}
 const legacyTestQuestions=[
@@ -1104,7 +1320,7 @@ function openProfile(){ const u=currentUser(); showModal(`<h2>Modifier mon profi
 function saveOwnProfile(){ const u=currentUser(); if(!u)return; const n=document.getElementById("profileName")?.value.trim()||displayName(u); const e=document.getElementById("profileEmail")?.value.trim().toLowerCase()||u.email; if(!e||!e.includes("@")){toast("Adresse e-mail invalide.");return;} const other=db.users.find(x=>x.id!==u.id&&String(x.email||"").toLowerCase()===e); if(other){toast("Cette adresse e-mail est déjà utilisée.");return;} const parts=n.split(/\s+/); u.firstName=parts.shift()||""; u.lastName=parts.join(" ")||""; u.name=displayName(u); u.email=e; save(); closeModal(); toast("Profil enregistré ✓"); render(); }
 function openChangeOwnPassword(){ const u=currentUser(); if(!u)return; showModal(`<h2>🔑 Modifier mon mot de passe</h2><p class="muted">Votre mot de passe actuel n’est jamais affiché.</p><label>Ancien mot de passe</label><input id="oldOwnPassword" class="input" type="password" autocomplete="current-password"><label>Nouveau mot de passe</label><input id="newOwnPassword" class="input" type="password" autocomplete="new-password"><label>Confirmer le nouveau mot de passe</label><input id="newOwnPassword2" class="input" type="password" autocomplete="new-password"><div style="margin-top:15px"><button class="btn" onclick="saveOwnPassword()">Enregistrer</button> <button class="btn secondary" onclick="closeModal()">Annuler</button></div>`); }
 function saveOwnPassword(){ const u=currentUser(); if(!u)return; const old=document.getElementById("oldOwnPassword")?.value||"", p=document.getElementById("newOwnPassword")?.value||"", p2=document.getElementById("newOwnPassword2")?.value||""; if(String(u.password||"demo")!==old){toast("Ancien mot de passe incorrect.");return;} if(p.length<4){toast("Le nouveau mot de passe doit contenir au moins 4 caractères.");return;} if(p!==p2){toast("Les deux nouveaux mots de passe ne correspondent pas.");return;} if(p===old){toast("Le nouveau mot de passe doit être différent de l’ancien.");return;} u.password=p; save(); closeModal(); toast("Mot de passe modifié avec succès ✓"); }
-function showModal(x){document.getElementById("modalbox").innerHTML=x;document.getElementById("modal").classList.remove("hidden")}
+function showModal(x){document.getElementById("modalbox").innerHTML=x;document.getElementById("modal").classList.remove("hidden");translateContent();}
 function closeModal(){document.getElementById("modal").classList.add("hidden")}
 
 function validatePassport(){ const u=currentUser(),t=training(); if(progressForTraining(t.name)<100){toast("Validez tous les modules avant de valider le passeport.");return;} if(!u.passportValidated)u.passportValidated={};u.passportValidated[t.name]=true;save();toast("Passeport de compétences validé ✓");render(); }

@@ -71,6 +71,16 @@ button,input,select,textarea{font:inherit}
 .card h3 svg.stepico,.card h3 svg.brandico{vertical-align:-6px;margin-right:10px}
 h2 svg.brandico{vertical-align:-7px;margin-right:10px}
 .brandico{flex:none;margin-right:10px;vertical-align:-7px}
+/* V2.18 : interface apprenant — style maquette, ecriture agrandie, titres de formation majores */
+body{font-size:16px}
+.muted{font-size:15px}
+.table th,.table td{font-size:14px}
+.badge{font-size:12.5px}
+.content h2{font-size:1.55em}
+.card h3{font-size:1.32em}
+.seclabel{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
+.ftitle{font-size:1.28em;font-weight:800;color:var(--brown)}
+b>span.ftitle,h2 span.ftitle,h3 span.ftitle{display:inline}
 .backnav{display:flex;gap:8px;align-items:center;margin-bottom:14px}
 .backnav .btn{background:#fffdf6;color:var(--brown);border:1.5px solid var(--border);box-shadow:none}
 .celebration{position:relative;overflow:hidden;border:2px solid var(--gold);background:linear-gradient(135deg,#fffaf0,#fff)}
@@ -628,8 +638,24 @@ function renderLearner(c){
   const validated=t.modules.filter((m,i)=>ms?.[String(i+1)]?.test).length;
   const modPct=n=>{const st=ms?.[String(n)]||{};return Math.round(((st.course?1:0)+(st.exercise?1:0)+(st.test?1:0))/3*100)};
   const nx=moduleIndex();
+  const accEnd=(typeof ensureTrainingAccess==='function')?ensureTrainingAccess(currentUser(),t.name):null;
+  const endAccess=(accEnd&&accEnd.endDate)?formatDateFR(accEnd.endDate):(currentUser().expiryDate||"18/02/2027");
+  const todoTest=t.modules.findIndex((m,i)=>{const s3=ms?.[String(i+1)];return s3?.unlocked&&s3?.course&&!s3?.test});
+  const todoEx=t.modules.findIndex((m,i)=>{const s3=ms?.[String(i+1)];return s3?.test&&!s3?.exercise});
+  const todoCourse=(todoTest<0&&todoEx<0)?t.modules.findIndex((m,i)=>{const s3=ms?.[String(i+1)];return s3?.unlocked&&!s3?.course}):-1;
+  let todoHTML='';
+  if(todoTest>=0)todoHTML+=`<div class="listrow"><div class="grow"><b>Test du module ${todoTest+1}</b><div class="muted">${t.threshold||70}% requis pour valider</div></div><button class="btn" onclick="openModule(${todoTest+1})">Passer le test</button></div>`;
+  if(todoEx>=0)todoHTML+=`<div class="listrow"><div class="grow"><b>Exercice du module ${todoEx+1}</b><div class="muted">\u00c0 r\u00e9aliser et d\u00e9poser</div></div><button class="btn" onclick="openModule(${todoEx+1})">D\u00e9poser mon exercice</button></div>`;
+  if(todoCourse>=0)todoHTML+=`<div class="listrow"><div class="grow"><b>Cours du module ${todoCourse+1}</b><div class="muted">\u00c0 consulter pour progresser</div></div><button class="btn" onclick="openModule(${todoCourse+1})">Ouvrir le cours</button></div>`;
+  if(!todoHTML)todoHTML='<p class="muted" style="margin:0">Tout est \u00e0 jour pour le moment. Bravo ! \ud83c\udf89</p>';
   c.innerHTML=`
-  <div class="hero"><div><h1>Bonjour ${currentUser().firstName||"Sissi"} \ud83d\udc4b</h1><div class="muted">${t.name} \u00b7 parcours personnalis\u00e9 \u00b7 acc\u00e8s jusqu'au 18/02/2027</div></div><button class="btn light" onclick="show('formation')">Continuer ma formation \u2192</button></div>
+  <div class="hero"><div><h1>Bonjour ${currentUser().firstName||"Sissi"} \ud83d\udc4b</h1><div class="muted">${t.name} \u00b7 parcours personnalis\u00e9 \u00b7 acc\u00e8s jusqu'au ${endAccess}</div></div><button class="btn light" onclick="show('formation')">Continuer ma formation \u2192</button></div>
+<div class="grid g3">
+   <div class="card"><div class="seclabel">Ma formation</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3><div class="row"><b class="grow">Progression</b><b>${progress()}%</b></div><div class="progress" style="margin-top:8px"><div class="bar" style="width:${progress()}%"></div></div><p class="muted" style="margin:10px 0 0">${validated} / ${nb} module(s) valid\u00e9(s) \u00b7 acc\u00e8s jusqu'au ${endAccess}</p><button class="btn" style="margin-top:12px" onclick="show('formation')">Continuer ma formation \u2192</button></div>
+   <div class="card"><div class="seclabel">\u00c0 faire</div>${todoHTML}<p class="muted" style="margin:12px 0 0">\ud83d\udd14 ${db.notifications.filter(n=>n.userId===1&&!n.read).length} notification(s) non lue(s) \u00b7 <a href="javascript:void(0)" onclick="markNotifications()">tout marquer comme lues</a></p></div>
+   <div class="card"><div class="seclabel">Prochaine \u00e9tape</div><p><b>Module ${nx+1} \u2014 ${t.modules[nx][0]}</b><br><span class="muted">${ms?.[String(nx+1)]?.test?"R\u00e9aliser l'exercice d\u00e9bloqu\u00e9.":"Consulter le cours puis valider le test du module."}</span></p><button class="btn" onclick="show('formation')">Commencer le module \u2192</button></div>
+  </div>
+  <div style="height:16px"></div>
   <div class="grid g4">
    <div class="card"><div class="muted">Progression</div><div class="kpi">${progress()}%</div><div class="progress"><div class="bar" style="width:${progress()}%"></div></div></div>
    <div class="card"><div class="muted">Moyenne g\u00e9n\u00e9rale</div><div class="kpi">${avg||bestScore()}%</div><span class="badge doing">Toutes tentatives</span></div>
@@ -637,11 +663,6 @@ function renderLearner(c){
    <div class="card"><div class="muted">Tests r\u00e9ussis</div><div class="kpi">${testsPassed}</div><span class="badge ok">\u2713 Historique conserv\u00e9</span></div>
   </div>
   <div style="height:16px"></div>
-  <div class="grid g3">
-   <div class="card"><h3>\ud83c\udfaf Prochaine \u00e9tape</h3><p><b>Module ${nx+1} \u2014 ${t.modules[nx][0]}</b><br><span class="muted">${ms?.[String(nx+1)]?.test?"R\u00e9aliser l'exercice d\u00e9bloqu\u00e9.":"Consulter le cours puis valider le test du module."}</span></p><button class="btn" onclick="show('formation')">Commencer le module \u2192</button></div>
-   <div class="card"><h3>\ud83c\udfc6 Passeport</h3><p><span class="badge ok">8 ma\u00eetris\u00e9es</span> <span class="badge doing">4 en cours</span></p><button class="btn secondary" onclick="show('skills')">Voir mes comp\u00e9tences</button></div>
-   <div class="card"><h3>\ud83d\udd14 Notifications</h3><p>${db.notifications.filter(n=>n.userId===1&&!n.read).length} notification(s) non lue(s).</p><button class="btn secondary" onclick="markNotifications()">Marquer comme lues</button></div>
-  </div>
   <div class="card" style="margin-top:16px"><h3>\ud83d\udcda Ma formation : ${t.name}</h3><div class="list" style="margin-top:12px">${t.modules.map((m,i)=>`<div class="listrow"><div class="num">${i+1}</div><div class="grow"><b>${m[0]}</b><div class="progress" style="margin-top:8px"><div class="bar ${modPct(i+1)===100?'green':''}" style="width:${modPct(i+1)}%"></div></div></div><b>${modPct(i+1)}%</b></div>`).join('')}</div></div>
   <div class="card" style="margin-bottom:16px"><h3>🎓 Mes formations achetées</h3><div class="list" style="margin-top:12px">${purchasedTrainings().map((name,idx)=>{
    const t=db.trainings.find(x=>x.name===name);
@@ -652,13 +673,13 @@ function renderLearner(c){
    const previousDone=previous?progressForTraining(previous)===100:true;
    const accessible=idx===0||previousDone;
    const module1Score=bestScoreForModule(name,1);
-   return `<div class="listrow" style="display:block"><div class="row"><div class="grow"><b>${brandBadge(name)}${name}</b>${isCurrent?' <span class="badge doing">En cours</span>':''}<div class="muted">${done} / ${t?t.modules.length:0} module(s) validé(s) · ${pct}%</div></div><span class="badge ${pct===100?'ok':accessible?'doing':'lock'}">${pct===100?'✓ Formation validée':accessible?'Accessible':'🔒 Verrouillée'}</span>${pct===100?`<button class="btn secondary" onclick="openAttestation(${session.userId},${q(name)})">📄 Attestation</button>`:''}<button class="btn ${isCurrent?'':'secondary'}" ${accessible?'':'disabled'} onclick="setActiveTraining('${name.replace(/'/g,"\'")}')">${isCurrent?'Ouvrir':'Accéder'}</button></div><div class="progress" style="margin-top:10px"><div class="bar ${pct===100?'green':''}" style="width:${pct}%"></div></div>${module1Score?`<div class="muted" style="margin-top:8px">Module 1 : <b>${module1Score}%</b> · Test validé ✓</div>`:''}</div>`;
+   return `<div class="listrow" style="display:block"><div class="row"><div class="grow"><b>${brandBadge(name)}<span class="ftitle">${name}</span></b>${isCurrent?' <span class="badge doing">En cours</span>':''}<div class="muted">${done} / ${t?t.modules.length:0} module(s) validé(s) · ${pct}%</div></div><span class="badge ${pct===100?'ok':accessible?'doing':'lock'}">${pct===100?'✓ Formation validée':accessible?'Accessible':'🔒 Verrouillée'}</span>${pct===100?`<button class="btn secondary" onclick="openAttestation(${session.userId},${q(name)})">📄 Attestation</button>`:''}<button class="btn ${isCurrent?'':'secondary'}" ${accessible?'':'disabled'} onclick="setActiveTraining('${name.replace(/'/g,"\'")}')">${isCurrent?'Ouvrir':'Accéder'}</button></div><div class="progress" style="margin-top:10px"><div class="bar ${pct===100?'green':''}" style="width:${pct}%"></div></div>${module1Score?`<div class="muted" style="margin-top:8px">Module 1 : <b>${module1Score}%</b> · Test validé ✓</div>`:''}</div>`;
  }).join('')}</div>
  <p class="muted" style="margin:10px 0 0">Le niveau suivant devient accessible automatiquement lorsque tous les modules du niveau actuel sont validés.</p></div>;`;
  }
  else if(page==="formation") c.innerHTML=`
- ${head("📚 Ma formation",training().name+" · présentiel + distanciel · accès "+training().duration)}
- <div class="card" style="margin-bottom:15px"><div class="row" style="flex-wrap:wrap"><span class="badge warn">Durée ${training().durationCourse||training().duration}</span><span class="badge doing">Prérequis ${training().prereq||"—"}</span><span class="badge ok">Public ${training().public||"—"}</span><span class="badge">${training().price||"Tarif sur devis"}</span></div><div class="row" style="margin-top:14px"><b class="grow">Progression globale</b><b>${progress()}%</b></div><div class="progress" style="margin-top:9px"><div class="bar" style="width:${progress()}%"></div></div><p class="muted" style="margin-bottom:0"><b>Parcours obligatoire :</b> 1. Consulter le cours → 2. Réaliser l’exercice pratique → 3. Passer le questionnaire → 4. Valider le module.</p></div>
+ ${head("📚 Ma formation — <span class='ftitle'>"+training().name+"</span>","présentiel + distanciel · accès "+training().duration)}
+ <div class="card" style="margin-bottom:15px"><div class="row" style="flex-wrap:wrap"><span class="badge warn">Durée ${training().durationCourse||training().duration}</span><span class="badge doing">Prérequis ${training().prereq||"—"}</span><span class="badge ok">Public ${training().public||"—"}</span></div><div class="row" style="margin-top:14px"><b class="grow">Progression globale</b><b>${progress()}%</b></div><div class="progress" style="margin-top:9px"><div class="bar" style="width:${progress()}%"></div></div><p class="muted" style="margin-bottom:0"><b>Parcours obligatoire :</b> 1. Consulter le cours → 2. Réaliser l’exercice pratique → 3. Passer le questionnaire → 4. Valider le module.</p></div>
  <div class="list">${training().modules.map((m,i)=>{
    let status=moduleStatus(i), st=trainingState().moduleState[String(i+1)];
    return `<div class="listrow ${status==='lock'?'locked':''}"><div class="num">${i+1}</div><div class="grow"><b>Module ${i+1} — ${m[0]}</b><div class="muted">${status==='ok'?`Meilleur score : ${m[1]}% · Test validé · Exercice débloqué`:(status==='doing'?`Cours ${st.course?'✓':'○'} · Test ${st.test?'✓':'○'} · ${st.test?'Exercice débloqué':'Exercice verrouillé'}`:'Accès verrouillé')}</div></div><span class="badge ${status}">${status==="ok"?"✓ Test validé":status==="doing"?"En cours":"🔒 Verrouillé"}</span>${status==="doing"?'<button class="btn" onclick="openModule('+(i+1)+')">Continuer</button>':status==="ok"?'<button class="btn secondary" onclick="openModule('+(i+1)+')">Revoir</button>':""}</div>`}).join("")}</div>

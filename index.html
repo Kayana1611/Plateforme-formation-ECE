@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.51</title>
+<title>Plateforme SISSI — V2.52</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit}
 .card h3 svg.stepico,.card h3 svg.brandico{vertical-align:-6px;margin-right:10px}
 h2 svg.brandico{vertical-align:-7px;margin-right:10px}
 .brandico{flex:none;margin-right:10px;vertical-align:-7px}
-/* V2.51 : design affine - logo agrandi, filigrane discret, touches dorées */
+/* V2.52 : design affine - logo agrandi, filigrane discret, touches dorées */
 .card{position:relative}
 .card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda6b8c,transparent);pointer-events:none}
 .modalbox{position:relative}
@@ -89,13 +89,28 @@ body{font-size:16px}
 .seclabel{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
 .ftitle{font-size:1.28em;font-weight:800;color:var(--brown)}
 b>span.ftitle,h2 span.ftitle,h3 span.ftitle{display:inline}
-/* V2.51 : en-tete de page formation - les deux parties de la ligne
+/* V2.52 : en-tete de page formation - les deux parties de la ligne
 "Ma formation - Excel Perfectionnement" ont exactement la meme taille
 d'ecriture (le span ftitle ne grossit plus a l'interieur d'un h2) */
 h2 span.ftitle{font-size:1em}
-/* V2.51 : mode sombre - reponses du test lisibles : la reponse selectionnee
+/* V2.52 : mode sombre - reponses du test lisibles : la reponse selectionnee
 garde son fond beige clair mais reprend une police foncee lisible */
 body.dark .option.selected{color:#4a2c12}
+/* V2.52 : page de connexion - grand logo en arriere-plan et decoupe en deux
+panneaux pleine hauteur : marque opaque a gauche, formulaire en verre depoli
+legerement transparent a droite ; variantes mode sombre incluses */
+.login{padding:0}
+.loginbglogo{position:absolute;inset:0;margin:auto;width:min(72vmin,560px);height:min(72vmin,560px);background:var(--logo) center/contain no-repeat;opacity:.09;pointer-events:none;animation:floaty 9s ease-in-out infinite}
+body.dark .loginbglogo{opacity:.13}
+.loginwrap{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;width:100%;min-height:100vh}
+.loginbrand{max-width:none;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:56px 44px;background:linear-gradient(165deg,#fdf6e3fa,#f6e8cbfa 60%,#f0dcb4fa);border-right:1px solid #f0e2c6;box-shadow:inset 0 0 90px #ffda6b17}
+body.dark .loginbrand{background:linear-gradient(165deg,#1a2331fa,#121927fa 60%,#0f1523fa);border-right-color:#2c3a4d;box-shadow:inset 0 0 90px #ffd98a0f}
+.logchips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:20px;max-width:340px}
+.logchips span{background:#ffffffd9;border:1px solid #f0e2c6;color:#882810;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;box-shadow:0 3px 10px #88281014}
+body.dark .logchips span{background:#243040d9;border-color:#2c3a4d;color:#ffd98a;box-shadow:0 3px 10px #00000059}
+.loginbox{width:min(480px,92vw);margin:auto;background:rgba(253,246,227,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #f0e2c6}
+body.dark .loginbox{background:rgba(19,26,38,.8);border-color:#2c3a4d}
+@media(max-width:900px){.loginwrap{grid-template-columns:1fr}.loginbrand{padding:42px 22px 30px;border-right:0;border-bottom:1px solid #f0e2c6}.loginbox{margin:34px auto 44px}body.dark .loginbrand{border-bottom-color:#2c3a4d}}
 .backnav{display:flex;gap:8px;align-items:center;margin-bottom:14px}
 .backnav .btn{background:#fffdf6;color:var(--brown);border:1.5px solid var(--border);box-shadow:none}
 .celebration{position:relative;overflow:hidden;border:2px solid var(--gold);background:linear-gradient(135deg,#fffaf0,#fff)}
@@ -185,7 +200,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.51 : mode sombre anthracite bleu nuit */
+/* V2.52 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#0f1420,#0b0e17 55%,#101623) fixed;color:#f2f6fb}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -219,7 +234,7 @@ body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
 .topflags{margin:0;gap:6px}
 .topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
-/* V2.51 : menu utilisateur (bulle d'initiales) */
+/* V2.52 : menu utilisateur (bulle d'initiales) */
 .usermenu{position:relative;display:inline-flex}
 .userdrop{position:absolute;right:0;top:calc(100% + 8px);background:#fdf6e3;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 14px 34px #00000026;min-width:210px;padding:8px;z-index:60;animation:fadeUp .18s ease both}
 .userdrop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
@@ -231,7 +246,7 @@ body.dark .userdrop{background:#1e2836;border-color:#2c3a4d}
 body.dark .userdrop button{color:#e9eef6}
 body.dark .userdrop button:hover{background:#223042}
 #avatarBtn{cursor:pointer;border:0;font-family:inherit;font-size:18px;padding:0}
-/* V2.51 : connexion lisible + drapeaux SVG + filigrane de connexion */
+/* V2.52 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -252,7 +267,7 @@ body.dark .userdrop button:hover{background:#223042}
 .modalbox .input{font-size:17px}
 .modalbox label{font-size:15px;font-weight:600}
 .modalbox .btn{font-size:16px}
-/* V2.51 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
+/* V2.52 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
 .content{padding:28px 28px 46px}
 .muted{line-height:1.55}
 .badge{letter-spacing:.2px}
@@ -270,7 +285,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .side::-webkit-scrollbar-thumb,.modalbox::-webkit-scrollbar-thumb{background:#e0813a38;border-radius:99px}
 .side::-webkit-scrollbar-track,.modalbox::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* V2.51 : cartes du tableau de bord homogenes + animations petillantes */
+/* V2.52 : cartes du tableau de bord homogenes + animations petillantes */
 .dash3>.card{display:flex;flex-direction:column}
 .dash3 .cardfoot{margin-top:auto;padding-top:14px}
 .btn{position:relative;overflow:hidden}
@@ -285,7 +300,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes heroText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .kpi{transition:transform .25s}
 .card:hover .kpi{transform:scale(1.04)}
-/* V2.51 : cloche de notifications dans la barre du haut */
+/* V2.52 : cloche de notifications dans la barre du haut */
 .notifbell{position:relative}
 #notifBtn{cursor:pointer;border:0;font-family:inherit;font-size:17px;padding:0}
 .notifbadge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--brown));color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #88281040}
@@ -300,7 +315,7 @@ body.dark .notifitem{color:#e9eef6}
 body.dark .notifitem:hover{background:#223042}
 body.dark .notifitem.unread{background:#f0b4291f}
 .notifitem .ndate{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-/* V2.51 : filigrane de fond - douces formes dans les tons du logo */
+/* V2.52 : filigrane de fond - douces formes dans les tons du logo */
 .bgshapes{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at 86% 10%,#ffda6b1f 0px,#ffda6b00 340px),radial-gradient(circle at 10% 92%,#e0813a17 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#ecc28d14 0px,#ecc28d00 300px);animation:bgdrift 36s ease-in-out infinite alternate}
 .bgshapes:before,.bgshapes:after{content:"";position:absolute;border-radius:50%}
 .bgshapes:before{width:420px;height:420px;right:-120px;top:-140px;border:1.5px solid #8828100d;box-shadow:0 0 0 60px #ffda6b0a}
@@ -308,7 +323,7 @@ body.dark .notifitem.unread{background:#f0b4291f}
 @keyframes bgdrift{from{background-position:0 0,0 0,0 0}to{background-position:-40px 24px,30px -20px,-20px -30px}}
 body.dark .bgshapes{background:radial-gradient(circle at 86% 10%,#f0b42914 0px,#f0b42900 340px),radial-gradient(circle at 10% 92%,#e0813a12 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#f0b4290e 0px,#f0b42900 300px)}
 body.dark .bgshapes:before,body.dark .bgshapes:after{border-color:#f0b42914}
-/* V2.51 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
+/* V2.52 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
 body.dark h1,body.dark h2,body.dark h3{background:linear-gradient(120deg,#ffd98a,#f0b429 55%,#e0813a);-webkit-background-clip:text;background-clip:text}
 body.dark .listrow{background:#243040;border-color:#2c3a4d;box-shadow:0 4px 14px #00000059}
 body.dark .kpi{color:#ffd98a}
@@ -317,11 +332,13 @@ body.dark .kpi{color:#ffd98a}
 <body>
 <div id="login" class="login">
  <div class="loginwm" aria-hidden="true"></div>
+ <div class="loginbglogo" aria-hidden="true"></div>
  <div class="loginwrap">
   <div class="loginbrand">
    <div class="logo-login" role="img" aria-label="Logo SISSI"></div>
    <h1>Plateforme <span>SISSI</span></h1>
    <p class="tagline">Formations bureautique, numérique et IA</p>
+   <div class="logchips"><span>📘 Word</span><span>📊 Excel</span><span>💻 DigComp</span><span>🎨 Canva</span><span>🤖 Découverte IA</span><span>🎯 TOSA</span></div>
   </div>
   <div class="loginbox">
    <h2>Connexion à votre espace</h2>
@@ -340,7 +357,7 @@ body.dark .kpi{color:#ffd98a}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.51.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.52.</p>
   </div>
  </div>
 </div>

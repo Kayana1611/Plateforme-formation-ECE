@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.24</title>
+<title>Plateforme SISSI — V2.25</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -196,6 +196,13 @@ body.dark .backnav .btn{background:#2b1d15;color:#f0d9bd;border-color:#3d2a1c}
 body.dark .btn.secondary{background:#33220f;color:#f3e7dc}
 body.dark .num{background:#33220f;color:#f0b429}
 body.dark .avatar{background:#33220f}
+/* V2.25 : drapeaux de langue */
+.langflags{display:flex;justify-content:center;gap:10px;margin:2px 0 12px}
+.langflag{width:48px;height:34px;border:2px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;transition:border-color .2s,transform .15s,box-shadow .2s;box-shadow:0 2px 8px #8828100f;padding:0}
+.langflag:hover{transform:translateY(-2px);border-color:var(--orange)}
+.langflag.active{border-color:var(--orange);background:#fff4e6;box-shadow:0 0 0 3px #e8813a33}
+body.dark .langflag{background:#241811;border-color:#3d2a1c}
+body.dark .langflag.active{background:#33220f}
 </style>
 </head>
 <body>
@@ -209,7 +216,7 @@ body.dark .avatar{background:#33220f}
   <div class="loginbox">
    <h2>Connexion à votre espace</h2>
    <p class="muted lead">Accédez à vos formations, tests et ressources</p>
-   <select id="langSelLogin" class="input" style="max-width:200px;margin:0 auto 10px" onchange="setLang(this.value)"><option value="fr">🇫🇷 Fran\u00e7ais</option><option value="en">🇬🇧 English</option></select>
+   <div class="langflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="Français">🇫🇷</button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English">🇬🇧</button></div>
    <label>Profil</label>
    <select id="role" class="input" onchange="fillLogin()">
     <option value="learner">👩‍🎓 Apprenant</option><option value="trainer">👩‍🏫 Formateur</option>
@@ -223,7 +230,7 @@ body.dark .avatar{background:#33220f}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.24.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.25.</p>
   </div>
  </div>
 </div>
@@ -457,7 +464,7 @@ function saveSignup(){
 let LANG='fr';
 try{LANG=localStorage.getItem('sissi_lang')||'fr';}catch(e){}
 function T(fr,en){ return (LANG==='en'&&en)?en:fr; }
-function setLang(l){ LANG=l; try{localStorage.setItem('sissi_lang',l);}catch(e){} document.querySelectorAll('#langSel,#langSelLogin').forEach(s=>{if(s)s.value=l;}); applyStaticI18N(); if(session){buildNav();render();} }
+function setLang(l){ LANG=l; try{localStorage.setItem('sissi_lang',l);}catch(e){} const ls=document.getElementById('langSel'); if(ls)ls.value=l; applyStaticI18N(); if(session){buildNav();render();} }
 function toggleDark(){ document.body.classList.toggle('dark'); try{localStorage.setItem('sissi_dark',document.body.classList.contains('dark')?'1':'0');}catch(e){} const b=document.getElementById('darkBtn'); if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\ufe0f':'\ud83c\udf19'; buildNav(); if(session)render(); }
 function applyStaticI18N(){
  const lb=document.querySelector('.loginbox'); if(!lb)return;
@@ -474,11 +481,12 @@ function applyStaticI18N(){
  const btn=lb.querySelector('button.btn'); if(btn)btn.textContent=T('Se connecter','Sign in');
  const lk=lb.querySelectorAll('.loginlinks a'); if(lk[0])lk[0].textContent=T('Mot de passe oubli\u00e9 ?','Forgot password?');
  const su=lb.querySelector('.loginsignup'); if(su)su.innerHTML=T('Pas encore de compte ? ','No account yet? ')+'<a href="javascript:void(0)" onclick="openSignup()">'+T('S\u2019inscrire','Sign up')+'</a>';
+ document.querySelectorAll('.langflag').forEach(f=>f.classList.toggle('active',f.dataset.lang===LANG));
 }
 function applyI18N(){
  applyStaticI18N();
  const b=document.getElementById('darkBtn'); if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\ufe0f':'\ud83c\udf19';
- document.querySelectorAll('#langSel,#langSelLogin').forEach(s=>{if(s)s.value=LANG;});
+ const ls=document.getElementById('langSel'); if(ls)ls.value=LANG;
  if(LANG!=='en')return;
  const c=document.getElementById('content'); if(!c)return;
  const h1=c.querySelector('.hero h1'); if(h1&&h1.textContent.indexOf('Bonjour ')===0)h1.textContent='Hello '+h1.textContent.slice('Bonjour '.length);

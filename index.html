@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.18</title>
+<title>Plateforme SISSI — V2.19</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -186,7 +186,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.18.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.19.</p>
   </div>
  </div>
 </div>
@@ -838,9 +838,23 @@ function renderTest(c){
  if(testQuestionModule!==n || !testQuestions.length){ startTest(n); return; }
  const qs=testQuestions, st=trainingState().moduleState[String(n)];
  const answered=testAnswers.filter(v=>v!==undefined).length,total=qs.length;
- c.innerHTML=`${backNav('module','← Retour au module')}${head("📝 Test de validation — 10 questions tirées au sort dans une banque de 25 — Module "+n,"Seuil : "+training().threshold+"% · Tentatives illimitées · historique conservé")}<div class="card"><div class="row"><b class="grow">Progression du test</b><b>${answered}/${total}</b></div><div class="progress" style="margin:9px 0 18px"><div class="bar" style="width:${answered/total*100}%"></div></div>`+
- qs.map((x,i)=>`<div style="margin:20px 0"><h3>${i+1}. ${x[0]}</h3>${x[1].map((o,j)=>`<div class="option ${testAnswers[i]===j?'selected':''}" onclick="testAnswers[${i}]=${j};render()"><span class="optletter">${'ABCD'[j]||(''+(j+1))}</span><span class="grow">${o}</span>${testAnswers[i]===j?'<span class="optcheck">✓</span>':''}</div>`).join('')}</div>`).join('')+
- `<button class="btn" ${answered<total?'disabled':''} onclick="finishTest()">Valider le test</button></div>`;
+ c.innerHTML=`${backNav('module','← Retour au module')}${head("📝 Test de validation — 10 questions tirées au sort dans une banque de 25 — Module "+n,"Seuil : "+training().threshold+"% · Tentatives illimitées · historique conservé")}<div class="card"><div class="row"><b class="grow">Progression du test</b><b id="testCount">${answered}/${total}</b></div><div class="progress" style="margin:9px 0 18px"><div class="bar" id="testBar" style="width:${answered/total*100}%"></div></div>`+
+ qs.map((x,i)=>`<div id="testQ${i}" style="margin:20px 0"><h3>${i+1}. ${x[0]}</h3>${x[1].map((o,j)=>`<div class="option ${testAnswers[i]===j?'selected':''}" onclick="testPick(${i},${j})"><span class="optletter">${'ABCD'[j]||(''+(j+1))}</span><span class="grow">${o}</span>${testAnswers[i]===j?'<span class="optcheck">✓</span>':''}</div>`).join('')}</div>`).join('')+
+ `<button class="btn" id="testSubmit" ${answered<total?'disabled':''} onclick="finishTest()">Valider le test</button></div>`;
+}
+function testPick(i,j){
+ testAnswers[i]=j;
+ document.querySelectorAll('#testQ'+i+' .option').forEach((el,k)=>{
+  el.classList.toggle('selected',k===j);
+  const chk=el.querySelector('.optcheck');
+  if(k===j&&!chk){const s=document.createElement('span');s.className='optcheck';s.textContent='\u2713';el.appendChild(s);}
+  else if(k!==j&&chk){chk.remove();}
+ });
+ const total=testQuestions.length,answered=testAnswers.filter(v=>v!==undefined).length;
+ const cnt=document.getElementById('testCount'),bar=document.getElementById('testBar'),btn=document.getElementById('testSubmit');
+ if(cnt)cnt.textContent=answered+'/'+total;
+ if(bar)bar.style.width=(answered/total*100)+'%';
+ if(btn)btn.disabled=answered<total;
 }
 function finishTest(){
  const n=window.currentTestModule||window.currentModule||moduleIndex()+1, qs=testQuestions.length&&testQuestionModule===n?testQuestions:((training().name==="Word Débutant"?wordBeginnerQuestionBanks[n]:questionBanks[n])||questionBanks[1]);
@@ -862,8 +876,16 @@ function finishTest(){
 
  }
  db.notifications.push({userId:session.userId||1,text:passed?`Module ${n} validé : module suivant débloqué.`:`Test du module ${n} non validé : revoyez le cours et l’exercice puis recommencez.`,read:false});
+ const review={module:n,qs:qs,given:[...testAnswers],score:score,passed:passed,threshold:threshold};
+ const corrHTML=reviewCorrections(review);
  save();testAnswers=[];testQuestions=[];testQuestionModule=null;
- document.getElementById('content').innerHTML=`${backNav('module','← Retour au module')}${head('📊 Résultat du test','Votre tentative a été enregistrée dans votre historique')}<div class="card ${passed?'celebration':''}" style="text-align:center">${passed?'<div class="fireworks">'+Array(8).fill('<span class="spark"></span>').join('')+'</div><div class="cup">🏆</div>':''}<div style="font-size:52px;font-weight:900;color:var(--orange)">${score}%</div><h2>${passed?'🎉 Module validé — Félicitations !':'❌ Module non validé'}</h2><p class="muted">Module ${n} · seuil ${threshold}% · ${correct}/${qs.length} réponses correctes</p>${passed?'<p><span class="badge ok">🔓 Module validé</span></p>':''}${passed&&n<training().modules.length?'<p><span class="badge ok">🔓 Module suivant débloqué</span></p>':''}${passed&&n===training().modules.length?'<p><span class="badge ok">🏆 Niveau terminé</span></p>':''}<div style="margin-top:12px"><button class="btn secondary" onclick="show('scores')">Voir mes scores</button> <button class="btn secondary" onclick="show('formation')">Retour à la formation</button></div></div>`;
+ document.getElementById('content').innerHTML=`${backNav('module','← Retour au module')}${head('📊 Résultat du test','Votre tentative a été enregistrée dans votre historique')}<div class="card ${passed?'celebration':''}" style="text-align:center">${passed?'<div class="fireworks">'+Array(8).fill('<span class="spark"></span>').join('')+'</div><div class="cup">🏆</div>':''}<div style="font-size:52px;font-weight:900;color:var(--orange)">${score}%</div><h2>${passed?'🎉 Module validé — Félicitations !':'❌ Module non validé'}</h2><p class="muted">Module ${n} · seuil ${threshold}% · ${correct}/${qs.length} réponses correctes</p>${passed?'<p><span class="badge ok">🔓 Module validé</span></p>':''}${passed&&n<training().modules.length?'<p><span class="badge ok">🔓 Module suivant débloqué</span></p>':''}${passed&&n===training().modules.length?'<p><span class="badge ok">🏆 Niveau terminé</span></p>':''}<div style="margin-top:12px"><button class="btn secondary" onclick="show('scores')">Voir mes scores</button> <button class="btn secondary" onclick="show('formation')">Retour à la formation</button></div></div>${corrHTML}`;
+}
+function reviewCorrections(r){
+ return `<div class="card" style="margin-top:16px"><h2>\ud83d\udcdd Correction d\u00e9taill\u00e9e</h2><p class="muted">Vos r\u00e9ponses une par une : chaque erreur est expliqu\u00e9e pour vous aider \u00e0 progresser.</p>`+
+ r.qs.map((x,i)=>{const ok=r.given[i]===x[2];const given=r.given[i]!==undefined?x[1][r.given[i]]:null;const good=x[1][x[2]];
+ return `<div style="margin:14px 0;padding:14px;border-radius:12px;background:${ok?'#f0faf3':'#fdf0ef'};border-left:4px solid ${ok?'#2e9e5b':'#d9534f'}"><b>${i+1}. ${x[0]}</b>${ok?`<p style="color:#1e7a43;margin:8px 0 0">\u2705 Bonne r\u00e9ponse : \u00ab ${given} \u00bb</p>`:`<p style="color:#c0392b;margin:8px 0 0">\u274c Votre r\u00e9ponse : ${given?'\u00ab '+given+' \u00bb':'aucune r\u00e9ponse s\u00e9lectionn\u00e9e'}</p><p style="color:#1e7a43;margin:4px 0 0">\u2705 Bonne r\u00e9ponse : \u00ab ${good} \u00bb</p><p class="muted" style="margin:8px 0 0">\ud83d\udca1 Explication : la bonne r\u00e9ponse est \u00ab ${good} \u00bb. Relisez le cours du module ${r.module} pour consolider cette notion.</p>`}</div>`;}).join('')+
+ `<div style="margin-top:12px"><button class="btn secondary" onclick="openModule(${r.module})">\ud83d\udcd6 Revoir le cours du module</button> <button class="btn secondary" onclick="show('scores')">Voir mes scores</button></div></div>`;
 }
 function renderScores(c){
  let a=db.attempts.filter(x=>x.userId===1);

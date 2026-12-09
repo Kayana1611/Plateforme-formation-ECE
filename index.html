@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.40</title>
+<title>Plateforme SISSI — V2.41</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit}
 .card h3 svg.stepico,.card h3 svg.brandico{vertical-align:-6px;margin-right:10px}
 h2 svg.brandico{vertical-align:-7px;margin-right:10px}
 .brandico{flex:none;margin-right:10px;vertical-align:-7px}
-/* V2.40 : design affine - logo agrandi, filigrane discret, touches dorées */
+/* V2.41 : design affine - logo agrandi, filigrane discret, touches dorées */
 .card{position:relative}
 .card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda6b8c,transparent);pointer-events:none}
 .modalbox{position:relative}
@@ -179,7 +179,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.40 : mode sombre anthracite bleu nuit */
+/* V2.41 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#10151f,#0b0f16 55%,#0f1520) fixed;color:#e9eef6}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -213,7 +213,7 @@ body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
 .topflags{margin:0;gap:6px}
 .topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
-/* V2.40 : menu utilisateur (bulle d'initiales) */
+/* V2.41 : menu utilisateur (bulle d'initiales) */
 .usermenu{position:relative;display:inline-flex}
 .userdrop{position:absolute;right:0;top:calc(100% + 8px);background:#fffdf6;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 14px 34px #00000026;min-width:210px;padding:8px;z-index:60;animation:fadeUp .18s ease both}
 .userdrop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
@@ -225,7 +225,7 @@ body.dark .userdrop{background:#18202d;border-color:#263140}
 body.dark .userdrop button{color:#e9eef6}
 body.dark .userdrop button:hover{background:#223042}
 #avatarBtn{cursor:pointer;border:0;font-family:inherit;font-size:18px;padding:0}
-/* V2.40 : connexion lisible + drapeaux SVG + filigrane de connexion */
+/* V2.41 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -246,7 +246,7 @@ body.dark .userdrop button:hover{background:#223042}
 .modalbox .input{font-size:17px}
 .modalbox label{font-size:15px;font-weight:600}
 .modalbox .btn{font-size:16px}
-/* V2.40 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
+/* V2.41 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
 .content{padding:28px 28px 46px}
 .muted{line-height:1.55}
 .badge{letter-spacing:.2px}
@@ -264,7 +264,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .side::-webkit-scrollbar-thumb,.modalbox::-webkit-scrollbar-thumb{background:#e0813a38;border-radius:99px}
 .side::-webkit-scrollbar-track,.modalbox::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* V2.40 : cartes du tableau de bord homogenes + animations petillantes */
+/* V2.41 : cartes du tableau de bord homogenes + animations petillantes */
 .dash3>.card{display:flex;flex-direction:column}
 .dash3 .cardfoot{margin-top:auto;padding-top:14px}
 .btn{position:relative;overflow:hidden}
@@ -279,7 +279,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes heroText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .kpi{transition:transform .25s}
 .card:hover .kpi{transform:scale(1.04)}
-/* V2.40 : cloche de notifications dans la barre du haut */
+/* V2.41 : cloche de notifications dans la barre du haut */
 .notifbell{position:relative}
 #notifBtn{cursor:pointer;border:0;font-family:inherit;font-size:17px;padding:0}
 .notifbadge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--brown));color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #88281040}
@@ -322,7 +322,7 @@ body.dark .notifitem.unread{background:#f0b4291f}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.40.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.41.</p>
   </div>
  </div>
 </div>
@@ -455,12 +455,15 @@ function migrateLegacyData(db){
  }
  return migrated;
 }
-let db=JSON.parse(localStorage.getItem(DBKEY)||"null")||seed;
+let db=null;
+try{ db=JSON.parse(localStorage.getItem(DBKEY)||"null")||null; }catch(e){ db=null; }
+if(!db||typeof db!=="object"||!Array.isArray(db.users)||!Array.isArray(db.trainings)){ db=JSON.parse(JSON.stringify(seed)); }
 if(!db.attempts) db.attempts=[]; if(!db.exercises) db.exercises=[]; if(!db.notifications) db.notifications=[]; if(!db.messages) db.messages=[]; if(!db.adminMessages) db.adminMessages=[]; if(!db.exerciseLists) db.exerciseLists={};
 if(!db.sessions){const __d=new Date(),__f=n=>{const x=new Date(__d.getFullYear(),__d.getMonth(),__d.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};db.sessions=[{id:1,trainingName:'Word Débutant',module:1,title:'Session de démarrage — prise en main',date:__f(2),time:'09:30',audience:'all',note:'Présentiel ou visio'},{id:2,trainingName:'Excel Initiation',module:2,title:'Atelier formules et fonctions',date:__f(5),time:'14:00',audience:'all',note:''},{id:3,trainingName:'Découverte IA',module:1,title:'Webinaire — bien débuter avec l’IA',date:__f(8),time:'10:00',audience:'all',note:'Lien visio envoyé par messagerie'}];}
 const migratedLegacy=migrateLegacyData(db);
 const repairedFromAttempts=repairHistoryFromAttempts(db);
 if(migratedLegacy || repairedFromAttempts) localStorage.setItem(DBKEY,JSON.stringify(db));
+seed.users.forEach(su=>{ if(su.email && !db.users.some(u=>String(u.email||"").toLowerCase()===String(su.email).toLowerCase())) db.users.push(JSON.parse(JSON.stringify(su))); });
 db.users.filter(u=>u.role==="learner").forEach(normalizeLearner);
 localStorage.setItem(DBKEY,JSON.stringify(db));
 if(!db.trainings.some(t=>t.name==="Word Débutant")) db.trainings.unshift(seed.trainings[0]);

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.26</title>
+<title>Plateforme SISSI — V2.27</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -133,7 +133,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .bar{background:linear-gradient(90deg,var(--gold),var(--orange))}
 .num{background:linear-gradient(135deg,var(--gold),var(--peach));color:var(--deep)}
 .avatar{background:linear-gradient(135deg,var(--gold),var(--peach));color:var(--deep)}
-.watermark{position:fixed;inset:0;background:var(--logo) center 62%/min(56vw,540px) no-repeat;opacity:.05;pointer-events:none;z-index:3}
+.watermark{position:fixed;inset:0;background:var(--logo) center 62%/min(56vw,540px) no-repeat;opacity:.07;pointer-events:none;z-index:3}
 @media(max-width:900px){.side{width:70px}.brand{font-size:0}.brand:after{content:"SISSI";font-size:16px;font-weight:800;color:var(--orange)}.logo-side{width:44px;height:44px;margin:0 auto 12px}.nav button{font-size:0;text-align:center;padding:11px 0}.nav button:first-letter{font-size:18px}.main{margin-left:70px}.g4,.g3,.g2{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.side{display:none}.main{margin-left:0}.content{padding:16px}.g4,.g3,.g2{grid-template-columns:1fr}.hero{display:block}.top{padding:0 15px}.logo-login{width:140px;height:140px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -171,7 +171,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.26 : mode sombre anthracite bleu nuit */
+/* V2.27 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#10151f,#0b0f16 55%,#0f1520) fixed;color:#e9eef6}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -203,10 +203,32 @@ body.dark .avatar{background:#223042}
 .langflag.active{border-color:var(--orange);background:#fff4e6;box-shadow:0 0 0 3px #e8813a33}
 body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
+/* V2.27 : connexion lisible + drapeaux SVG + filigrane de connexion */
+.loginbrand h1{font-size:40px}
+.loginbrand{max-width:350px}
+.tagline{font-size:18px}
+.loginbox{width:min(520px,94vw);padding:38px 40px}
+.loginbox h2{font-size:29px;margin:0 0 6px}
+.loginbox .lead{font-size:17px;margin:0 0 18px}
+.loginbox label{font-size:15px;font-weight:600}
+.loginbox .input,.loginbox select.input{font-size:17px}
+.loginbox .fieldwrap .input{padding:14px 0}
+.loginbox .fieldwrap span{font-size:19px}
+.loginbox .checkline{font-size:15px}
+.loginbox .btn{font-size:18px;padding:14px}
+.loginlinks{font-size:15px}
+.loginsignup{font-size:16px}
+.langflag{width:60px;height:42px}
+.langflag svg{display:block;border-radius:4px}
+.loginwm{position:absolute;right:3%;bottom:5%;width:min(36vw,400px);height:min(36vw,400px);background:var(--logo) center/contain no-repeat;opacity:.09;pointer-events:none}
+.modalbox .input{font-size:17px}
+.modalbox label{font-size:15px;font-weight:600}
+.modalbox .btn{font-size:16px}
 </style>
 </head>
 <body>
 <div id="login" class="login">
+ <div class="loginwm" aria-hidden="true"></div>
  <div class="loginwrap">
   <div class="loginbrand">
    <div class="logo-login" role="img" aria-label="Logo SISSI"></div>
@@ -216,7 +238,7 @@ body.dark .langflag.active{background:#223042}
   <div class="loginbox">
    <h2>Connexion à votre espace</h2>
    <p class="muted lead">Accédez à vos formations, tests et ressources</p>
-   <div class="langflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="Français">🇫🇷</button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English">🇬🇧</button></div>
+   <div class="langflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="FranÃ§ais" aria-label="FranÃ§ais"><svg width="34" height="23" viewBox="0 0 3 2" role="img" aria-label="Drapeau franÃ§ais"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"><svg width="34" height="23" viewBox="0 0 60 30" role="img" aria-label="Drapeau anglais"><clipPath id="uks"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uks)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button></div>
    <label>Profil</label>
    <select id="role" class="input" onchange="fillLogin()">
     <option value="learner">👩‍🎓 Apprenant</option><option value="trainer">👩‍🏫 Formateur</option>
@@ -230,7 +252,7 @@ body.dark .langflag.active{background:#223042}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.26.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.27.</p>
   </div>
  </div>
 </div>
@@ -427,9 +449,9 @@ function login(){
  }
  if(!matched){toast("Email ou mot de passe incorrect");return;}
  session={role:r,userId:matched.id};
- document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
  document.getElementById("roleLabel").textContent={learner:"Apprenant",trainer:"Formateur",admin:"Administrateur",manager:"Responsable"}[r];
- buildNav();show("dashboard");
+ try{buildNav();show("dashboard");}catch(err){session=null;toast("Erreur \u00e0 la connexion : "+err.message);return;}
+ document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
 }
 function logout(){session=null;document.getElementById("app").classList.add("hidden");document.getElementById("login").classList.remove("hidden")}
 function openSignup(){
@@ -465,7 +487,7 @@ let LANG='fr';
 try{LANG=localStorage.getItem('sissi_lang')||'fr';}catch(e){}
 function T(fr,en){ return (LANG==='en'&&en)?en:fr; }
 function setLang(l){ LANG=l; try{localStorage.setItem('sissi_lang',l);}catch(e){} const ls=document.getElementById('langSel'); if(ls)ls.value=l; applyStaticI18N(); if(session){buildNav();render();} }
-function toggleDark(){ document.body.classList.toggle('dark'); try{localStorage.setItem('sissi_dark',document.body.classList.contains('dark')?'1':'0');}catch(e){} const b=document.getElementById('darkBtn'); if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\ufe0f':'\ud83c\udf19'; buildNav(); if(session)render(); }
+function toggleDark(){ document.body.classList.toggle('dark'); try{localStorage.setItem('sissi_dark',document.body.classList.contains('dark')?'1':'0');}catch(e){} const b=document.getElementById('darkBtn'); if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\ufe0f':'\ud83c\udf19'; if(session){buildNav();render();} }
 function applyStaticI18N(){
  const lb=document.querySelector('.loginbox'); if(!lb)return;
  const h2=lb.querySelector('h2'); if(h2)h2.textContent=T('Connexion \u00e0 votre espace','Sign in to your space');

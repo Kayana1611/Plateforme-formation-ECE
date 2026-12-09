@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.39</title>
+<title>Plateforme SISSI — V2.40</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit}
 .card h3 svg.stepico,.card h3 svg.brandico{vertical-align:-6px;margin-right:10px}
 h2 svg.brandico{vertical-align:-7px;margin-right:10px}
 .brandico{flex:none;margin-right:10px;vertical-align:-7px}
-/* V2.39 : design affine - logo agrandi, filigrane discret, touches dorées */
+/* V2.40 : design affine - logo agrandi, filigrane discret, touches dorées */
 .card{position:relative}
 .card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda6b8c,transparent);pointer-events:none}
 .modalbox{position:relative}
@@ -179,7 +179,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.39 : mode sombre anthracite bleu nuit */
+/* V2.40 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#10151f,#0b0f16 55%,#0f1520) fixed;color:#e9eef6}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -213,7 +213,7 @@ body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
 .topflags{margin:0;gap:6px}
 .topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
-/* V2.39 : menu utilisateur (bulle d'initiales) */
+/* V2.40 : menu utilisateur (bulle d'initiales) */
 .usermenu{position:relative;display:inline-flex}
 .userdrop{position:absolute;right:0;top:calc(100% + 8px);background:#fffdf6;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 14px 34px #00000026;min-width:210px;padding:8px;z-index:60;animation:fadeUp .18s ease both}
 .userdrop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
@@ -225,7 +225,7 @@ body.dark .userdrop{background:#18202d;border-color:#263140}
 body.dark .userdrop button{color:#e9eef6}
 body.dark .userdrop button:hover{background:#223042}
 #avatarBtn{cursor:pointer;border:0;font-family:inherit;font-size:18px;padding:0}
-/* V2.39 : connexion lisible + drapeaux SVG + filigrane de connexion */
+/* V2.40 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -246,7 +246,7 @@ body.dark .userdrop button:hover{background:#223042}
 .modalbox .input{font-size:17px}
 .modalbox label{font-size:15px;font-weight:600}
 .modalbox .btn{font-size:16px}
-/* V2.39 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
+/* V2.40 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
 .content{padding:28px 28px 46px}
 .muted{line-height:1.55}
 .badge{letter-spacing:.2px}
@@ -264,7 +264,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .side::-webkit-scrollbar-thumb,.modalbox::-webkit-scrollbar-thumb{background:#e0813a38;border-radius:99px}
 .side::-webkit-scrollbar-track,.modalbox::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* V2.39 : cartes du tableau de bord homogenes + animations petillantes */
+/* V2.40 : cartes du tableau de bord homogenes + animations petillantes */
 .dash3>.card{display:flex;flex-direction:column}
 .dash3 .cardfoot{margin-top:auto;padding-top:14px}
 .btn{position:relative;overflow:hidden}
@@ -279,6 +279,21 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes heroText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .kpi{transition:transform .25s}
 .card:hover .kpi{transform:scale(1.04)}
+/* V2.40 : cloche de notifications dans la barre du haut */
+.notifbell{position:relative}
+#notifBtn{cursor:pointer;border:0;font-family:inherit;font-size:17px;padding:0}
+.notifbadge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--brown));color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #88281040}
+body.dark .notifbadge{background:linear-gradient(135deg,#f0b429,#c0392b);color:#1a2230}
+.notifdrop{min-width:320px;max-width:360px}
+.notiflist{max-height:300px;overflow:auto}
+.notifitem{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:9px 12px;font-family:inherit;font-size:14.5px;color:var(--text);cursor:pointer;line-height:1.4}
+.notifitem:hover{background:#fff4e6}
+.notifitem.unread{background:#ffda6b26;font-weight:600}
+.notifitem.unread:hover{background:#ffda6b3d}
+body.dark .notifitem{color:#e9eef6}
+body.dark .notifitem:hover{background:#223042}
+body.dark .notifitem.unread{background:#f0b4291f}
+.notifitem .ndate{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 </style>
 </head>
 <body>
@@ -307,14 +322,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.39.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.40.</p>
   </div>
  </div>
 </div>
 
 <div id="app" class="app hidden">
 <aside class="side"><div class="logo-side" role="img" aria-label="Logo SISSI"></div><div class="brand">Plateforme <span>SISSI</span></div><div id="nav" class="nav"></div></aside>
-<main class="main"><header class="top"><span id="roleLabel" class="muted"></span><div class="langflags topflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="Français" aria-label="Français"><svg width="26" height="18" viewBox="0 0 3 2" role="img" aria-label="Français"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"><svg width="26" height="18" viewBox="0 0 60 30" role="img" aria-label="English"><clipPath id="uksT"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uktT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uksT)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uktT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button></div><button id="darkBtn" class="btn secondary" style="padding:7px 12px" onclick="toggleDark()" title="Mode sombre / Dark mode">🌙</button><span>🔔</span><div class="usermenu"><button type="button" class="avatar" id="avatarBtn" onclick="toggleUserMenu(event)">S</button><div id="userdrop" class="userdrop hidden"></div></div></header><div id="content" class="content"></div></main>
+<main class="main"><header class="top"><span id="roleLabel" class="muted"></span><div class="langflags topflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="Français" aria-label="Français"><svg width="26" height="18" viewBox="0 0 3 2" role="img" aria-label="Français"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"><svg width="26" height="18" viewBox="0 0 60 30" role="img" aria-label="English"><clipPath id="uksT"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uktT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uksT)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uktT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button></div><button id="darkBtn" class="btn secondary" style="padding:7px 12px" onclick="toggleDark()" title="Mode sombre / Dark mode">🌙</button><div class="usermenu"><button type="button" class="avatar notifbell" id="notifBtn" onclick="toggleNotifDrop(event)" title="Notifications">🔔<span id="notifBadge" class="notifbadge hidden"></span></button><div id="notifdrop" class="userdrop notifdrop hidden"></div></div><div class="usermenu"><button type="button" class="avatar" id="avatarBtn" onclick="toggleUserMenu(event)">S</button><div id="userdrop" class="userdrop hidden"></div></div></header><div id="content" class="content"></div></main>
 </div>
 <div id="modal" class="modal hidden"><div id="modalbox" class="modalbox"></div></div><div id="toast" class="toast"></div>
 <div class="watermark" aria-hidden="true"></div>
@@ -542,7 +557,7 @@ function saveSignup(){
 let LANG='fr';
 try{LANG=localStorage.getItem('sissi_lang')||'fr';}catch(e){}
 function T(fr,en){ return (LANG==='en'&&en)?en:fr; }
-function setLang(l){ LANG=l; try{localStorage.setItem('sissi_lang',l);}catch(e){} const ls=document.getElementById('langSel'); if(ls)ls.value=l; applyStaticI18N(); if(session){buildNav();render();} }
+function setLang(l){ LANG=l; try{localStorage.setItem('sissi_lang',l);}catch(e){} const ls=document.getElementById('langSel'); if(ls)ls.value=l; applyStaticI18N(); if(session){buildNav();render();} refreshNotifBadge(); const nd=document.getElementById('notifdrop'); if(nd&&!nd.classList.contains('hidden'))buildNotifDrop(); }
 function toggleDark(){ document.body.classList.toggle('dark'); try{localStorage.setItem('sissi_dark',document.body.classList.contains('dark')?'1':'0');}catch(e){} const b=document.getElementById('darkBtn'); if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\ufe0f':'\ud83c\udf19'; if(session){buildNav();render();} }
 function applyStaticI18N(){
  const lb=document.querySelector('.loginbox'); if(!lb)return;
@@ -951,7 +966,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   try{if(localStorage.getItem('sissi_dark')==='1')document.body.classList.add('dark');}catch(e){}
 applyStaticI18N();
 if(session) buildNav();
- document.addEventListener('click',function(e){const d=document.getElementById('userdrop');if(d&&!d.classList.contains('hidden')&&!e.target.closest('.usermenu'))d.classList.add('hidden');});
+ document.addEventListener('click',function(e){const d=document.getElementById('userdrop');if(d&&!d.classList.contains('hidden')&&!e.target.closest('.usermenu'))d.classList.add('hidden');const nd=document.getElementById('notifdrop');if(nd&&!nd.classList.contains('hidden')&&!e.target.closest('.usermenu'))nd.classList.add('hidden');});
 });
 function head(t,s){return `<h2 style="margin:0 0 5px">${t}</h2><p class="muted" style="margin-top:0">${s}</p>`}
 function currentUser(){return db.users.find(u=>u.id===session?.userId)||db.users[0]}
@@ -1134,6 +1149,7 @@ function render(){
  else if(session.role==="admin") renderAdmin(c);
  else renderManager(c);
  applyI18N();
+ refreshNotifBadge();
 }
 function renderLearner(c){
  if(page==="dashboard"){
@@ -1159,7 +1175,7 @@ function renderLearner(c){
   <div class="hero"><div><h1>Bonjour ${currentUser().firstName||"Sissi"} \ud83d\udc4b</h1><div class="muted">${t.name} \u00b7 parcours personnalis\u00e9 \u00b7 acc\u00e8s jusqu'au ${endAccess}</div></div><button class="btn light" onclick="show('formation')">Continuer ma formation \u2192</button></div>
 <div class="grid g3 dash3">
    <div class="card"><div class="seclabel">Ma formation</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3><div class="row"><b class="grow">Progression</b><b>${progress()}%</b></div><div class="progress" style="margin-top:8px"><div class="bar" style="width:${progress()}%"></div></div><p class="muted" style="margin:10px 0 0">${validated} / ${nb} module(s) valid\u00e9(s) \u00b7 ${startAccess?`${T('Du ','From ')}${startAccess}${T(' au ',' to ')}${endAccess}`:`Acc\u00e8s jusqu'au ${endAccess}`} \u00b7 \u23f1\ufe0f Temps pass\u00e9 : ${fmtDuration(trainingTime(t.name))}</p><div class="cardfoot"><button class="btn" onclick="show('formation')">Continuer ma formation \u2192</button></div></div>
-   <div class="card"><div class="seclabel">\u00c0 faire</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3>${todoHTML}<div class="cardfoot"><p class="muted" style="margin:0;font-size:14px">\ud83d\udd14 ${db.notifications.filter(n=>n.userId===1&&!n.read).length} notification(s) non lue(s) \u00b7 <a href="javascript:void(0)" onclick="markNotifications()">tout marquer comme lues</a></p></div></div>
+   <div class="card"><div class="seclabel">\u00c0 faire</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3>${todoHTML}<div class="cardfoot"><button class="btn" onclick="show('formation')">${T('Reprendre le parcours →','Resume my training →')}</button></div></div>
    <div class="card"><div class="seclabel">Prochaine \u00e9tape</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3><div class="listrow"><div class="grow"><b>Module ${nx+1} \u2014 ${t.modules[nx][0]}</b><div class="muted">${ms?.[String(nx+1)]?.test?"R\u00e9aliser l'exercice d\u00e9bloqu\u00e9.":"Consulter le cours puis valider le test du module."}</div></div></div><div class="cardfoot"><button class="btn" onclick="show('formation')">Commencer le module \u2192</button></div></div>
   </div>
   <div style="height:16px"></div>
@@ -1492,7 +1508,15 @@ function markExerciseDone(id){
  save();closeModal();toast("Exercice enregistré ✓");render();
 }
 function submitExercise(id){markExerciseDone(id)}
-function markNotifications(){db.notifications.filter(n=>n.userId===1).forEach(n=>n.read=true);save();toast("Notifications lues");render()}
+function notifUserId(){ return (session&&session.userId)?session.userId:1; }
+function myNotifications(){ return (db.notifications||[]).filter(n=>n.userId===notifUserId()); }
+function unreadCount(){ return myNotifications().filter(n=>!n.read).length; }
+function refreshNotifBadge(){ const b=document.getElementById('notifBadge'); if(!b)return; const n=unreadCount(); if(n>0){ b.textContent=n>99?'99+':String(n); b.classList.remove('hidden'); } else { b.textContent=''; b.classList.add('hidden'); } }
+function toggleNotifDrop(e){ e.stopPropagation(); const d=document.getElementById('notifdrop'); if(!d)return; if(d.classList.contains('hidden')){ buildNotifDrop(); d.classList.remove('hidden'); } else d.classList.add('hidden'); }
+function closeNotifDrop(){ const d=document.getElementById('notifdrop'); if(d)d.classList.add('hidden'); }
+function buildNotifDrop(){ const d=document.getElementById('notifdrop'); if(!d)return; const list=myNotifications().slice().reverse(); const n=unreadCount(); const items=list.map((x,i)=>`<button type="button" class="notifitem${x.read?'':' unread'}" onclick="markNotifReadAt(${i})"><span class="ntext">${escHTML(String(x.text||''))}</span>${x.date?`<span class="ndate">${escHTML(String(x.date))}</span>`:''}</button>`).join(''); d.innerHTML=`<div class="uhead"><b>🔔 ${T('Notifications','Notifications')}</b><span>${n?`${n} ${T('non lue(s)','unread')}`:T('Aucune notification','No notifications')}</span></div><div class="notiflist">${items||`<p class="muted" style="margin:8px 12px">${T('Aucune notification','No notifications')}</p>`}</div>${n?`<button type="button" onclick="markNotifications()">✓ ${T('Tout marquer comme lu','Mark all as read')}</button>`:''}`; }
+function markNotifReadAt(i){ const x=myNotifications().slice().reverse()[i]; if(x&&!x.read){ x.read=true; save(); } buildNotifDrop(); refreshNotifBadge(); }
+function markNotifications(){ myNotifications().forEach(n=>n.read=true); save(); buildNotifDrop(); refreshNotifBadge(); toast(T('Notifications lues','Notifications marked as read')); render(); }
 function closeUserMenu(){ const d=document.getElementById('userdrop'); if(d)d.classList.add('hidden'); }
 function toggleUserMenu(e){ e.stopPropagation(); const d=document.getElementById('userdrop'); if(!d)return; if(d.classList.contains('hidden')){ buildUserDrop(); d.classList.remove('hidden'); } else d.classList.add('hidden'); }
 function buildUserDrop(){ const u=currentUser(); const d=document.getElementById('userdrop'); if(!d)return; const rl={learner:T('Apprenant','Learner'),trainer:T('Formateur','Trainer'),admin:T('Administrateur','Administrator'),manager:T('Responsable','Manager')}; const dark=document.body.classList.contains('dark'); d.innerHTML=`<div class="uhead"><b>${u?escHTML(displayName(u)):'\u2014'}</b><span>${rl[session.role]||''}</span></div>${session.role==='learner'?`<button type="button" onclick="show('profile');closeUserMenu()">${T('👤 Mon profil','👤 My profile')}</button>`:''}<button type="button" onclick="toggleDark();closeUserMenu()">${dark?T('\u2600\ufe0f Mode clair','\u2600\ufe0f Light mode'):T('🌙 Mode sombre','🌙 Dark mode')}</button><button type="button" onclick="logout();closeUserMenu()">${T('🚪 D\u00e9connexion','🚪 Logout')}</button>`; }

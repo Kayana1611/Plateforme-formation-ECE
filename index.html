@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.30</title>
+<title>Plateforme SISSI — V2.31</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -171,7 +171,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.30 : mode sombre anthracite bleu nuit */
+/* V2.31 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#10151f,#0b0f16 55%,#0f1520) fixed;color:#e9eef6}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -205,7 +205,7 @@ body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
 .topflags{margin:0;gap:6px}
 .topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
-/* V2.30 : menu utilisateur (bulle d'initiales) */
+/* V2.31 : menu utilisateur (bulle d'initiales) */
 .usermenu{position:relative;display:inline-flex}
 .userdrop{position:absolute;right:0;top:calc(100% + 8px);background:#fffdf6;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 14px 34px #00000026;min-width:210px;padding:8px;z-index:60;animation:fadeUp .18s ease both}
 .userdrop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
@@ -217,7 +217,7 @@ body.dark .userdrop{background:#18202d;border-color:#263140}
 body.dark .userdrop button{color:#e9eef6}
 body.dark .userdrop button:hover{background:#223042}
 #avatarBtn{cursor:pointer;border:0;font-family:inherit;font-size:18px;padding:0}
-/* V2.30 : connexion lisible + drapeaux SVG + filigrane de connexion */
+/* V2.31 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -266,7 +266,7 @@ body.dark .userdrop button:hover{background:#223042}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.30.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.31.</p>
   </div>
  </div>
 </div>
@@ -1051,7 +1051,7 @@ function renderLearner(c){
  else if(page==="resources") renderResources(c);
  else if(page==="documents"){ const bought=purchasedTrainings(); c.innerHTML=`${head("📄 Mes documents","Attestations générées par la plateforme — imprimez ou enregistrez en PDF")}<div class="list">${bought.map(name=>{const t=db.trainings.find(x=>x.name===name);const done=validatedModulesForTraining(name);const pct=progressForTraining(name);return `<div class="listrow"><div class="grow"><b>${brandBadge(name)}${name}</b><div class="muted">${done} / ${t?t.modules.length:0} module(s) validé(s) · ${pct}%</div></div><span class="badge ${pct===100?'ok':done?'doing':'lock'}">${pct===100?'✓ Formation validée':done?'En cours':'À commencer'}</span><button class="btn ${done?'':'secondary'}" ${done?'':'disabled'} onclick="openAttestation(${session.userId},${q(name)})">📄 Attestation</button></div>`}).join('')||'<div class="muted">Aucune formation attribuée.</div>'}</div><div class="card" style="margin-top:16px"><h3>📊 Bilan de compétences</h3><p class="muted">Retrouvez le détail de vos résultats dans vos scores et auprès de votre formateur.</p><button class="btn secondary" onclick="show('scores')">Voir mes scores</button></div>`; }
  else if(page==="messages"){ markLearnerMessagesRead(); const msgs=db.messages.filter(m=>m.from===session.userId||m.to===session.userId).slice().sort((a,b)=>b.id-a.id); c.innerHTML=`${backNav('dashboard','← Retour au tableau de bord')}${head("💬 Messagerie","Échangez avec votre formateur")}<div class="grid g2"><div class="card"><h3>✉️ Écrire à mon formateur</h3><textarea id="learnerMsgText" class="input" rows="4" placeholder="Votre message…"></textarea><div style="margin-top:12px"><button class="btn" onclick="learnerSendMessage()">📤 Envoyer</button></div></div><div class="card"><h3>📨 Messages (${msgs.length})</h3><div class="list" style="max-height:420px;overflow:auto">${msgs.map(m=>{const other=db.users.find(x=>x.id===(m.from===session.userId?m.to:m.from));const dir=m.from===session.userId?'Vous → '+(other?displayName(other):'formateur'):(other?displayName(other):'Formateur')+' → vous';return `<div class="listrow"><div class="grow"><b>${dir}</b><div style="margin-top:4px">${escHTML(m.text)}</div><div class="muted" style="margin-top:4px">${m.date||''}</div></div><button class="btn secondary" onclick="deleteMessage(${m.id})">🗑</button></div>`}).join('')||'<div class="muted">Aucun message pour le moment.</div>'}</div></div></div>`; }
- else if(page==="profile") { const u=currentUser(); const active=u.activeTraining||u.training||"—"; c.innerHTML=`${head("👤 Mon profil","Informations et sécurité")}<div class="card"><p><b>Nom :</b> ${displayName(u)}</p><p><b>Email :</b> ${u.email||"—"}</p><p><b>Formation :</b> ${active}</p><div style="margin-top:12px"><h3 style="margin:0 0 4px">📅 Dates de formation</h3><p class="muted" style="margin:0 0 8px">Établies par votre formateur · lecture seule</p>${learnerAccessDatesHTML(u)}</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn secondary" onclick="openEmailChange()">✉️ Modifier mon adresse e-mail</button> <button class="btn secondary" onclick="openContactAdmin()">📨 Contacter l’administrateur</button> <button class="btn secondary" onclick="openProfile()">Modifier</button><button class="btn" onclick="openChangeOwnPassword()">🔑 Modifier mon mot de passe</button></div></div>`; }
+ else if(page==="profile") { const u=currentUser(); const active=u.activeTraining||u.training||"—"; c.innerHTML=`${head("👤 Mon profil","Informations et sécurité")}<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px"><button class="btn secondary" onclick="openProfile()">✏️ Modifier</button><button class="btn" onclick="openChangeOwnPassword()">🔑 Modifier mon mot de passe</button><button class="btn secondary" onclick="openEmailChange()">✉️ Modifier mon adresse e-mail</button><button class="btn secondary" onclick="openContactAdmin()">📨 Contacter l’administrateur</button></div><div class="card"><p><b>Nom :</b> ${displayName(u)}</p><p><b>Email :</b> ${u.email||"—"}</p><p><b>Formation :</b> ${active}</p><div style="margin-top:12px"><h3 style="margin:0 0 4px">📅 Dates de formation</h3><p class="muted" style="margin:0 0 8px">Établies par votre formateur · lecture seule</p>${learnerAccessDatesHTML(u)}</div></div>`; }
 }
 function bestScore(){let a=db.attempts.filter(x=>x.userId===1);return a.length?Math.max(...a.map(x=>x.score)):84}
 const legacyTestQuestions=[

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.22</title>
+<title>Plateforme SISSI — V2.23</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -171,6 +171,31 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
+/* V2.23 : mode sombre */
+body.dark{background:linear-gradient(160deg,#241811,#1d130d 55%,#241610) fixed;color:#f3e7dc}
+body.dark .side{background:linear-gradient(180deg,#2b1d15,#231610),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#f3d9bd;box-shadow:2px 0 18px #00000073}
+body.dark .nav button{color:#e8c8a4}
+body.dark .nav button:hover{background:#ffffff0f}
+body.dark .top{background:linear-gradient(120deg,#2b1d15,#241811);border-bottom-color:#3d2a1c}
+body.dark .card{background:#2b1d15;border-color:#3d2a1c;box-shadow:0 6px 20px #00000059}
+body.dark .hero{background:linear-gradient(120deg,#3a2515,#33200f 45%,#4a2c12),var(--logo) right -30px center/250px no-repeat;background-size:180% 180%,auto;color:#ffe3c2}
+body.dark .hero .btn.light{background:#fffdf6;color:#882810}
+body.dark .input{background:#241811;border-color:#3d2a1c;color:#f3e7dc}
+body.dark .table th{color:#f0b429}
+body.dark .table th,body.dark .table td{border-bottom-color:#3d2a1c}
+body.dark .progress{background:#3d2a1c}
+body.dark .muted{color:#c9ab8f}
+body.dark .modalbox{background:#2b1d15;color:#f3e7dc}
+body.dark .rteditor,body.dark .rtbtn{background:#241811;border-color:#3d2a1c;color:#f3e7dc}
+body.dark .rtbtn:hover{background:#33220f}
+body.dark .rtview blockquote,body.dark .rteditor blockquote{background:#33220f}
+body.dark .loginbox{background:linear-gradient(180deg,#2b1d15,#241811)}
+body.dark .login{background:linear-gradient(140deg,#241811,#1d130d 35%,#241610 78%,#1a0f08),var(--logo) center 26%/340px no-repeat;background-size:220% 220%,auto}
+body.dark .loginbox h1,body.dark .loginbox h2{color:#f0b429}
+body.dark .backnav .btn{background:#2b1d15;color:#f0d9bd;border-color:#3d2a1c}
+body.dark .btn.secondary{background:#33220f;color:#f3e7dc}
+body.dark .num{background:#33220f;color:#f0b429}
+body.dark .avatar{background:#33220f}
 </style>
 </head>
 <body>
@@ -184,6 +209,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
   <div class="loginbox">
    <h2>Connexion à votre espace</h2>
    <p class="muted lead">Accédez à vos formations, tests et ressources</p>
+   <select id="langSelLogin" class="input" style="max-width:200px;margin:0 auto 10px" onchange="setLang(this.value)"><option value="fr">🇫🇷 Fran\u00e7ais</option><option value="en">🇬🇧 English</option></select>
    <label>Profil</label>
    <select id="role" class="input" onchange="fillLogin()">
     <option value="learner">👩‍🎓 Apprenant</option><option value="trainer">👩‍🏫 Formateur</option>
@@ -197,14 +223,14 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.22.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.23.</p>
   </div>
  </div>
 </div>
 
 <div id="app" class="app hidden">
 <aside class="side"><div class="logo-side" role="img" aria-label="Logo SISSI"></div><div class="brand">Plateforme <span>SISSI</span></div><div id="nav" class="nav"></div></aside>
-<main class="main"><header class="top"><span id="roleLabel" class="muted"></span><span>🔔</span><div class="avatar">S</div></header><div id="content" class="content"></div></main>
+<main class="main"><header class="top"><span id="roleLabel" class="muted"></span><select id="langSel" class="input" style="width:auto;padding:7px 10px;margin:0" onchange="setLang(this.value)"><option value="fr">🇫🇷 FR</option><option value="en">🇬🇧 EN</option></select><button id="darkBtn" class="btn secondary" style="padding:7px 12px" onclick="toggleDark()" title="Mode sombre / Dark mode">🌙</button><span>🔔</span><div class="avatar">S</div></header><div id="content" class="content"></div></main>
 </div>
 <div id="modal" class="modal hidden"><div id="modalbox" class="modalbox"></div></div><div id="toast" class="toast"></div>
 <div class="watermark" aria-hidden="true"></div>
@@ -428,6 +454,41 @@ function saveSignup(){
  document.getElementById("password").value=p;
  toast("Compte cr\u00e9\u00e9 \u2713 Connectez-vous avec vos identifiants.");
 }
+let LANG='fr';
+try{LANG=localStorage.getItem('sissi_lang')||'fr';}catch(e){}
+function T(fr,en){ return (LANG==='en'&&en)?en:fr; }
+function setLang(l){ LANG=l; try{localStorage.setItem('sissi_lang',l);}catch(e){} document.querySelectorAll('#langSel,#langSelLogin').forEach(s=>{if(s)s.value=l;}); applyStaticI18N(); if(session){buildNav();render();} }
+function toggleDark(){ document.body.classList.toggle('dark'); try{localStorage.setItem('sissi_dark',document.body.classList.contains('dark')?'1':'0');}catch(e){} const b=document.getElementById('darkBtn'); if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\ufe0f':'\ud83c\udf19'; buildNav(); if(session)render(); }
+function applyStaticI18N(){
+ const lb=document.querySelector('.loginbox'); if(!lb)return;
+ const h2=lb.querySelector('h2'); if(h2)h2.textContent=T('Connexion \u00e0 votre espace','Sign in to your space');
+ const lead=lb.querySelector('.lead'); if(lead)lead.textContent=T('Acc\u00e9dez \u00e0 vos formations, tests et ressources','Access your trainings, tests and resources');
+ const labels=lb.querySelectorAll('label');
+ if(labels[0])labels[0].textContent=T('Profil','Profile');
+ if(labels[1])labels[1].textContent=T('Adresse e-mail','Email address');
+ if(labels[2])labels[2].textContent=T('Mot de passe','Password');
+ if(labels[3])labels[3].innerHTML='<input type="checkbox" checked> '+T('Se souvenir de moi','Remember me');
+ const ro=lb.querySelectorAll('select#role option');
+ const rn=[T('\ud83d\udc69\u200d\ud83c\udf93 Apprenant','\ud83d\udc69\u200d\ud83c\udf93 Learner'),T('\ud83d\udc69\u200d\ud83c\udfeb Formateur','\ud83d\udc69\u200d\ud83c\udfeb Trainer'),T('\ud83d\udee0\ufe0f Administrateur','\ud83d\udee0\ufe0f Administrator'),T('\ud83d\udcca Responsable','\ud83d\udcca Manager')];
+ ro.forEach((o,i)=>{if(rn[i])o.textContent=rn[i];});
+ const btn=lb.querySelector('button.btn'); if(btn)btn.textContent=T('Se connecter','Sign in');
+ const lk=lb.querySelectorAll('.loginlinks a'); if(lk[0])lk[0].textContent=T('Mot de passe oubli\u00e9 ?','Forgot password?');
+ const su=lb.querySelector('.loginsignup'); if(su)su.innerHTML=T('Pas encore de compte ? ','No account yet? ')+'<a href="javascript:void(0)" onclick="openSignup()">'+T('S\u2019inscrire','Sign up')+'</a>';
+}
+function applyI18N(){
+ applyStaticI18N();
+ const b=document.getElementById('darkBtn'); if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\ufe0f':'\ud83c\udf19';
+ document.querySelectorAll('#langSel,#langSelLogin').forEach(s=>{if(s)s.value=LANG;});
+ if(LANG!=='en')return;
+ const c=document.getElementById('content'); if(!c)return;
+ const h1=c.querySelector('.hero h1'); if(h1&&h1.textContent.indexOf('Bonjour ')===0)h1.textContent='Hello '+h1.textContent.slice('Bonjour '.length);
+ const mutedPairs={'Progression':'Progress','Moyenne g\u00e9n\u00e9rale':'Overall average','Modules valid\u00e9s':'Modules validated','Tests r\u00e9ussis':'Tests passed'};
+ c.querySelectorAll('.muted').forEach(el=>{const t=el.textContent.trim();if(mutedPairs[t])el.textContent=mutedPairs[t];});
+ const secPairs={'Ma formation':'My training','\u00c0 faire':'To do','Prochaine \u00e9tape':'Next step'};
+ c.querySelectorAll('.seclabel').forEach(el=>{const t=el.textContent.trim();if(secPairs[t])el.textContent=secPairs[t];});
+ const btnPairs={'Continuer ma formation \u2192':'Continue my training \u2192','Commencer le module \u2192':'Start the module \u2192','Passer le test':'Take the test','Ouvrir le cours':'Open the lesson','Voir mes scores':'View my scores'};
+ c.querySelectorAll('button').forEach(el=>{const t=el.textContent.trim();if(btnPairs[t])el.textContent=btnPairs[t];});
+}
 function buildNav(){
  let common=[["dashboard","🏠 Tableau de bord"]];
  let arr=session.role==="learner"
@@ -437,8 +498,9 @@ function buildNav(){
  : session.role==="admin"
  ? common.concat([["users","\ud83d\udc65 Utilisateurs"],["catalog","\ud83d\udcda Catalogue"],["testsadmin","\ud83d\udcdd Tests & \u00e9valuations"],["contentedit","\u270f\ufe0f \u00c9dition contenus"],["questionbank","\ud83d\udcdd Banque de questions"],["payments","\ud83d\udcb3 Inscriptions & paiements"],["stats","\ud83d\udcca Statistiques"],["exports","\u2b07\ufe0f Rapports & exports"],["security","\ud83d\udd10 S\u00e9curit\u00e9"]])
  : common.concat([["learners","\ud83d\udc65 Suivi des apprenants"],["pilotage","\ud83d\udcca Pilotage global"],["stats","\ud83d\udcc8 Statistiques"],["formations","\ud83d\udcda Activit\u00e9 des formations"],["exports","\u2b07\ufe0f Rapports & exports"]]);
- arr.splice(arr.length-1,0,["calendar","\ud83d\udcc5 Calendrier"]);arr.push(["logout","🚪 Déconnexion"]);
- document.getElementById("nav").innerHTML=arr.map(x=>`<button class="${x[0]===page?'active':''}" onclick="${x[0]==='logout'?'logout()':x[0]==='questionbank'?'openQuestionBank()':`show('${x[0]}')`}">${x[1]}</button>`).join("");
+ arr.splice(arr.length-1,0,["calendar","\ud83d\udcc5 Calendrier"]);arr.splice(arr.length-1,0,["darkmode",document.body.classList.contains('dark')?"\u2600\ufe0f Mode clair":"\ud83c\udf19 Mode sombre"]);arr.push(["logout","🚪 Déconnexion"]);
+if(LANG==='en'){const NE={'\ud83c\udfe0 Tableau de bord':'\ud83c\udfe0 Dashboard','\ud83d\udcda Ma formation':'\ud83d\udcda My training','\ud83d\udcdd Tests & \u00e9valuations':'\ud83d\udcdd Tests & assessments','\ud83c\udfaf Simulateur TOSA':'\ud83c\udfaf TOSA simulator','\ud83d\udcca Mes scores & progression':'\ud83d\udcca My scores & progress','\ud83d\udcbb Mes exercices':'\ud83d\udcbb My exercises','\ud83c\udfc6 Mes comp\u00e9tences':'\ud83c\udfc6 My skills','\ud83d\udcc2 Mes ressources':'\ud83d\udcc2 My resources','\ud83d\udcdc Mes documents':'\ud83d\udcdc My documents','\ud83d\udcac Messages':'\ud83d\udcac Messages','\ud83d\udc64 Mon profil':'\ud83d\udc64 My profile','\ud83d\udcc5 Calendrier':'\ud83d\udcc5 Calendar','\ud83d\udc65 Mes apprenants':'\ud83d\udc65 My learners','\ud83d\udcbb Exercices \u00e0 corriger':'\ud83d\udcbb Exercises to grade','\ud83d\udcdd Tests & r\u00e9sultats':'\ud83d\udcdd Tests & results','\u270f\ufe0f \u00c9dition contenus':'\u270f\ufe0f Content editing','\ud83d\udcdd Banque de questions':'\ud83d\udcdd Question bank','\ud83d\udee0\ufe0f Utilisateurs':'\ud83d\udee0\ufe0f Users','\ud83d\udcda Catalogue':'\ud83d\udcda Catalog','\ud83d\udcb3 Inscriptions & paiements':'\ud83d\udcb3 Enrolments & payments','\ud83d\udcca Statistiques':'\ud83d\udcca Statistics','\u2b07\ufe0f Rapports & exports':'\u2b07\ufe0f Reports & exports','\ud83d\udd10 S\u00e9curit\u00e9':'\ud83d\udd10 Security','\ud83d\udc65 Suivi des apprenants':'\ud83d\udc65 Learner follow-up','\ud83d\udcca Pilotage global':'\ud83d\udcca Global steering','\ud83d\udcc8 Statistiques':'\ud83d\udcc8 Statistics','\ud83d\udcda Activit\u00e9 des formations':'\ud83d\udcda Training activity','\ud83d\udeaa D\u00e9connexion':'\ud83d\udeaa Logout','\u2600\ufe0f Mode clair':'\u2600\ufe0f Light mode','\ud83c\udf19 Mode sombre':'\ud83c\udf19 Dark mode'};arr=arr.map(x=>[x[0],NE[x[1]]||x[1]]);}
+ document.getElementById("nav").innerHTML=arr.map(x=>`<button class="${x[0]===page?'active':''}" onclick="${x[0]==='logout'?'logout()':x[0]==='darkmode'?'toggleDark()':x[0]==='questionbank'?'openQuestionBank()':`show('${x[0]}')`}">${x[1]}</button>`).join("");
 }
 let navHistory=[];
 let suppressBrowserHistory=false;
@@ -473,7 +535,9 @@ window.addEventListener('DOMContentLoaded',()=>{
   const target=initial||page||'dashboard';
   history.replaceState({...(history.state||{}),page:target},'', '#'+encodeURIComponent(target));
   page=target;
-  if(session) buildNav();
+  try{if(localStorage.getItem('sissi_dark')==='1')document.body.classList.add('dark');}catch(e){}
+applyStaticI18N();
+if(session) buildNav();
 });
 function head(t,s){return `<h2 style="margin:0 0 5px">${t}</h2><p class="muted" style="margin-top:0">${s}</p>`}
 function currentUser(){return db.users.find(u=>u.id===session?.userId)||db.users[0]}
@@ -649,6 +713,7 @@ function render(){
  else if(session.role==="trainer") renderTrainer(c);
  else if(session.role==="admin") renderAdmin(c);
  else renderManager(c);
+ applyI18N();
 }
 function renderLearner(c){
  if(page==="dashboard"){

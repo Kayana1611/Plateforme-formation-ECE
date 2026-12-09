@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.17</title>
+<title>Plateforme SISSI — V2.18</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -186,7 +186,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.17.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.18.</p>
   </div>
  </div>
 </div>
@@ -452,7 +452,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   const target=initial||page||'dashboard';
   history.replaceState({...(history.state||{}),page:target},'', '#'+encodeURIComponent(target));
   page=target;
-  buildNav();
+  if(session) buildNav();
 });
 function head(t,s){return `<h2 style="margin:0 0 5px">${t}</h2><p class="muted" style="margin-top:0">${s}</p>`}
 function currentUser(){return db.users.find(u=>u.id===session?.userId)||db.users[0]}

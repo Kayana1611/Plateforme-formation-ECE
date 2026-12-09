@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.21</title>
+<title>Plateforme SISSI — V2.22</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -160,6 +160,17 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
  #attestSheet .attestactions{display:none!important}
  #attestSheet .attestsheet{box-shadow:none;max-width:none;border-radius:0;padding:6mm 2mm}
 }
+/* V2.22 : editeur enrichi des lecons */
+.rtbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.rtbtn{border:1.5px solid var(--border);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px;font-family:inherit;color:var(--text)}
+.rtbtn:hover{border-color:var(--orange);background:#fff4e6}
+.rteditor{border:1.5px solid var(--border);border-radius:12px;background:#fff;padding:12px 14px;min-height:110px;font-family:inherit;font-size:15px;line-height:1.6;outline:none;max-height:340px;overflow:auto}
+.rteditor:focus{border-color:var(--orange)}
+.rteditor h3{margin:10px 0 6px}.rteditor h4{margin:8px 0 5px}
+.rteditor ul,.rteditor ol{margin:8px 0;padding-left:22px}
+.rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
+.rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
+.rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 </style>
 </head>
 <body>
@@ -186,7 +197,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.21.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.22.</p>
   </div>
  </div>
 </div>
@@ -806,7 +817,7 @@ function memoContent(n){
  if(custom) return custom;
  return t.name==='Word Débutant'?(beginner[n-1]||["Mémo — Notions clés","Retrouvez ici les notions essentielles du module."]):["Mémo — Notions clés du module","Retrouvez ici les notions essentielles, les commandes à retenir et les points de vigilance du module. Relisez ce mémo avant de réaliser l’exercice pratique."];
 }
-function openMemo(n){ const m=memoContent(n); showModal(`${backNav('module','← Retour au module')}<h2>🗒️ ${m[0]}</h2><span class="badge doing">${training().name} · Module ${n}</span><div class="card" style="margin-top:14px"><p style="line-height:1.7">${m[1]}</p></div><button class="btn" onclick="closeModal()">Fermer</button>`); }
+function openMemo(n){ const m=memoContent(n); showModal(`${backNav('module','← Retour au module')}<h2>🗒️ ${m[0]}</h2><span class="badge doing">${training().name} · Module ${n}</span><div class="card" style="margin-top:14px"><div class="rtview" style="line-height:1.7">${rtHTML(m[1])}</div></div><button class="btn" onclick="closeModal()">Fermer</button>`); }
 function renderModule(c){
  ensureState();
  const n=window.currentModule||moduleIndex()+1, m=training().modules[n-1]||training().modules[0], st=trainingState().moduleState[String(n)];
@@ -829,7 +840,7 @@ function openCourse(n){
  const t=training(), m=t.modules[n-1], st=trainingState().moduleState[String(n)];
  if(!st?.unlocked){toast("Ce module est verrouillé");return;}
  const details=courseContentFor(t,n);
- showModal(`${backNav('module','← Retour au module')}<h2>📄 Cours — Module ${n}</h2><span class="badge doing">${t.name}</span><div class="card" style="margin-top:14px"><h3>🎯 ${details[0]}</h3><p>${details[1]}</p><p class="muted">Prenez connaissance de ce contenu avant de réaliser l’exercice pratique.</p></div><div class="card" style="margin-top:12px;background:#f3faf6"><h3>✅ Validation de lecture</h3><p>Après lecture du cours, cliquez sur le bouton ci-dessous. L’exercice pratique sera alors débloqué.</p><button class="btn" onclick="markStage('course');closeModal()">✓ J’ai consulté le cours</button></div>`);
+ showModal(`${backNav('module','← Retour au module')}<h2>📄 Cours — Module ${n}</h2><span class="badge doing">${t.name}</span><div class="card" style="margin-top:14px"><h3>🎯 ${details[0]}</h3><div class="rtview" style="margin:0">${rtHTML(details[1])}</div><p class="muted">Prenez connaissance de ce contenu avant de réaliser l’exercice pratique.</p></div><div class="card" style="margin-top:12px;background:#f3faf6"><h3>✅ Validation de lecture</h3><p>Après lecture du cours, cliquez sur le bouton ci-dessous. L’exercice pratique sera alors débloqué.</p><button class="btn" onclick="markStage('course');closeModal()">✓ J’ai consulté le cours</button></div>`);
 }
 function showExercise(n){
  ensureState();
@@ -1246,8 +1257,8 @@ function renderContentEditor(c){
  <div class="card"><div class="row" style="flex-wrap:wrap"><div class="grow"><label>Formation</label><select class="input" onchange="ceSetTraining(this.value)">${db.trainings.map(x=>`<option value="${x.name}" ${x.name===t.name?'selected':''}>${x.name}</option>`).join('')}</select></div><div class="grow"><label>Module</label><select class="input" onchange="ceSetModule(this.value)">${t.modules.map((m,i)=>`<option value="${i+1}" ${i+1===n?'selected':''}>Module ${i+1} \u2014 ${m[0]}</option>`).join('')}</select></div></div></div>
  <div class="card" style="margin-top:16px"><h3>\ud83d\udcd6 Le\u00e7on du module ${n}</h3>
   <label>Titre du module</label><input id="ceTitle" class="input" value="${esc(t.modules[n-1][0])}">
-  <label>Contenu du cours</label><textarea id="ceCourse" class="input" rows="4">${esc(ov.course??((extraTrainingCourse[t.name]||{})[n]?.[1]??courseContentFor(t,n)[1]))}</textarea>
-  <label>Contenu du m\u00e9mo</label><textarea id="ceMemo" class="input" rows="3">${esc(ov.memo??((extraTrainingContent[t.name]||{})[n]?.[1]??""))}</textarea>
+  <label>Contenu du cours</label><div class="rtbar"><button type="button" class="rtbtn" onmousedown="event.preventDefault()" onclick="rtCmd('bold')"><b>G</b></button><button type="button" class="rtbtn" onmousedown="event.preventDefault()" onclick="rtCmd('italic')"><i>I</i></button><button type="button" class="rtbtn" onmousedown="event.preventDefault()" onclick="rtCmd('underline')"><u>S</u></button><button type="button" class="rtbtn" onclick="rtCmd('formatBlock','H3')">Titre</button><button type="button" class="rtbtn" onclick="rtCmd('formatBlock','H4')">Sous-titre</button><button type="button" class="rtbtn" onclick="rtCmd('formatBlock','P')">¶ Texte</button><button type="button" class="rtbtn" onclick="rtCmd('insertUnorderedList')">• Liste</button><button type="button" class="rtbtn" onclick="rtCmd('insertOrderedList')">1. Liste</button><button type="button" class="rtbtn" onclick="rtCmd('formatBlock','BLOCKQUOTE')">Citation</button><button type="button" class="rtbtn" onclick="rtLink()">Lien</button><button type="button" class="rtbtn" onclick="rtCmd('removeFormat')">Effacer le format</button></div><div id="ceCourse" class="rteditor" contenteditable="true">${rtHTML(ov.course??((extraTrainingCourse[t.name]||{})[n]?.[1]??courseContentFor(t,n)[1]))}</div>
+  <label>Contenu du m\u00e9mo</label><div class="rtbar"><button type="button" class="rtbtn" onmousedown="event.preventDefault()" onclick="rtCmd('bold')"><b>G</b></button><button type="button" class="rtbtn" onmousedown="event.preventDefault()" onclick="rtCmd('italic')"><i>I</i></button><button type="button" class="rtbtn" onmousedown="event.preventDefault()" onclick="rtCmd('underline')"><u>S</u></button><button type="button" class="rtbtn" onclick="rtCmd('formatBlock','H3')">Titre</button><button type="button" class="rtbtn" onclick="rtCmd('formatBlock','H4')">Sous-titre</button><button type="button" class="rtbtn" onclick="rtCmd('formatBlock','P')">¶ Texte</button><button type="button" class="rtbtn" onclick="rtCmd('insertUnorderedList')">• Liste</button><button type="button" class="rtbtn" onclick="rtCmd('insertOrderedList')">1. Liste</button><button type="button" class="rtbtn" onclick="rtCmd('formatBlock','BLOCKQUOTE')">Citation</button><button type="button" class="rtbtn" onclick="rtLink()">Lien</button><button type="button" class="rtbtn" onclick="rtCmd('removeFormat')">Effacer le format</button></div><div id="ceMemo" class="rteditor" contenteditable="true">${rtHTML(ov.memo??((extraTrainingContent[t.name]||{})[n]?.[1]??""))}</div>
   <div style="margin-top:12px"><button class="btn" onclick="saveLessonContent()">\ud83d\udcbe Enregistrer la le\u00e7on</button> <button class="btn secondary" onclick="resetLessonContent()">R\u00e9initialiser</button></div></div>
  <div class="card" style="margin-top:16px"><h3>\ud83d\udcbb Exercice et corrig\u00e9 du module ${n}</h3>
   <label>Titre de l'exercice</label><input id="ceExTitle" class="input" value="${esc(ex.title)}">
@@ -1260,14 +1271,17 @@ function renderContentEditor(c){
   </div>
  <div class="card" style="margin-top:16px"><h3>\ud83d\udcdd Questionnaire du module</h3><p class="muted">Les questions sont g\u00e9r\u00e9es dans la banque de questions : cr\u00e9ez, modifiez ou supprimez chaque question et sa bonne r\u00e9ponse.</p><button class="btn" onclick="openQuestionBank()">\ud83d\udcdd Ouvrir la banque de questions</button></div>`;
 }
+function rtHTML(s){ s=String(s||''); return s.indexOf('<')>=0?s:escHTML(s).replace(/\n/g,'<br>'); }
+function rtCmd(cmd,val){ document.execCommand(cmd,false,val||null); }
+function rtLink(){ const url=window.prompt('Adresse du lien (https://…)'); if(url) rtCmd('createLink',url); }
 function ceSetTraining(name){ window.ceTraining=name; window.ceModule=1; render(); }
 function ceSetModule(nv){ window.ceModule=+nv; render(); }
 function saveLessonContent(){
  const t=db.trainings.find(x=>x.name===window.ceTraining), n=window.ceModule;
  if(!t)return;
  const title=document.getElementById("ceTitle")?.value.trim();
- const course=document.getElementById("ceCourse")?.value||"";
- const memo=document.getElementById("ceMemo")?.value||"";
+ const course=document.getElementById("ceCourse")?.innerHTML||"";
+ const memo=document.getElementById("ceMemo")?.innerHTML||"";
  if(title) t.modules[n-1][0]=title;
  db.lessonContent=db.lessonContent||{};
  db.lessonContent[t.name]=db.lessonContent[t.name]||{};

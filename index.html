@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.19</title>
+<title>Plateforme SISSI — V2.20</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -186,7 +186,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.19.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.20.</p>
   </div>
  </div>
 </div>
@@ -321,6 +321,7 @@ function migrateLegacyData(db){
 }
 let db=JSON.parse(localStorage.getItem(DBKEY)||"null")||seed;
 if(!db.attempts) db.attempts=[]; if(!db.exercises) db.exercises=[]; if(!db.notifications) db.notifications=[]; if(!db.messages) db.messages=[]; if(!db.exerciseLists) db.exerciseLists={};
+if(!db.sessions){const __d=new Date(),__f=n=>{const x=new Date(__d.getFullYear(),__d.getMonth(),__d.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};db.sessions=[{id:1,trainingName:'Word Débutant',module:1,title:'Session de démarrage — prise en main',date:__f(2),time:'09:30',audience:'all',note:'Présentiel ou visio'},{id:2,trainingName:'Excel Initiation',module:2,title:'Atelier formules et fonctions',date:__f(5),time:'14:00',audience:'all',note:''},{id:3,trainingName:'Découverte IA',module:1,title:'Webinaire — bien débuter avec l’IA',date:__f(8),time:'10:00',audience:'all',note:'Lien visio envoyé par messagerie'}];}
 const migratedLegacy=migrateLegacyData(db);
 const repairedFromAttempts=repairHistoryFromAttempts(db);
 if(migratedLegacy || repairedFromAttempts) localStorage.setItem(DBKEY,JSON.stringify(db));
@@ -416,7 +417,7 @@ function buildNav(){
  : session.role==="admin"
  ? common.concat([["users","\ud83d\udc65 Utilisateurs"],["catalog","\ud83d\udcda Catalogue"],["testsadmin","\ud83d\udcdd Tests & \u00e9valuations"],["contentedit","\u270f\ufe0f \u00c9dition contenus"],["questionbank","\ud83d\udcdd Banque de questions"],["payments","\ud83d\udcb3 Inscriptions & paiements"],["stats","\ud83d\udcca Statistiques"],["exports","\u2b07\ufe0f Rapports & exports"],["security","\ud83d\udd10 S\u00e9curit\u00e9"]])
  : common.concat([["learners","\ud83d\udc65 Suivi des apprenants"],["pilotage","\ud83d\udcca Pilotage global"],["stats","\ud83d\udcc8 Statistiques"],["formations","\ud83d\udcda Activit\u00e9 des formations"],["exports","\u2b07\ufe0f Rapports & exports"]]);
- arr.push(["logout","🚪 Déconnexion"]);
+ arr.splice(arr.length-1,0,["calendar","\ud83d\udcc5 Calendrier"]);arr.push(["logout","🚪 Déconnexion"]);
  document.getElementById("nav").innerHTML=arr.map(x=>`<button class="${x[0]===page?'active':''}" onclick="${x[0]==='logout'?'logout()':x[0]==='questionbank'?'openQuestionBank()':`show('${x[0]}')`}">${x[1]}</button>`).join("");
 }
 let navHistory=[];
@@ -663,6 +664,7 @@ function renderLearner(c){
    <div class="card"><div class="muted">Tests r\u00e9ussis</div><div class="kpi">${testsPassed}</div><span class="badge ok">\u2713 Historique conserv\u00e9</span></div>
   </div>
   <div style="height:16px"></div>
+  <div class="card" style="margin-top:16px"><h3>\ud83d\udcc5 Prochaines sessions</h3>${upcomingSessionsHTML(3)}</div>
   <div class="card" style="margin-top:16px"><h3>\ud83d\udcda Ma formation : ${t.name}</h3><div class="list" style="margin-top:12px">${t.modules.map((m,i)=>`<div class="listrow"><div class="num">${i+1}</div><div class="grow"><b>${m[0]}</b><div class="progress" style="margin-top:8px"><div class="bar ${modPct(i+1)===100?'green':''}" style="width:${modPct(i+1)}%"></div></div></div><b>${modPct(i+1)}%</b></div>`).join('')}</div></div>
   <div class="card" style="margin-bottom:16px"><h3>🎓 Mes formations achetées</h3><div class="list" style="margin-top:12px">${purchasedTrainings().map((name,idx)=>{
    const t=db.trainings.find(x=>x.name===name);
@@ -688,6 +690,7 @@ function renderLearner(c){
  else if(page==="tosa") renderTosa(c);
  else if(page==="tests") renderTest(c);
  else if(page==="scores") renderScores(c);
+ else if(page==="calendar") renderCalendar(c);
  else if(page==="exercises") renderExercises(c);
  else if(page==="skills") { const t=training(), pct=progressForTraining(t.name), validated=currentUser().passportValidated?.[t.name]===true; c.innerHTML=`${backNav('dashboard','← Retour au tableau de bord')}${head("🏆 Passeport de compétences","Mis à jour à partir des validations des modules")}
  <div class="card" style="margin-bottom:15px"><div class="row"><div class="grow"><h3 style="margin:0">${t.name}</h3><p class="muted">Progression : <b>${pct}%</b></p></div><span class="badge ${validated?'ok':'doing'}">${validated?'✓ Passeport validé':'À valider'}</span></div><div class="progress" style="margin-top:10px"><div class="bar green" style="width:${pct}%"></div></div>${pct===100&&!validated?'<button class="btn green" style="margin-top:14px" onclick="validatePassport()">🏆 Valider mon passeport de compétences</button>':''}</div>
@@ -1357,6 +1360,7 @@ function renderTrainer(c){
   <div class="card" style="margin-top:18px"><h3>📄 Détail des tentatives</h3><table class="table"><tr><th>Apprenant</th><th>Date</th><th>Formation</th><th>Module</th><th>Score</th><th>Statut</th></tr>${atts.slice().reverse().map(a=>{const u=db.users.find(x=>x.id===a.userId);return `<tr><td><b>${u?displayName(u):'Apprenant inconnu'}</b></td><td>${parseResultDate(a.date)}</td><td>${a.trainingName||'—'}</td><td>${moduleLabel(a.trainingName||'Word Débutant',a.module)}</td><td><b>${a.score}%</b></td><td><span class="badge ${a.status==='passed'?'ok':'bad'}">${a.status==='passed'?'✓ Validé':'À revoir'}</span></td></tr>`}).join('')||'<tr><td colspan="6" class="muted">Aucun résultat enregistré.</td></tr>'}</table></div>`;
 }
  else if(page==='contentedit') renderContentEditor(c);
+ else if(page==='calendar') renderCalendar(c);
  else if(page==='messages'){ const msgs=db.messages.filter(m=>m.from===session.userId||m.to===session.userId).slice().sort((a,b)=>b.id-a.id); const unread=msgs.filter(m=>m.to===session.userId&&!m.read).length; c.innerHTML=`${head('💬 Messagerie','Échangez avec vos apprenants')}<div class="grid g2"><div class="card"><h3>✉️ Nouveau message</h3><label>Destinataire</label><select id="msgTo" class="input">${learners.map(u=>`<option value="${u.id}">${displayName(u)}</option>`).join('')||'<option value="">Aucun apprenant</option>'}</select><label>Message</label><textarea id="msgText" class="input" rows="4" placeholder="Votre message…"></textarea><div style="margin-top:12px"><button class="btn" onclick="trainerSendMessage()">📤 Envoyer</button></div><p class="muted" style="margin-top:10px">${unread} message(s) non lu(s) · ${msgs.length} message(s) au total</p></div><div class="card"><h3>📨 Conversation</h3><div class="list" style="max-height:460px;overflow:auto">${msgs.map(m=>{const other=db.users.find(x=>x.id===(m.from===session.userId?m.to:m.from));const dir=m.from===session.userId?'Vous → '+(other?displayName(other):'—'):(other?displayName(other):'—')+' → vous';return `<div class="listrow"><div class="grow"><b>${dir}</b>${m.to===session.userId&&!m.read?' <span class="badge warn">non lu</span>':''}<div style="margin-top:4px">${escHTML(m.text)}</div><div class="muted" style="margin-top:4px">${m.date||''}</div></div>${m.from!==session.userId?`<button class="btn secondary" onclick="trainerReplyTo(${m.from})">Répondre</button>`:''}<button class="btn secondary" onclick="deleteMessage(${m.id})">🗑</button></div>`}).join('')||'<div class="muted">Aucun message pour le moment.</div>'}</div></div></div>`; }
 }
 function correctExercise(id){openCorrectionDetail(id)}
@@ -1393,6 +1397,70 @@ function closeAttestation(){ const s=document.getElementById('attestSheet'); if(
 
 function openLearnerDatesAdmin(userId){ const u=db.users.find(x=>x.id===userId); if(!u||u.role!=="learner")return; normalizeLearner(u); const rows=(u.purchasedTrainings||[]).map(name=>{const a=ensureTrainingAccess(u,name),st=accessStatus(u,name);return `<div class="card" style="margin:10px 0"><div class="row" style="flex-wrap:wrap"><div class="grow"><b>${name}</b><div class="muted">Statut : <span class="badge ${st.className}">${st.label}</span></div></div><input class="input" id="adminStart_${u.id}_${encodeURIComponent(name)}" type="date" value="${a.startDate||''}" style="max-width:170px"><input class="input" id="adminEnd_${u.id}_${encodeURIComponent(name)}" type="date" value="${a.endDate||''}" style="max-width:170px"></div></div>`}).join(''); showModal(`<h2>📅 Dates d’accès — ${displayName(u)}</h2><p class="muted">Les dates sont gérées formation par formation.</p>${rows||'<p class="muted">Aucune formation attribuée.</p>'}<div style="margin-top:15px"><button class="btn" onclick="saveAllAdminDates(${u.id})">Enregistrer les dates</button> <button class="btn secondary" onclick="closeModal()">Fermer</button></div>`); }
 function saveAllAdminDates(userId){ const u=db.users.find(x=>x.id===userId); if(!u)return; for(const name of (u.purchasedTrainings||[])){const key=encodeURIComponent(name), start=document.getElementById(`adminStart_${u.id}_${key}`)?.value||'', end=document.getElementById(`adminEnd_${u.id}_${key}`)?.value||''; if(!start||!end){toast(`Renseignez les dates de ${name}.`);return;} if(new Date(end)<new Date(start)){toast(`La date de fin de ${name} est invalide.`);return;} ensureTrainingAccess(u,name); u.trainingAccess[name]={startDate:start,endDate:end};} save(); closeModal(); render(); toast('Dates d’accès enregistrées ✓'); }
+function sessionsVisible(){
+ if(session.role==='learner'){
+  const bought=purchasedTrainings();
+  return (db.sessions||[]).filter(s=>(s.audience==='all'||s.audience===session.userId)&&(bought.includes(s.trainingName)||!s.trainingName));
+ }
+ return db.sessions||[];
+}
+function calKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function calShift(n){ const x=new Date(window.calY,window.calM+n,1); window.calY=x.getFullYear(); window.calM=x.getMonth(); window.calSel=null; render(); }
+function calSelect(k){ window.calSel=(window.calSel===k)?null:k; render(); }
+function upcomingSessionsHTML(n){
+ const list=sessionsVisible().filter(s=>s.date&&s.date>=calKey(new Date())).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))).slice(0,n);
+ if(!list.length) return '<p class="muted" style="margin:0">Aucune session planifiée pour le moment.</p>';
+ return `<div class="list" style="margin-top:10px">${list.map(s=>`<div class="listrow"><div class="num">${s.date.slice(8,10)}/${s.date.slice(5,7)}</div><div class="grow"><b>${escHTML(s.title)}</b><div class="muted">${s.time?'🕐 '+s.time+' · ':''}${escHTML(s.trainingName||'')}${s.module?' · Module '+s.module:''}</div></div><button class="btn secondary" onclick="show('calendar')">Voir</button></div>`).join('')}</div>`;
+}
+function renderCalendar(c){
+ if(window.calY===undefined){const d=new Date();window.calY=d.getFullYear();window.calM=d.getMonth();window.calSel=null;}
+ const all=sessionsVisible();
+ const staff=session.role!=='learner';
+ const monthStr=new Date(window.calY,window.calM,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ const first=new Date(window.calY,window.calM,1);
+ const offset=(first.getDay()+6)%7;
+ const days=new Date(window.calY,window.calM+1,0).getDate();
+ const today=calKey(new Date());
+ const monthPrefix=window.calY+'-'+String(window.calM+1).padStart(2,'0');
+ const byDay={};
+ all.filter(s=>s.date&&s.date.startsWith(monthPrefix)).forEach(s=>{(byDay[s.date]=byDay[s.date]||[]).push(s);});
+ let cells='';
+ for(let i=0;i<offset;i++)cells+='<div></div>';
+ for(let d=1;d<=days;d++){
+  const k=monthPrefix+'-'+String(d).padStart(2,'0');
+  const has=byDay[k];
+  cells+=`<div onclick="calSelect('${k}')" style="min-height:54px;border:1.5px solid ${k===window.calSel?'var(--orange)':k===today?'var(--peach)':'var(--border)'};border-radius:10px;padding:6px;cursor:pointer;background:${k===window.calSel?'#fff4e6':'#fff'}"><b style="font-size:13px;${k===today?'color:var(--orange)':''}">${d}</b>${has?`<div style="margin-top:4px">${has.slice(0,2).map(s=>`<div style="font-size:10.5px;background:var(--peach);border-radius:6px;padding:1px 5px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${escHTML(s.title)}">${escHTML(s.title)}</div>`).join('')}${has.length>2?`<div class="muted" style="font-size:10px">+${has.length-2} autre(s)</div>`:''}</div>`:''}</div>`;
+ }
+ const shown=(window.calSel?all.filter(s=>s.date===window.calSel):all.filter(s=>s.date&&s.date.startsWith(monthPrefix))).slice().sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+ const audienceName=s=>{if(s.audience==='all')return 'Tous les apprenants';const u=db.users.find(x=>x.id===s.audience);return u?displayName(u):'Apprenant';};
+ c.innerHTML=`${backNav('dashboard','← Retour')}${head('📅 Calendrier des sessions','Sessions de formation planifiées — cliquez sur un jour pour le détail')}${staff?`<div style="margin-bottom:15px"><button class="btn" onclick="openSessionForm()">+ Nouvelle session</button></div>`:''}
+ <div class="card"><div class="row"><button class="btn secondary" onclick="calShift(-1)">←</button><b class="grow" style="text-align:center;text-transform:capitalize;font-size:1.15em">${monthStr}</b><button class="btn secondary" onclick="calShift(1)">→</button></div>
+ <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px">${['lun','mar','mer','jeu','ven','sam','dim'].map(j=>`<div class="muted" style="text-align:center;font-size:12px;text-transform:uppercase;font-weight:700">${j}</div>`).join('')}${cells}</div>${window.calSel?`<p class="muted" style="margin:12px 0 0">Journée sélectionnée : <b>${formatDateFR(window.calSel)}</b> · <a href="javascript:void(0)" onclick="calSelect('${window.calSel}')">voir tout le mois</a></p>`:''}</div>
+ <div class="card" style="margin-top:16px"><h3>🗓️ Sessions ${window.calSel?'du jour sélectionné':'du mois'} (${shown.length})</h3><div class="list" style="margin-top:12px">${shown.map(s=>`<div class="listrow"><div class="num">${s.date.slice(8,10)}/${s.date.slice(5,7)}</div><div class="grow"><b>${escHTML(s.title)}</b><div class="muted">${brandBadge(s.trainingName)}${escHTML(s.trainingName||'')}${s.module?' · Module '+s.module:''}${s.time?' · '+s.time:''}${s.note?' · '+escHTML(s.note):''}</div>${staff?`<div class="muted" style="margin-top:3px">👥 ${audienceName(s)}</div>`:''}</div>${staff?`<button class="btn secondary" onclick="openSessionForm(${s.id})">✏️</button> <button class="btn secondary" onclick="delSession(${s.id})">🗑️</button>`:''}</div>`).join('')||'<div class="muted">Aucune session sur cette période.</div>'}</div></div>`;
+}
+function openSessionForm(id){
+ const s=id?(db.sessions||[]).find(x=>x.id===id):null;
+ const learners=allLearners();
+ showModal(`<h2>${s?'✏️ Modifier la session':'📅 Nouvelle session'}</h2>
+ <label>Formation</label><select id="sessTraining" class="input">${db.trainings.map(t=>`<option ${s&&s.trainingName===t.name?'selected':''}>${escHTML(t.name)}</option>`).join('')}</select>
+ <label>Titre de la session</label><input id="sessTitle" class="input" value="${s?escHTML(s.title):''}" placeholder="Ex : Atelier — tableaux croisés dynamiques">
+ <div class="grid g2" style="gap:10px"><div><label>Module (optionnel)</label><input id="sessModule" class="input" type="number" min="1" value="${s&&s.module?s.module:''}"></div><div><label>Heure</label><input id="sessTime" class="input" type="time" value="${s?(s.time||'09:00'):'09:00'}"></div></div>
+ <label>Date</label><input id="sessDate" class="input" type="date" value="${s?s.date:calKey(new Date())}">
+ <label>Destinataires</label><select id="sessAudience" class="input"><option value="all">Tous les apprenants</option>${learners.map(u=>`<option value="${u.id}" ${s&&s.audience===u.id?'selected':''}>${escHTML(displayName(u))}</option>`).join('')}</select>
+ <label>Note (optionnelle)</label><input id="sessNote" class="input" value="${s?escHTML(s.note||''):''}" placeholder="Salle, lien visio, consignes…">
+ <div style="margin-top:15px;text-align:right"><button class="btn secondary" type="button" onclick="closeModal()">Annuler</button> <button class="btn" type="button" onclick="saveSessionEdit(${s?s.id:0})">${s?'Enregistrer':'Créer la session'}</button></div>`);
+}
+function saveSessionEdit(id){
+ const title=document.getElementById('sessTitle').value.trim();
+ const date=document.getElementById('sessDate').value;
+ if(!title||!date){toast('Le titre et la date sont obligatoires.');return;}
+ const data={trainingName:document.getElementById('sessTraining').value,title:title,module:Number(document.getElementById('sessModule').value)||null,date:date,time:document.getElementById('sessTime').value,audience:document.getElementById('sessAudience').value==='all'?'all':Number(document.getElementById('sessAudience').value),note:document.getElementById('sessNote').value.trim()};
+ if(!db.sessions)db.sessions=[];
+ if(id){const s=db.sessions.find(x=>x.id===id);if(s)Object.assign(s,data);}
+ else db.sessions.push(Object.assign({id:Date.now()},data));
+ save();closeModal();render();toast(id?'Session modifiée ✓':'Session créée ✓');
+}
+function delSession(id){ const s=(db.sessions||[]).find(x=>x.id===id); if(!s)return; if(!confirm('Supprimer cette session ?'))return; db.sessions=db.sessions.filter(x=>x.id!==id); save();render();toast('Session supprimée'); }
 function renderAdmin(c){
  if(page==="dashboard") c.innerHTML=`<div class="hero"><div><h1>Administration 🛠️</h1><div class="muted">Gestion globale de la plateforme.</div></div></div><div class="grid g4"><div class="card"><div class="muted">Utilisateurs</div><div class="kpi">${db.users.length}</div></div><div class="card"><div class="muted">Apprenants</div><div class="kpi">${allLearners().length}</div></div><div class="card"><div class="muted">Formations</div><div class="kpi">${db.trainings.length}</div></div><div class="card"><div class="muted">Tentatives de test</div><div class="kpi">${db.attempts.length}</div></div></div><div class="card" style="margin-top:18px"><h3>📊 Validations par domaine</h3>${domainBarsHTML(allLearners())}</div><div class="grid g4" style="margin-top:18px"><div class="card"><div class="muted">Modules validés</div><div class="kpi">${domainStats(allLearners()).reduce((n,d)=>n+d.done,0)}</div></div><div class="card"><div class="muted">Tests réussis</div><div class="kpi">${db.attempts.filter(a=>a.status==='passed').length}</div></div><div class="card"><div class="muted">Exercices à corriger</div><div class="kpi">${db.exercises.filter(e=>e.status==='submitted').length}</div></div><div class="card"><div class="muted">Alertes sécurité</div><div class="kpi">0</div></div></div>`;
  else if(page==='learnerDetail'){renderTrainer(c);return;}
@@ -1403,6 +1471,7 @@ function renderAdmin(c){
  else if(page==="stats") c.innerHTML=`${head("📊 Statistiques","Pilotage pédagogique et administratif")}<div class="grid g3"><div class="card"><h3>Taux de réussite</h3><div class="kpi">82%</div><div class="progress"><div class="bar green" style="width:82%"></div></div></div><div class="card"><h3>Progression moyenne</h3><div class="kpi">64%</div><div class="progress"><div class="bar" style="width:64%"></div></div></div><div class="card"><h3>Formations actives</h3><div class="kpi">18</div></div></div>`;
  else if(page==="contentedit") renderContentEditor(c);
  else if(page==="exports") c.innerHTML=exportsPageHTML();
+ else if(page==="calendar"){renderTrainer(c);return;}
  else c.innerHTML=`${head("🔐 Sécurité","Contrôles et journalisation")}<div class="card"><p>✓ Contrôle des rôles côté application</p><p>✓ Sessions et déconnexion</p><p>✓ Historique des actions pédagogiques</p><p>○ 2FA administrateur — à connecter au backend</p><p>○ Journal serveur — à connecter au backend</p></div>`;
 }
 function openUser(){showModal("<h2>Ajouter un utilisateur</h2><input class='input' placeholder='Nom'><input class='input' placeholder='Email'><select class='input'><option>Apprenant</option><option>Formateur</option></select><button class='btn' onclick='closeModal();toast(\"Utilisateur créé en démo\")'>Créer</button>")}
@@ -1411,6 +1480,7 @@ function changeThreshold(){showModal("<h2>Seuil de validation</h2><input id='thr
 function renderManager(c){
  if(page==="dashboard") c.innerHTML=`<div class="hero"><div><h1>Pilotage 📊</h1><div class="muted">Vue globale de l’activité pédagogique et commerciale.</div></div></div><div class="grid g4"><div class="card"><div class="muted">Apprenants actifs</div><div class="kpi">${allLearners().length}</div></div><div class="card"><div class="muted">Formations actives</div><div class="kpi">${db.trainings.length}</div></div><div class="card"><div class="muted">Taux de réussite</div><div class="kpi">${db.attempts.length?Math.round(db.attempts.filter(a=>a.status==='passed').length/db.attempts.length*100):0}%</div></div><div class="card"><div class="muted">Modules validés</div><div class="kpi">${domainStats(allLearners()).reduce((n,d)=>n+d.done,0)}</div></div></div><div class="card" style="margin-top:18px"><h3>📊 Validations par domaine</h3>${domainBarsHTML(allLearners())}</div>`;
  else if(page==='learners'||page==='learnerDetail'){renderTrainer(c);return;}
+ else if(page==='calendar'){renderTrainer(c);return;}
  else if(page==="pilotage") c.innerHTML=`${head("📊 Pilotage","Indicateurs clés de la plateforme")}<div class="grid g3"><div class="card"><h3>Progression moyenne</h3><div class="kpi">64%</div></div><div class="card"><h3>Score moyen</h3><div class="kpi">81%</div></div><div class="card"><h3>Abandons</h3><div class="kpi">4%</div></div></div>`;
  else if(page==="stats") c.innerHTML=`${head("📈 Statistiques","Analyse par formation")}<div class="card"><table class="table"><tr><th>Formation</th><th>Inscrits</th><th>Progression</th><th>Réussite</th></tr><tr><td>Word</td><td>9</td><td>68%</td><td>86%</td></tr><tr><td>Excel</td><td>6</td><td>59%</td><td>79%</td></tr><tr><td>IA</td><td>3</td><td>72%</td><td>90%</td></tr></table></div>`;
  else if(page==="formations") c.innerHTML=`${head("📚 Formations","Vue catalogue et activité")}<div class="list">${db.trainings.map(t=>`<div class="listrow"><div class="grow"><b>${brandBadge(t.name)}${t.name}</b><div class="muted">${t.modules.length} modules · seuil ${t.threshold}%</div></div><span class="badge ok">Active</span></div>`).join("")}</div>`;

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.63</title>
+<title>Plateforme SISSI — V2.64</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit}
 .card h3 svg.stepico,.card h3 svg.brandico{vertical-align:-6px;margin-right:10px}
 h2 svg.brandico{vertical-align:-7px;margin-right:10px}
 .brandico{flex:none;margin-right:10px;vertical-align:-7px}
-/* V2.63 : design affine - logo agrandi, filigrane discret, touches dorées */
+/* V2.64 : design affine - logo agrandi, filigrane discret, touches dorées */
 .card{position:relative}
 .card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda6b8c,transparent);pointer-events:none}
 .modalbox{position:relative}
@@ -89,14 +89,14 @@ body{font-size:16px}
 .seclabel{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
 .ftitle{font-size:1.28em;font-weight:800;color:var(--brown)}
 b>span.ftitle,h2 span.ftitle,h3 span.ftitle{display:inline}
-/* V2.63 : en-tete de page formation - les deux parties de la ligne
+/* V2.64 : en-tete de page formation - les deux parties de la ligne
 "Ma formation - Excel Perfectionnement" ont exactement la meme taille
 d'ecriture (le span ftitle ne grossit plus a l'interieur d'un h2) */
 h2 span.ftitle{font-size:1em}
-/* V2.63 : mode sombre - reponses du test lisibles : la reponse selectionnee
+/* V2.64 : mode sombre - reponses du test lisibles : la reponse selectionnee
 garde son fond beige clair mais reprend une police foncee lisible */
 body.dark .option.selected{color:#4a2c12}
-/* V2.63 : page de connexion - grand logo en arriere-plan et decoupe en deux
+/* V2.64 : page de connexion - grand logo en arriere-plan et decoupe en deux
 panneaux pleine hauteur : marque opaque a gauche, formulaire en verre depoli
 legerement transparent a droite ; variantes mode sombre incluses */
 .login{padding:0}
@@ -109,7 +109,7 @@ body.dark .logchips span{background:#243040d9;border-color:#2c3a4d;color:#ffd98a
 .loginbox{width:min(480px,92vw);margin:auto;background:rgba(253,246,227,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #f0e2c6}
 body.dark .loginbox{background:rgba(19,26,38,.8);border-color:#2c3a4d}
 @media(max-width:900px){.loginwrap{grid-template-columns:1fr}.loginbrand{padding:42px 22px 30px;border-right:0;border-bottom:1px solid #f0e2c6}.loginbox{margin:34px auto 44px}body.dark .loginbrand{border-bottom-color:#2c3a4d}}
-/* V2.63 : page de connexion style photo - paysage alpin enneige (SVG inline)
+/* V2.64 : page de connexion style photo - paysage alpin enneige (SVG inline)
 dans le panneau de marque, textes en clair lisibles par-dessus ; formulaire
 opaque papier a droite avec petit logo rond */
 .loginbrand{position:relative;overflow:hidden;color:#fff;background:#e0813a}
@@ -120,11 +120,11 @@ opaque papier a droite avec petit logo rond */
 body.dark .loginbox{background:#1e2836;border-color:#2c3a4d}
 .minilogo{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:var(--logo) center/contain no-repeat #fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 8px 18px #00000038}
 body.dark .minilogo{box-shadow:0 0 0 3px #1e2836,0 0 0 5px #f0b429,0 8px 18px #00000059}
-/* V2.63 : vraie photo de montagnes enneigees (CC0, Wikimedia Commons) en fond
+/* V2.64 : vraie photo de montagnes enneigees (CC0, Wikimedia Commons) en fond
 de toute la page de connexion, voile pleine page pour la lisibilite ; carte de
 connexion opaque a droite ; panneau de marque transparent par-dessus la photo */
 .loginbrand{background:none;border-right:0;box-shadow:none}
-/* V2.63 : page de connexion comme la maquette - image personnelle
+/* V2.64 : page de connexion comme la maquette - image personnelle
 "Sylvie Serenity dans les Alpes enneigees" en panneau de gauche (cover),
 textes en haut a gauche, pastilles + TOSA en bas sur voile, formulaire
 opaque a droite */
@@ -138,14 +138,14 @@ body.dark .loginbrand::before{background:linear-gradient(180deg,#0b0e178c,#0b0e1
 .logchips{margin-top:0;max-width:none;justify-content:flex-start}
 .tosaline{margin:0;color:#fff;font-weight:800;font-size:17px;font-family:'Playfair Display',Georgia,serif;text-shadow:0 2px 12px #3a241599}
 @media(max-width:900px){.loginbrand{min-height:64vh}}
-/* V2.63 : la banniere personnelle "Sylvie Serenity - Plateforme de Formation"
+/* V2.64 : la banniere personnelle "Sylvie Serenity - Plateforme de Formation"
 devient le fond de toute la page de connexion ; la carte de connexion opaque
 se place a droite sur la zone libre de la banniere ; le panneau de marque
 separe est retire (la banniere porte deja le logo, le titre et les icones) */
 .loginwrap{display:flex;justify-content:flex-end;align-items:center;gap:0;padding:0 min(7vw,90px);min-height:100vh}
 .loginbox{margin:auto 0 auto auto}
 @media(max-width:900px){.loginbox{margin:26px auto 36px}}
-/* V2.63 : carte de connexion reduite pour laisser voir la banniere ;
+/* V2.64 : carte de connexion reduite pour laisser voir la banniere ;
 largeur, marges internes, tailles de texte et logo allegées ; la banniere
 est annee a gauche pour rester lisible sur les ecrans hauts */
 .loginbox{width:min(430px,88vw);margin:auto 24px auto auto;padding:28px 30px}
@@ -156,7 +156,7 @@ est annee a gauche pour rester lisible sur les ecrans hauts */
 .loginbox label{font-size:14px}
 .loginbox .lead{font-size:15px;margin:0 0 14px}
 .langflag{width:52px;height:37px}
-/* V2.63 : la banniere personnelle "Plateforme de formation" (Sylvie
+/* V2.64 : la banniere personnelle "Plateforme de formation" (Sylvie
 Serenity) devient le fond de toute la page de connexion ; carte de
 connexion opaque a droite sur la zone libre ; voile sombre discret en
 mode sombre */
@@ -253,7 +253,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.63 : mode sombre anthracite bleu nuit */
+/* V2.64 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#0f1420,#0b0e17 55%,#101623) fixed;color:#f2f6fb}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -263,7 +263,7 @@ body.dark .card{background:#1e2836;border-color:#2c3a4d;box-shadow:0 6px 20px #0
 body.dark .hero{background:linear-gradient(120deg,#1e2d47,#18202d 45%,#253a58);background-size:180% 180%;color:#ffe3c2}
 body.dark .hero .btn.light{background:#f6f9ff;color:#1c2b45}
 body.dark .input{background:#0f141d;border-color:#263140;color:#e9eef6}
-/* V2.63 : mode sombre de la connexion - les fieldwrap (e-mail, mot de
+/* V2.64 : mode sombre de la connexion - les fieldwrap (e-mail, mot de
 passe) gardaient leur fond blanc ; variantes sombres + police claire et
 listes deroulantes natives en sombre (color-scheme) */
 body.dark .fieldwrap{background:#0f141d;border-color:#263140}
@@ -294,7 +294,7 @@ body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
 .topflags{margin:0;gap:6px}
 .topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
-/* V2.63 : menu utilisateur (bulle d'initiales) */
+/* V2.64 : menu utilisateur (bulle d'initiales) */
 .usermenu{position:relative;display:inline-flex}
 .userdrop{position:absolute;right:0;top:calc(100% + 8px);background:#fdf6e3;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 14px 34px #00000026;min-width:210px;padding:8px;z-index:60;animation:fadeUp .18s ease both}
 .userdrop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
@@ -306,7 +306,7 @@ body.dark .userdrop{background:#1e2836;border-color:#2c3a4d}
 body.dark .userdrop button{color:#e9eef6}
 body.dark .userdrop button:hover{background:#223042}
 #avatarBtn{cursor:pointer;border:0;font-family:inherit;font-size:18px;padding:0}
-/* V2.63 : connexion lisible + drapeaux SVG + filigrane de connexion */
+/* V2.64 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -324,7 +324,7 @@ body.dark .userdrop button:hover{background:#223042}
 .langflag{width:60px;height:42px}
 .langflag svg{display:block;border-radius:4px}
 .loginwm{position:absolute;right:3%;bottom:5%;width:min(17vw,190px);height:min(17vw,190px);background:var(--logo) center/contain no-repeat;opacity:.04;pointer-events:none}
-/* V2.63 : filigrane par domaine de formation (PC, clavier, raccourcis...) */
+/* V2.64 : filigrane par domaine de formation (PC, clavier, raccourcis...) */
 .domainwm{position:fixed;right:2vw;bottom:3vh;width:min(30vw,340px);height:min(30vw,340px);opacity:.055;pointer-events:none;z-index:0}
 .domainwm svg{width:100%;height:100%}
 body.dark .domainwm{opacity:.07;filter:invert(1) hue-rotate(180deg)}
@@ -332,7 +332,7 @@ body.dark .domainwm{opacity:.07;filter:invert(1) hue-rotate(180deg)}
 .modalbox .input{font-size:17px}
 .modalbox label{font-size:15px;font-weight:600}
 .modalbox .btn{font-size:16px}
-/* V2.63 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
+/* V2.64 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
 .content{padding:28px 28px 46px}
 .muted{line-height:1.55}
 .badge{letter-spacing:.2px}
@@ -350,7 +350,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .side::-webkit-scrollbar-thumb,.modalbox::-webkit-scrollbar-thumb{background:#e0813a38;border-radius:99px}
 .side::-webkit-scrollbar-track,.modalbox::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* V2.63 : cartes du tableau de bord homogenes + animations petillantes */
+/* V2.64 : cartes du tableau de bord homogenes + animations petillantes */
 .dash3>.card{display:flex;flex-direction:column}
 .dash3 .cardfoot{margin-top:auto;padding-top:14px}
 .btn{position:relative;overflow:hidden}
@@ -365,7 +365,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes heroText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .kpi{transition:transform .25s}
 .card:hover .kpi{transform:scale(1.04)}
-/* V2.63 : cloche de notifications dans la barre du haut */
+/* V2.64 : cloche de notifications dans la barre du haut */
 .notifbell{position:relative}
 #notifBtn{cursor:pointer;border:0;font-family:inherit;font-size:17px;padding:0}
 .notifbadge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--brown));color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #88281040}
@@ -380,7 +380,7 @@ body.dark .notifitem{color:#e9eef6}
 body.dark .notifitem:hover{background:#223042}
 body.dark .notifitem.unread{background:#f0b4291f}
 .notifitem .ndate{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-/* V2.63 : filigrane de fond - douces formes dans les tons du logo */
+/* V2.64 : filigrane de fond - douces formes dans les tons du logo */
 .bgshapes{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at 86% 10%,#ffda6b1f 0px,#ffda6b00 340px),radial-gradient(circle at 10% 92%,#e0813a17 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#ecc28d14 0px,#ecc28d00 300px);animation:bgdrift 36s ease-in-out infinite alternate}
 .bgshapes:before,.bgshapes:after{content:"";position:absolute;border-radius:50%}
 .bgshapes:before{width:420px;height:420px;right:-120px;top:-140px;border:1.5px solid #8828100d;box-shadow:0 0 0 60px #ffda6b0a}
@@ -388,7 +388,7 @@ body.dark .notifitem.unread{background:#f0b4291f}
 @keyframes bgdrift{from{background-position:0 0,0 0,0 0}to{background-position:-40px 24px,30px -20px,-20px -30px}}
 body.dark .bgshapes{background:radial-gradient(circle at 86% 10%,#f0b42914 0px,#f0b42900 340px),radial-gradient(circle at 10% 92%,#e0813a12 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#f0b4290e 0px,#f0b42900 300px)}
 body.dark .bgshapes:before,body.dark .bgshapes:after{border-color:#f0b42914}
-/* V2.63 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
+/* V2.64 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
 body.dark h1,body.dark h2,body.dark h3{background:linear-gradient(120deg,#ffd98a,#f0b429 55%,#e0813a);-webkit-background-clip:text;background-clip:text}
 body.dark .listrow{background:#243040;border-color:#2c3a4d;box-shadow:0 4px 14px #00000059}
 body.dark .kpi{color:#ffd98a}
@@ -416,7 +416,7 @@ body.dark .kpi{color:#ffd98a}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.63.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.64.</p>
   </div>
  </div>
 </div>
@@ -560,6 +560,8 @@ const repairedFromAttempts=repairHistoryFromAttempts(db);
 if(migratedLegacy || repairedFromAttempts) localStorage.setItem(DBKEY,JSON.stringify(db));
 seed.users.forEach(su=>{ if(su.email && !db.users.some(u=>String(u.email||"").toLowerCase()===String(su.email).toLowerCase())) db.users.push(JSON.parse(JSON.stringify(su))); });
 db.users.filter(u=>u.role==="learner").forEach(normalizeLearner);
+let ficheNext=db.users.filter(u=>u.role==="learner").reduce((m,u)=>Math.max(m,Number(u.ficheNo)||0),0);
+db.users.filter(u=>u.role==="learner").forEach(u=>{ if(!u.ficheNo){ ficheNext++; u.ficheNo=ficheNext; } });
 localStorage.setItem(DBKEY,JSON.stringify(db));
 if(!db.trainings.some(t=>t.name==="Word Débutant")) db.trainings.unshift(seed.trainings[0]);
 const sissi=db.users.find(u=>u.id===1);
@@ -642,7 +644,7 @@ function saveSignup(){
  if(p.length<4){toast("Le mot de passe doit contenir au moins 4 caract\u00e8res.");return;}
  const id=db.users.reduce((m,u)=>Math.max(m,u.id||0),0)+1;
  const parts=n.split(/\s+/);const first=parts.shift()||n;const last=parts.join(" ");
- db.users.push({id,firstName:first,lastName:last,name:n,email:e,password:p,role:"learner",training:tr,activeTraining:tr,purchasedTrainings:[tr],trainingStates:{}});
+ db.users.push({id,firstName:first,lastName:last,name:n,email:e,password:p,role:"learner",ficheNo:nextFicheNo(),training:tr,activeTraining:tr,purchasedTrainings:[tr],trainingStates:{}});
  const trainer=db.users.find(u=>u.id===100);
  if(trainer)trainer.assignedLearners=(trainer.assignedLearners||[]).concat([id]);
  db.notifications.push({userId:id,text:"Bienvenue sur la Plateforme SISSI ! Votre formation "+tr+" est activ\u00e9e.",read:false});
@@ -1104,7 +1106,7 @@ function learnerAccessDatesHTML(u){
 function toggleLearnerAccess(userId,name,checked){ const u=db.users.find(x=>x.id===userId); if(!u)return; normalizeLearner(u); if(checked){if(!u.purchasedTrainings.includes(name))u.purchasedTrainings.push(name); ensureTrainingAccess(u,name);} else {u.purchasedTrainings=u.purchasedTrainings.filter(x=>x!==name); if(u.trainingAccess)delete u.trainingAccess[name]; if(u.activeTraining===name)u.activeTraining=u.purchasedTrainings[0]||null;} save(); render(); toast(checked?`Accès ${name} accordé`:`Accès ${name} retiré`); }
 function openTrainingDates(userId,name){ const u=db.users.find(x=>x.id===userId); if(!u||!u.purchasedTrainings?.includes(name))return; const a=ensureTrainingAccess(u,name); const st=accessStatus(u,name); showModal(`<h2>📅 Dates d’accès — ${name}</h2><p class="muted">${displayName(u)} · statut actuel : <span class="badge ${st.className}">${st.label}</span></p><label>Date d’activation</label><input id="accessStart" class="input" type="date" value="${a.startDate||''}" autocomplete="off"><label>Date de fin</label><input id="accessEnd" class="input" type="date" value="${a.endDate||''}" autocomplete="off"><div style="margin-top:15px"><button class="btn" type="button" onclick="saveTrainingDates(${userId},${q(name)})">Enregistrer les dates</button> <button class="btn secondary" type="button" onclick="closeModal()">Annuler</button></div>`); }
 function saveTrainingDates(userId,name){ const u=db.users.find(x=>x.id===userId); if(!u||!u.purchasedTrainings?.includes(name)){toast('Cette formation n’est plus attribuée.');return;} const start=document.getElementById('accessStart')?.value||'', end=document.getElementById('accessEnd')?.value||''; if(!start||!end){toast('Sélectionnez les deux dates.');return;} if(end<start){toast('La date de fin doit être postérieure ou égale à la date d’activation.');return;} normalizeLearner(u); u.trainingAccess=u.trainingAccess||{}; u.trainingAccess[name]={startDate:start,endDate:end}; save(); closeModal(); render(); toast('Dates d’accès enregistrées ✓'); }
-function addLearner(){ const fn=document.getElementById("learnerFirstName").value.trim(), ln=document.getElementById("learnerLastName").value.trim(), email=document.getElementById("learnerEmail").value.trim().toLowerCase(); if(!fn||!ln||!email){toast("Renseignez le prénom, le nom et l’email.");return;} if(db.users.some(u=>u.email===email)){toast("Cet email existe déjà.");return;} const access=[...document.querySelectorAll(".learner-access:checked")].map(x=>x.value); const id=Math.max(0,...db.users.map(u=>Number(u.id)||0))+1; const u={id,firstName:fn,lastName:ln,name:`${fn} ${ln}`,email,role:"learner",password:"demo",training:access[0]||"",activeTraining:access[0]||null,purchasedTrainings:access,trainingStates:{},trainingAccess:{}}; access.forEach(name=>ensureTrainingAccess(u,name)); db.users.push(u); const t=currentUser(); if(t.assignedLearners && !t.assignedLearners.includes(id)) t.assignedLearners.push(id); db.notifications.push({userId:id,text:"Votre accès à la plateforme a été créé par votre formateur.",read:false}); save(); closeModal(); toast("Apprenant ajouté ✓"); render(); }
+function addLearner(){ const fn=document.getElementById("learnerFirstName").value.trim(), ln=document.getElementById("learnerLastName").value.trim(), email=document.getElementById("learnerEmail").value.trim().toLowerCase(); if(!fn||!ln||!email){toast("Renseignez le prénom, le nom et l’email.");return;} if(db.users.some(u=>u.email===email)){toast("Cet email existe déjà.");return;} const access=[...document.querySelectorAll(".learner-access:checked")].map(x=>x.value); const id=Math.max(0,...db.users.map(u=>Number(u.id)||0))+1; const u={id,firstName:fn,lastName:ln,name:`${fn} ${ln}`,email,role:"learner",ficheNo:nextFicheNo(),password:"demo",training:access[0]||"",activeTraining:access[0]||null,purchasedTrainings:access,trainingStates:{},trainingAccess:{}}; access.forEach(name=>ensureTrainingAccess(u,name)); db.users.push(u); const t=currentUser(); if(t.assignedLearners && !t.assignedLearners.includes(id)) t.assignedLearners.push(id); db.notifications.push({userId:id,text:"Votre accès à la plateforme a été créé par votre formateur.",read:false}); save(); closeModal(); toast("Apprenant ajouté ✓"); render(); }
 function openAddLearner(){ const opts=db.trainings.map(t=>`<label style="display:block;margin:8px 0"><input class="learner-access" type="checkbox" value="${t.name}"> ${t.name}</label>`).join(""); showModal(`<h2>Ajouter un apprenant</h2><p class="muted">Créez le compte et attribuez les formations achetées / autorisées.</p><label>Prénom</label><input id="learnerFirstName" class="input" placeholder="Prénom"><label>Nom</label><input id="learnerLastName" class="input" placeholder="Nom"><label>Email</label><input id="learnerEmail" class="input" type="email" placeholder="email@exemple.fr"><h3>Formations achetées / autorisées</h3>${opts}<div style="margin-top:15px"><button class="btn" onclick="addLearner()">Créer l’apprenant</button> <button class="btn secondary" onclick="closeModal()">Annuler</button></div>`); }
 function openAccess(userId){ const u=db.users.find(x=>x.id===userId); if(!u)return; const opts=db.trainings.map((t,i)=>`<label style="display:flex;align-items:center;gap:9px;margin:10px 0;cursor:pointer"><input class="access-edit" id="access_${userId}_${i}" data-training="${t.name.replace(/"/g,"&quot;")}" type="checkbox" ${u.purchasedTrainings?.includes(t.name)?"checked":""}> <span>${t.name}</span></label>`).join(""); showModal(`<h2>Accès de ${displayName(u)}</h2><p class="muted">Cochez ou décochez les formations autorisées. La modification est enregistrée uniquement après avoir cliqué sur « Enregistrer les droits ».</p><div id="access-list-${userId}">${opts}</div><div style="margin-top:15px"><button class="btn" onclick="saveAccess(${userId})">Enregistrer les droits</button> <button class="btn secondary" onclick="closeModal()">Annuler</button></div>`); }
 function saveAccess(userId){ const u=db.users.find(x=>x.id===userId); if(!u)return; const boxes=[...document.querySelectorAll(`.access-edit[id^="access_${userId}_"]`)]; const selected=boxes.filter(x=>x.checked).map(x=>x.dataset.training); u.purchasedTrainings=selected; u.trainingAccess=u.trainingAccess||{}; selected.forEach(name=>ensureTrainingAccess(u,name)); Object.keys(u.trainingAccess).forEach(name=>{if(!selected.includes(name))delete u.trainingAccess[name];}); if(u.activeTraining && !selected.includes(u.activeTraining)) u.activeTraining=selected[0]||null; u.training=selected[0]||""; if(!selected.length){u.activeTraining=null;u.training="";} save(); closeModal(); page="learners"; render(); toast(selected.length?`Droits d’accès enregistrés : ${selected.length} formation(s).` : "Tous les droits d’accès ont été retirés."); }
@@ -1336,7 +1338,7 @@ function renderLearner(c){
  else if(page==="resources") renderResources(c);
  else if(page==="documents"){ const bought=purchasedTrainings(); c.innerHTML=`${head("📄 Mes documents","Attestations générées par la plateforme — imprimez ou enregistrez en PDF")}<div class="list">${bought.map(name=>{const t=db.trainings.find(x=>x.name===name);const done=validatedModulesForTraining(name);const pct=progressForTraining(name);return `<div class="listrow"><div class="grow"><b>${brandBadge(name)}${name}</b><div class="muted">${done} / ${t?t.modules.length:0} module(s) validé(s) · ${pct}%</div></div><span class="badge ${pct===100?'ok':done?'doing':'lock'}">${pct===100?'✓ Formation validée':done?'En cours':'À commencer'}</span><button class="btn ${done?'':'secondary'}" ${done?'':'disabled'} onclick="openAttestation(${session.userId},${q(name)})">📄 Attestation</button></div>`}).join('')||'<div class="muted">Aucune formation attribuée.</div>'}</div><div class="card" style="margin-top:16px"><h3>📊 Bilan de compétences</h3><p class="muted">Retrouvez le détail de vos résultats dans vos scores et auprès de votre formateur.</p><button class="btn secondary" onclick="show('scores')">Voir mes scores</button></div>`; }
  else if(page==="messages"){ markLearnerMessagesRead(); const msgs=db.messages.filter(m=>m.from===session.userId||m.to===session.userId).slice().sort((a,b)=>b.id-a.id); c.innerHTML=`${backNav('dashboard','← Retour au tableau de bord')}${head("💬 Messagerie","Échangez avec votre formateur")}<div class="grid g2"><div class="card"><h3>✉️ Écrire à mon formateur</h3><textarea id="learnerMsgText" class="input" rows="4" placeholder="Votre message…"></textarea><div style="margin-top:12px"><button class="btn" onclick="learnerSendMessage()">📤 Envoyer</button></div></div><div class="card"><h3>📨 Messages (${msgs.length})</h3><div class="list" style="max-height:420px;overflow:auto">${msgs.map(m=>{const other=db.users.find(x=>x.id===(m.from===session.userId?m.to:m.from));const dir=m.from===session.userId?'Vous → '+(other?displayName(other):'formateur'):(other?displayName(other):'Formateur')+' → vous';return `<div class="listrow"><div class="grow"><b>${dir}</b><div style="margin-top:4px">${escHTML(m.text)}</div><div class="muted" style="margin-top:4px">${m.date||''}</div></div><button class="btn secondary" onclick="deleteMessage(${m.id})">🗑</button></div>`}).join('')||'<div class="muted">Aucun message pour le moment.</div>'}</div></div></div>`; }
- else if(page==="profile") { const u=currentUser(); const active=u.activeTraining||u.training||"—"; c.innerHTML=`${head("👤 Mon profil","Informations et sécurité")}<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px"><button class="btn secondary" onclick="openProfile()">✏️ Modifier</button><button class="btn" onclick="openChangeOwnPassword()">🔑 Modifier mon mot de passe</button><button class="btn secondary" onclick="openEmailChange()">✉️ Modifier mon adresse e-mail</button><button class="btn secondary" onclick="openContactAdmin()">📨 Contacter l’administrateur</button></div><div class="card"><p><b>Nom :</b> ${displayName(u)}</p><p><b>Email :</b> ${u.email||"—"}</p><p><b>Formation :</b> ${active}</p><div style="margin-top:12px"><h3 style="margin:0 0 4px">📅 Dates de formation</h3><p class="muted" style="margin:0 0 8px">Établies par votre formateur · lecture seule</p>${learnerAccessDatesHTML(u)}</div></div>`; }
+ else if(page==="profile") { const u=currentUser(); const active=u.activeTraining||u.training||"—"; c.innerHTML=`${head("👤 Mon profil","Informations et sécurité")}<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px"><button class="btn secondary" onclick="openProfile()">✏️ Modifier</button><button class="btn" onclick="openChangeOwnPassword()">🔑 Modifier mon mot de passe</button><button class="btn secondary" onclick="openEmailChange()">✉️ Modifier mon adresse e-mail</button><button class="btn secondary" onclick="openContactAdmin()">📨 Contacter l’administrateur</button></div><div class="card"><p><b>Nom :</b> ${displayName(u)}</p><p><b>Email :</b> ${u.email||"—"}</p><p><b>Fiche apprenant :</b> ${ficheLabel(u)||"\u2014"}</p><p><b>Formation :</b> ${active}</p><div style="margin-top:12px"><h3 style="margin:0 0 4px">📅 Dates de formation</h3><p class="muted" style="margin:0 0 8px">Établies par votre formateur · lecture seule</p>${learnerAccessDatesHTML(u)}</div></div>`; }
 }
 function bestScore(){let a=db.attempts.filter(x=>x.userId===1);return a.length?Math.max(...a.map(x=>x.score)):84}
 const legacyTestQuestions=[
@@ -1993,11 +1995,14 @@ function saveExerciseOverride(){
  save(); render(); toast("Exercice et corrig\u00e9 enregistr\u00e9s \u2713");
 }
 
+function nextFicheNo(){ return db.users.filter(u=>u.role==='learner').reduce((m,u)=>Math.max(m,Number(u.ficheNo)||0),0)+1; }
+function ficheNum(u){ return u&&u.ficheNo?String(u.ficheNo).padStart(4,'0'):''; }
+function ficheLabel(u){ const n=ficheNum(u); return n?'Fiche n\u00b0 '+n:''; }
 function allLearners(){ return db.users.filter(u=>u.role==='learner'); }
 function domainFamilies(){ return [{label:'Word',names:['Word Débutant','Word Intermédiaire','Word Avancé']},{label:'Excel',names:['Excel Initiation','Excel Perfectionnement','Excel Expert']},{label:'DigComp',names:['DigComp']},{label:'Canva',names:['Canva']},{label:'Découverte IA',names:['Découverte IA']}]; }
 function domainStats(learners){
  return domainFamilies().map(f=>{ let total=0,done=0;
-  for(const u of learners){ for(const n of f.names){ const t=db.trainings.find(x=>x.name===n); if(!t) continue; total+=t.modules.length; done+=t.modules.filter((m,i)=>isModuleValidated(u,n,i+1)).length; } }
+  for(const u of learners){ const owned=u.purchasedTrainings&&u.purchasedTrainings.length?u.purchasedTrainings:[u.training].filter(Boolean); for(const n of f.names){ if(!owned.includes(n)) continue; const t=db.trainings.find(x=>x.name===n); if(!t) continue; total+=t.modules.length; done+=t.modules.filter((m,i)=>isModuleValidated(u,n,i+1)).length; } }
   return {label:f.label,done,total,pct:total?Math.round(done/total*100):0}; });
 }
 function domainBarsHTML(learners){ const G={'Word':'linear-gradient(90deg,#185ABD,#41A5EE)','Excel':'linear-gradient(90deg,#107C41,#33C481)','DigComp':'linear-gradient(90deg,#003399,#2a6fdb)','Canva':'linear-gradient(90deg,#7D2AE8,#00C4CC)','Découverte IA':'linear-gradient(90deg,#7B5CE0,#9F7BFF)'}; return `<div class="grid g3">${domainStats(learners).map(d=>{const g=G[d.label]||'linear-gradient(90deg,var(--orange),var(--amber))';return `<div class="card" style="margin:0"><div class="row">${brandBadge(d.label)}<b class="grow" style="margin-left:8px">${d.label}</b><span style="font-size:26px;font-weight:900;color:var(--brown)">${d.pct}%</span></div><div class="progress" style="margin-top:10px;height:14px;border-radius:99px"><div style="width:${d.pct}%;height:100%;border-radius:99px;background:${g}"></div></div><div class="muted" style="margin-top:6px">${d.done} / ${d.total} modules validés</div></div>`;}).join('')}</div>`; }function brandBadge(name,s=34){ const n=String(name||''); const open=(inner)=>'<svg class="brandico" width="'+s+'" height="'+s+'" viewBox="0 0 32 32" role="img" aria-label="'+n+'">'+inner+'</svg>';
@@ -2038,7 +2043,7 @@ function renderTrainer(c){
   <div class="card" style="margin-top:18px"><h3>📊 Validations par domaine</h3>${domainBarsHTML(learners)}</div>
   <div class="grid g2" style="margin-top:18px"><div class="card"><h3>👥 Suivi rapide</h3><div class="list">${learners.slice(0,8).map(u=>{const s=trainerLearnerStats(u);return `<div class="listrow"><div class="avatar">${(u.firstName||u.name||'A')[0]}</div><div class="grow"><b>${displayName(u)}</b><div class="muted">${(u.purchasedTrainings||[]).join(' · ')||'Aucune formation'}</div></div><span class="badge ${s.avg>=100?'ok':s.avg>0?'doing':'warn'}">${s.avg}%</span><button class="btn secondary" onclick="openLearnerDetail(${u.id})">Voir le suivi</button></div>`}).join('')||'<div class="muted">Aucun apprenant.</div>'}</div></div>
   <div class="card"><h3>⚠️ À surveiller</h3><div class="list">${attention.map(u=>{const s=trainerLearnerStats(u);return `<div class="listrow"><div class="grow"><b>${displayName(u)}</b><div class="muted">${s.pending?`${s.pending} exercice(s) à corriger`:'Progression inférieure à 50 %'}</div></div><button class="btn secondary" onclick="openLearnerDetail(${u.id})">Ouvrir</button></div>`}).join('')||'<div class="muted">Aucune alerte pédagogique.</div>'}</div></div></div>`;
- } else if(page==='learners') c.innerHTML=`${head('👥 Mes apprenants','Ajout manuel, suivi et droits d’accès')}<div style="margin-bottom:15px"><button class="btn" onclick="openAddLearner()">+ Ajouter un apprenant</button></div><div class="list">${learners.map(u=>{normalizeLearner(u);const access=u.purchasedTrainings||[];const s=trainerLearnerStats(u);return `<div class="listrow"><div class="avatar">${(u.firstName||u.name||'A')[0]}</div><div class="grow"><b>${displayName(u)}</b><div class="muted">${u.email}</div><div class="muted">Formations : ${access.length?access.map(n=>{const a=ensureTrainingAccess(u,n),st=accessStatus(u,n);return `${n} · ${st.label} (<span style="cursor:pointer;text-decoration:underline dotted" title="Cliquer pour modifier les dates" onclick="openTrainingDates(${u.id},${q(n)})">${formatDateFR(a.startDate)} → ${formatDateFR(a.endDate)}</span>)`;}).join(' · '):'Aucune'}</div></div><span class="badge ${s.avg>=100?'ok':s.avg>0?'doing':'warn'}">${s.avg}%</span><button class="btn" onclick="openLearnerDetail(${u.id})">Suivi</button><button class="btn secondary" onclick="openAccess(${u.id})">Droits d’accès</button><button class="btn secondary" onclick="openPasswordManager(${u.id})">🔑 Mot de passe</button></div>`}).join('')}</div>`;
+ } else if(page==='learners') c.innerHTML=`${head('👥 Mes apprenants','Ajout manuel, suivi et droits d’accès')}<div style="margin-bottom:15px"><button class="btn" onclick="openAddLearner()">+ Ajouter un apprenant</button></div><div class="list">${learners.map(u=>{normalizeLearner(u);const access=u.purchasedTrainings||[];const s=trainerLearnerStats(u);return `<div class="listrow"><div class="avatar">${(u.firstName||u.name||'A')[0]}</div><div class="grow"><b>${displayName(u)}</b><div class="muted">${ficheLabel(u)} \u00b7 ${u.email}</div><div class="muted">Formations : ${access.length?access.map(n=>{const a=ensureTrainingAccess(u,n),st=accessStatus(u,n);return `${n} · ${st.label} (<span style="cursor:pointer;text-decoration:underline dotted" title="Cliquer pour modifier les dates" onclick="openTrainingDates(${u.id},${q(n)})">${formatDateFR(a.startDate)} → ${formatDateFR(a.endDate)}</span>)`;}).join(' · '):'Aucune'}</div></div><span class="badge ${s.avg>=100?'ok':s.avg>0?'doing':'warn'}">${s.avg}%</span><button class="btn" onclick="openLearnerDetail(${u.id})">Suivi</button><button class="btn secondary" onclick="openAccess(${u.id})">Droits d’accès</button><button class="btn secondary" onclick="openPasswordManager(${u.id})">🔑 Mot de passe</button></div>`}).join('')}</div>`;
  else if(page==='learnerDetail'){
   const u=db.users.find(x=>x.id===window.trainerLearnerDetailId); if(!u){page='learners';return renderTrainer(c);} normalizeLearner(u); const access=u.purchasedTrainings||[]; const s=trainerLearnerStats(u);
   c.innerHTML=`${head('👤 Suivi apprenant',displayName(u)+' · '+u.email)}<div style="margin-bottom:15px"><button class="btn secondary" onclick="page='learners';render()">← Retour aux apprenants</button></div>
@@ -2200,7 +2205,7 @@ function renderManager(c){
  </div>
  <div class="card" style="margin-top:18px"><h3>📊 Validation par domaine</h3>${domainBarsHTML(L)}</div>
  <div class="grid g2" style="margin-top:18px">
-  <div class="card"><h3>🏆 Réussite par apprenant</h3><div class="list">${L.map(u=>{const done=ds.reduce((x,d)=>x+d.done,0);const tot=domainStats([u]).reduce((x,d)=>x+d.total,0);const dn=domainStats([u]).reduce((x,d)=>x+d.done,0);const pct=tot?Math.round(dn/tot*100):0;const mine=att.filter(a=>a.userId===u.id);const pr=mine.length?Math.round(mine.filter(a=>a.status==='passed').length/mine.length*100):0;const sc=mine.length?Math.round(mine.reduce((x,a)=>x+(a.score||0),0)/mine.length):0;return `<div class="listrow"><div class="grow"><b>${escHTML(displayName(u))}</b><div class="muted">${(u.purchasedTrainings||[u.training]).join(' · ')}</div></div><div style="min-width:220px"><div class="row"><span class="muted">Progression</span><b>${pct}%</b></div><div class="progress"><div class="bar ${pct>=100?'green':''}" style="width:${pct}%"></div></div><div class="muted">Réussite ${pr}% · Score moyen ${sc}%</div></div></div>`;}).join('')}</div></div>
+  <div class="card"><h3>🏆 Réussite par apprenant</h3><div class="list">${L.map(u=>{const done=ds.reduce((x,d)=>x+d.done,0);const tot=domainStats([u]).reduce((x,d)=>x+d.total,0);const dn=domainStats([u]).reduce((x,d)=>x+d.done,0);const pct=tot?Math.round(dn/tot*100):0;const mine=att.filter(a=>a.userId===u.id);const pr=mine.length?Math.round(mine.filter(a=>a.status==='passed').length/mine.length*100):0;const sc=mine.length?Math.round(mine.reduce((x,a)=>x+(a.score||0),0)/mine.length):0;return `<div class="listrow"><div class="grow"><b>${escHTML(displayName(u))}</b><div class="muted">${ficheLabel(u)?ficheLabel(u)+' · ':''}${(u.purchasedTrainings||[u.training]).join(' · ')}</div></div><div style="min-width:220px"><div class="row"><span class="muted">Progression</span><b>${pct}%</b></div><div class="progress"><div class="bar ${pct>=100?'green':''}" style="width:${pct}%"></div></div><div class="muted">Réussite ${pr}% · Score moyen ${sc}%</div></div></div>`;}).join('')}</div></div>
   <div class="card"><h3>📈 Répartition des scores</h3>${[[0,50],[50,60],[60,70],[70,80],[80,90],[90,101]].map(b=>{const n=att.filter(a=>(a.score||0)>=b[0]&&(a.score||0)<b[1]).length;const p=att.length?Math.round(n/att.length*100):0;return `<div class="row" style="margin:10px 0"><span class="muted" style="min-width:110px">${b[0]} – ${b[1]} %</span><div class="progress" style="flex:1"><div class="bar ${b[0]>=70?'green':''}" style="width:${p}%"></div></div><b style="min-width:110px;text-align:right">${p}% · ${n} test(s)</b></div>`;}).join('')}</div>
   <div class="card"><h3>📚 Réussite par formation</h3><div class="list">${Object.keys(byT).sort().map(k=>{const arr=byT[k],n=arr.length,p=Math.round(arr.filter(a=>a.status==='passed').length/n*100),av=Math.round(arr.reduce((x,a)=>x+(a.score||0),0)/n);return `<div class="listrow"><div class="grow"><b>${k}</b><div class="muted">${n} tentative(s) · score moyen ${av}%</div></div><span class="badge ${p>=80?'ok':p>=50?'doing':'warn'}">${p}%</span></div>`;}).join('')||'<p class="muted">Aucune tentative enregistrée.</p>'}</div></div>
  </div>`;}
@@ -2259,7 +2264,7 @@ function exportsPageHTML(){return `${head("\u2b07\ufe0f Rapports & exports","T\u
 .ece-ansrow input[type=radio]{accent-color:var(--orange);width:18px;height:18px}
 .ece-ansrow input[type=text]{flex:1}
 @media(max-width:900px){.ece-qgrid{grid-template-columns:1fr 1fr}.ece-answers{grid-template-columns:1fr}}
-/* V2.63 : banque de questions lisible - couleurs explicites, tailles accrues,
+/* V2.64 : banque de questions lisible - couleurs explicites, tailles accrues,
 alignement a gauche force, repere des questions vides et variante sombre */
 .ece-qbank{color:var(--text);text-align:left}
 .ece-qbank .qbsub{font-size:14.5px}

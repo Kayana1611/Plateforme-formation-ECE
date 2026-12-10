@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.65</title>
+<title>Plateforme SISSI — V2.66</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit}
 .card h3 svg.stepico,.card h3 svg.brandico{vertical-align:-6px;margin-right:10px}
 h2 svg.brandico{vertical-align:-7px;margin-right:10px}
 .brandico{flex:none;margin-right:10px;vertical-align:-7px}
-/* V2.65 : design affine - logo agrandi, filigrane discret, touches dorées */
+/* V2.66 : design affine - logo agrandi, filigrane discret, touches dorées */
 .card{position:relative}
 .card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda6b8c,transparent);pointer-events:none}
 .modalbox{position:relative}
@@ -89,14 +89,14 @@ body{font-size:16px}
 .seclabel{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
 .ftitle{font-size:1.28em;font-weight:800;color:var(--brown)}
 b>span.ftitle,h2 span.ftitle,h3 span.ftitle{display:inline}
-/* V2.65 : en-tete de page formation - les deux parties de la ligne
+/* V2.66 : en-tete de page formation - les deux parties de la ligne
 "Ma formation - Excel Perfectionnement" ont exactement la meme taille
 d'ecriture (le span ftitle ne grossit plus a l'interieur d'un h2) */
 h2 span.ftitle{font-size:1em}
-/* V2.65 : mode sombre - reponses du test lisibles : la reponse selectionnee
+/* V2.66 : mode sombre - reponses du test lisibles : la reponse selectionnee
 garde son fond beige clair mais reprend une police foncee lisible */
 body.dark .option.selected{color:#4a2c12}
-/* V2.65 : page de connexion - grand logo en arriere-plan et decoupe en deux
+/* V2.66 : page de connexion - grand logo en arriere-plan et decoupe en deux
 panneaux pleine hauteur : marque opaque a gauche, formulaire en verre depoli
 legerement transparent a droite ; variantes mode sombre incluses */
 .login{padding:0}
@@ -109,7 +109,7 @@ body.dark .logchips span{background:#243040d9;border-color:#2c3a4d;color:#ffd98a
 .loginbox{width:min(480px,92vw);margin:auto;background:rgba(253,246,227,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #f0e2c6}
 body.dark .loginbox{background:rgba(19,26,38,.8);border-color:#2c3a4d}
 @media(max-width:900px){.loginwrap{grid-template-columns:1fr}.loginbrand{padding:42px 22px 30px;border-right:0;border-bottom:1px solid #f0e2c6}.loginbox{margin:34px auto 44px}body.dark .loginbrand{border-bottom-color:#2c3a4d}}
-/* V2.65 : page de connexion style photo - paysage alpin enneige (SVG inline)
+/* V2.66 : page de connexion style photo - paysage alpin enneige (SVG inline)
 dans le panneau de marque, textes en clair lisibles par-dessus ; formulaire
 opaque papier a droite avec petit logo rond */
 .loginbrand{position:relative;overflow:hidden;color:#fff;background:#e0813a}
@@ -120,11 +120,11 @@ opaque papier a droite avec petit logo rond */
 body.dark .loginbox{background:#1e2836;border-color:#2c3a4d}
 .minilogo{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:var(--logo) center/contain no-repeat #fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 8px 18px #00000038}
 body.dark .minilogo{box-shadow:0 0 0 3px #1e2836,0 0 0 5px #f0b429,0 8px 18px #00000059}
-/* V2.65 : vraie photo de montagnes enneigees (CC0, Wikimedia Commons) en fond
+/* V2.66 : vraie photo de montagnes enneigees (CC0, Wikimedia Commons) en fond
 de toute la page de connexion, voile pleine page pour la lisibilite ; carte de
 connexion opaque a droite ; panneau de marque transparent par-dessus la photo */
 .loginbrand{background:none;border-right:0;box-shadow:none}
-/* V2.65 : page de connexion comme la maquette - image personnelle
+/* V2.66 : page de connexion comme la maquette - image personnelle
 "Sylvie Serenity dans les Alpes enneigees" en panneau de gauche (cover),
 textes en haut a gauche, pastilles + TOSA en bas sur voile, formulaire
 opaque a droite */
@@ -138,14 +138,14 @@ body.dark .loginbrand::before{background:linear-gradient(180deg,#0b0e178c,#0b0e1
 .logchips{margin-top:0;max-width:none;justify-content:flex-start}
 .tosaline{margin:0;color:#fff;font-weight:800;font-size:17px;font-family:'Playfair Display',Georgia,serif;text-shadow:0 2px 12px #3a241599}
 @media(max-width:900px){.loginbrand{min-height:64vh}}
-/* V2.65 : la banniere personnelle "Sylvie Serenity - Plateforme de Formation"
+/* V2.66 : la banniere personnelle "Sylvie Serenity - Plateforme de Formation"
 devient le fond de toute la page de connexion ; la carte de connexion opaque
 se place a droite sur la zone libre de la banniere ; le panneau de marque
 separe est retire (la banniere porte deja le logo, le titre et les icones) */
 .loginwrap{display:flex;justify-content:flex-end;align-items:center;gap:0;padding:0 min(7vw,90px);min-height:100vh}
 .loginbox{margin:auto 0 auto auto}
 @media(max-width:900px){.loginbox{margin:26px auto 36px}}
-/* V2.65 : carte de connexion reduite pour laisser voir la banniere ;
+/* V2.66 : carte de connexion reduite pour laisser voir la banniere ;
 largeur, marges internes, tailles de texte et logo allegées ; la banniere
 est annee a gauche pour rester lisible sur les ecrans hauts */
 .loginbox{width:min(430px,88vw);margin:auto 24px auto auto;padding:28px 30px}
@@ -156,10 +156,19 @@ est annee a gauche pour rester lisible sur les ecrans hauts */
 .loginbox label{font-size:14px}
 .loginbox .lead{font-size:15px;margin:0 0 14px}
 .langflag{width:52px;height:37px}
-/* V2.65 : la banniere personnelle "Plateforme de formation" (Sylvie
+/* V2.66 : la banniere personnelle "Plateforme de formation" (Sylvie
 Serenity) devient le fond de toute la page de connexion ; carte de
 connexion opaque a droite sur la zone libre ; voile sombre discret en
 mode sombre */
+/* V2.66 : tableau de bord apprenant selon la maquette - 2 colonnes (Ma formation /
+Prochaine etape a gauche, A faire en jaune / Mes statistiques a droite), variantes sombre */
+.dash2{align-items:start}
+.dashcol{display:flex;flex-direction:column;gap:16px}
+.dashcol .card{margin:0}
+.cardtodo{background:linear-gradient(170deg,#fff9e0,#fdf0c2);border-color:#eedd9e}
+.cardtodo .listrow{background:#fffdf2}
+body.dark .cardtodo{background:linear-gradient(170deg,#2b2716,#221f10);border-color:#5a5230}
+body.dark .cardtodo .listrow{background:#2e2a18}
 .login{background:linear-gradient(90deg,rgba(251,246,234,0) 26%,rgba(251,246,234,.5) 46%,#fbf6ea 62%),var(--bannerphoto) left center/auto 100% no-repeat #fbf6ea;padding:0}
 body.dark .login{background:linear-gradient(90deg,rgba(16,21,31,0) 26%,rgba(16,21,31,.55) 46%,#10151f 62%),var(--bannerphoto) left center/auto 100% no-repeat #10151f}
 body.dark .login::before{content:"";position:absolute;inset:0;background:#0b0e1738}
@@ -254,7 +263,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.65 : mode sombre anthracite bleu nuit */
+/* V2.66 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#0f1420,#0b0e17 55%,#101623) fixed;color:#f2f6fb}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -264,7 +273,7 @@ body.dark .card{background:#1e2836;border-color:#2c3a4d;box-shadow:0 6px 20px #0
 body.dark .hero{background:linear-gradient(120deg,#1e2d47,#18202d 45%,#253a58);background-size:180% 180%;color:#ffe3c2}
 body.dark .hero .btn.light{background:#f6f9ff;color:#1c2b45}
 body.dark .input{background:#0f141d;border-color:#263140;color:#e9eef6}
-/* V2.65 : mode sombre de la connexion - les fieldwrap (e-mail, mot de
+/* V2.66 : mode sombre de la connexion - les fieldwrap (e-mail, mot de
 passe) gardaient leur fond blanc ; variantes sombres + police claire et
 listes deroulantes natives en sombre (color-scheme) */
 body.dark .fieldwrap{background:#0f141d;border-color:#263140}
@@ -295,7 +304,7 @@ body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
 .topflags{margin:0;gap:6px}
 .topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
-/* V2.65 : menu utilisateur (bulle d'initiales) */
+/* V2.66 : menu utilisateur (bulle d'initiales) */
 .usermenu{position:relative;display:inline-flex}
 .userdrop{position:absolute;right:0;top:calc(100% + 8px);background:#fdf6e3;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 14px 34px #00000026;min-width:210px;padding:8px;z-index:60;animation:fadeUp .18s ease both}
 .userdrop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
@@ -307,7 +316,7 @@ body.dark .userdrop{background:#1e2836;border-color:#2c3a4d}
 body.dark .userdrop button{color:#e9eef6}
 body.dark .userdrop button:hover{background:#223042}
 #avatarBtn{cursor:pointer;border:0;font-family:inherit;font-size:18px;padding:0}
-/* V2.65 : connexion lisible + drapeaux SVG + filigrane de connexion */
+/* V2.66 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -325,7 +334,7 @@ body.dark .userdrop button:hover{background:#223042}
 .langflag{width:60px;height:42px}
 .langflag svg{display:block;border-radius:4px}
 .loginwm{position:absolute;right:3%;bottom:5%;width:min(17vw,190px);height:min(17vw,190px);background:var(--logo) center/contain no-repeat;opacity:.04;pointer-events:none}
-/* V2.65 : filigrane par domaine de formation (PC, clavier, raccourcis...) */
+/* V2.66 : filigrane par domaine de formation (PC, clavier, raccourcis...) */
 .domainwm{position:fixed;right:2vw;bottom:3vh;width:min(30vw,340px);height:min(30vw,340px);opacity:.055;pointer-events:none;z-index:0}
 .domainwm svg{width:100%;height:100%}
 body.dark .domainwm{opacity:.07;filter:invert(1) hue-rotate(180deg)}
@@ -333,7 +342,7 @@ body.dark .domainwm{opacity:.07;filter:invert(1) hue-rotate(180deg)}
 .modalbox .input{font-size:17px}
 .modalbox label{font-size:15px;font-weight:600}
 .modalbox .btn{font-size:16px}
-/* V2.65 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
+/* V2.66 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
 .content{padding:28px 28px 46px}
 .muted{line-height:1.55}
 .badge{letter-spacing:.2px}
@@ -351,7 +360,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .side::-webkit-scrollbar-thumb,.modalbox::-webkit-scrollbar-thumb{background:#e0813a38;border-radius:99px}
 .side::-webkit-scrollbar-track,.modalbox::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* V2.65 : cartes du tableau de bord homogenes + animations petillantes */
+/* V2.66 : cartes du tableau de bord homogenes + animations petillantes */
 .dash3>.card{display:flex;flex-direction:column}
 .dash3 .cardfoot{margin-top:auto;padding-top:14px}
 .btn{position:relative;overflow:hidden}
@@ -366,7 +375,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes heroText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .kpi{transition:transform .25s}
 .card:hover .kpi{transform:scale(1.04)}
-/* V2.65 : cloche de notifications dans la barre du haut */
+/* V2.66 : cloche de notifications dans la barre du haut */
 .notifbell{position:relative}
 #notifBtn{cursor:pointer;border:0;font-family:inherit;font-size:17px;padding:0}
 .notifbadge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--brown));color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #88281040}
@@ -381,7 +390,7 @@ body.dark .notifitem{color:#e9eef6}
 body.dark .notifitem:hover{background:#223042}
 body.dark .notifitem.unread{background:#f0b4291f}
 .notifitem .ndate{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-/* V2.65 : filigrane de fond - douces formes dans les tons du logo */
+/* V2.66 : filigrane de fond - douces formes dans les tons du logo */
 .bgshapes{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at 86% 10%,#ffda6b1f 0px,#ffda6b00 340px),radial-gradient(circle at 10% 92%,#e0813a17 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#ecc28d14 0px,#ecc28d00 300px);animation:bgdrift 36s ease-in-out infinite alternate}
 .bgshapes:before,.bgshapes:after{content:"";position:absolute;border-radius:50%}
 .bgshapes:before{width:420px;height:420px;right:-120px;top:-140px;border:1.5px solid #8828100d;box-shadow:0 0 0 60px #ffda6b0a}
@@ -389,7 +398,7 @@ body.dark .notifitem.unread{background:#f0b4291f}
 @keyframes bgdrift{from{background-position:0 0,0 0,0 0}to{background-position:-40px 24px,30px -20px,-20px -30px}}
 body.dark .bgshapes{background:radial-gradient(circle at 86% 10%,#f0b42914 0px,#f0b42900 340px),radial-gradient(circle at 10% 92%,#e0813a12 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#f0b4290e 0px,#f0b42900 300px)}
 body.dark .bgshapes:before,body.dark .bgshapes:after{border-color:#f0b42914}
-/* V2.65 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
+/* V2.66 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
 body.dark h1,body.dark h2,body.dark h3{background:linear-gradient(120deg,#ffd98a,#f0b429 55%,#e0813a);-webkit-background-clip:text;background-clip:text}
 body.dark .listrow{background:#243040;border-color:#2c3a4d;box-shadow:0 4px 14px #00000059}
 body.dark .kpi{color:#ffd98a}
@@ -417,7 +426,7 @@ body.dark .kpi{color:#ffd98a}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.65.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.66.</p>
   </div>
  </div>
 </div>
@@ -1012,7 +1021,7 @@ function applyI18N(){
  const h1=c.querySelector('.hero h1'); if(h1&&h1.textContent.indexOf('Bonjour ')===0)h1.textContent='Hello '+h1.textContent.slice('Bonjour '.length);
  const mutedPairs={'Progression':'Progress','Moyenne g\u00e9n\u00e9rale':'Overall average','Modules valid\u00e9s':'Modules validated','Tests r\u00e9ussis':'Tests passed'};
  c.querySelectorAll('.muted').forEach(el=>{const t=el.textContent.trim();if(mutedPairs[t])el.textContent=mutedPairs[t];});
- const secPairs={'Ma formation':'My training','\u00c0 faire':'To do','Prochaine \u00e9tape':'Next step'};
+ const secPairs={'Ma formation':'My training','\u00c0 faire':'To do','Prochaine \u00e9tape':'Next step','Mes statistiques':'My statistics'};
  c.querySelectorAll('.seclabel').forEach(el=>{const t=el.textContent.trim();if(secPairs[t])el.textContent=secPairs[t];});
  const btnPairs={'Continuer ma formation \u2192':'Continue my training \u2192','Commencer le module \u2192':'Start the module \u2192','Passer le test':'Take the test','Ouvrir le cours':'Open the lesson','Voir mes scores':'View my scores'};
  c.querySelectorAll('button').forEach(el=>{const t=el.textContent.trim();if(btnPairs[t])el.textContent=btnPairs[t];});
@@ -1284,24 +1293,26 @@ function renderLearner(c){
   const todoEx=t.modules.findIndex((m,i)=>{const s3=ms?.[String(i+1)];return s3?.test&&!s3?.exercise});
   const todoCourse=(todoTest<0&&todoEx<0)?t.modules.findIndex((m,i)=>{const s3=ms?.[String(i+1)];return s3?.unlocked&&!s3?.course}):-1;
   let todoHTML='';
-  if(todoTest>=0)todoHTML+=`<div class="listrow"><div class="grow"><b>Test du module ${todoTest+1}</b><div class="muted">${t.threshold||70}% requis pour valider</div></div><button class="btn" onclick="openModule(${todoTest+1})">Passer le test</button></div>`;
-  if(todoEx>=0)todoHTML+=`<div class="listrow"><div class="grow"><b>Exercice du module ${todoEx+1}</b><div class="muted">\u00c0 r\u00e9aliser et d\u00e9poser</div></div><button class="btn" onclick="openModule(${todoEx+1})">D\u00e9poser mon exercice</button></div>`;
-  if(todoCourse>=0)todoHTML+=`<div class="listrow"><div class="grow"><b>Cours du module ${todoCourse+1}</b><div class="muted">\u00c0 consulter pour progresser</div></div><button class="btn" onclick="openModule(${todoCourse+1})">Ouvrir le cours</button></div>`;
+  if(todoTest>=0)todoHTML+=`<div class="listrow"><div class="grow"><b>\ud83c\udfaf Test du module ${todoTest+1}</b><div class="muted">${t.threshold||70}% requis pour valider</div></div><button class="btn" onclick="openModule(${todoTest+1})">Passer le test</button></div>`;
+  if(todoEx>=0)todoHTML+=`<div class="listrow"><div class="grow"><b>\ud83d\udce4 Exercice du module ${todoEx+1}</b><div class="muted">\u00c0 r\u00e9aliser et d\u00e9poser</div></div><button class="btn" onclick="openModule(${todoEx+1})">D\u00e9poser mon exercice</button></div>`;
+  if(todoCourse>=0)todoHTML+=`<div class="listrow"><div class="grow"><b>\ud83d\udcd6 Cours du module ${todoCourse+1}</b><div class="muted">\u00c0 consulter pour progresser</div></div><button class="btn" onclick="openModule(${todoCourse+1})">Ouvrir le cours</button></div>`;
   if(!todoHTML)todoHTML='<p class="muted" style="margin:0">Tout est \u00e0 jour pour le moment. Bravo ! \ud83c\udf89</p>';
   c.innerHTML=`
-  <div class="hero"><div><h1>Bonjour ${currentUser().firstName||"Sissi"} \ud83d\udc4b</h1><div class="muted">${t.name} \u00b7 parcours personnalis\u00e9 \u00b7 acc\u00e8s jusqu'au ${endAccess}</div></div><button class="btn light" onclick="show('formation')">Continuer ma formation \u2192</button></div>
-<div class="grid g3 dash3">
-   <div class="card"><div class="seclabel">Ma formation</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3><div class="row"><b class="grow">Progression</b><b>${progress()}%</b></div><div class="progress" style="margin-top:8px"><div class="bar" style="width:${progress()}%"></div></div><p class="muted" style="margin:10px 0 0">${validated} / ${nb} module(s) valid\u00e9(s) \u00b7 ${startAccess?`${T('Du ','From ')}${startAccess}${T(' au ',' to ')}${endAccess}`:`Acc\u00e8s jusqu'au ${endAccess}`} \u00b7 \u23f1\ufe0f Temps pass\u00e9 : ${fmtDuration(trainingTime(t.name))}</p><div class="cardfoot"><button class="btn" onclick="show('formation')">Continuer ma formation \u2192</button></div></div>
-   <div class="card"><div class="seclabel">\u00c0 faire</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3>${todoHTML}<div class="cardfoot"><button class="btn" onclick="show('formation')">${T('Reprendre le parcours →','Resume my training →')}</button></div></div>
-   <div class="card"><div class="seclabel">Prochaine \u00e9tape</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3><div class="listrow"><div class="grow"><b>Module ${nx+1} \u2014 ${t.modules[nx][0]}</b><div class="muted">${ms?.[String(nx+1)]?.test?"R\u00e9aliser l'exercice d\u00e9bloqu\u00e9.":"Consulter le cours puis valider le test du module."}</div></div></div><div class="cardfoot"><button class="btn" onclick="show('formation')">Commencer le module \u2192</button></div></div>
-  </div>
-  <div style="height:16px"></div>
-  <div class="grid g4">
-   <div class="card"><div class="muted">Progression</div><div class="kpi">${progress()}%</div><div class="progress"><div class="bar" style="width:${progress()}%"></div></div></div>
-   <div class="card"><div class="muted">Moyenne g\u00e9n\u00e9rale</div><div class="kpi">${avg||bestScore()}%</div><span class="badge doing">Toutes tentatives</span></div>
-   <div class="card"><div class="muted">Modules valid\u00e9s</div><div class="kpi">${validated} / ${nb}</div><div class="progress"><div class="bar green" style="width:${nb?Math.round(validated/nb*100):0}%"></div></div></div>
-   <div class="card"><div class="muted">Tests r\u00e9ussis</div><div class="kpi">${testsPassed}</div><span class="badge ok">\u2713 Historique conserv\u00e9</span></div>
-  </div>
+  <div class="hero"><div><h1>Bonjour ${currentUser().firstName||"Sissi"} \ud83d\udc4b</h1></div></div>
+<div class="grid g2 dash2">
+ <div class="dashcol">
+   <div class="card"><div class="seclabel">Ma formation</div><h3 style="margin:0 0 10px">${brandBadge(t.name,30)}<span class="ftitle">${t.name}</span></h3><div class="row"><b class="grow">Progression</b><b>${progress()}%</b></div><div class="progress" style="margin-top:8px"><div class="bar" style="width:${progress()}%"></div></div><p class="muted" style="margin:10px 0 0">\ud83d\udcc5 ${startAccess?`${T('Du ','From ')}${startAccess}${T(' au ',' to ')}${endAccess}`:`Acc\u00e8s jusqu'au ${endAccess}`} \u00b7 ${validated} / ${nb} module(s) valid\u00e9(s) \u00b7 \u23f1\ufe0f Temps pass\u00e9 : ${fmtDuration(trainingTime(t.name))}</p><div class="cardfoot"><button class="btn" onclick="show('formation')">Continuer ma formation \u2192</button></div></div>
+   <div class="card" style="margin-top:16px"><div class="seclabel">Prochaine \u00e9tape</div><div class="listrow"><div class="grow"><b>\u25b6\ufe0f Module ${nx+1} \u2014 ${t.modules[nx][0]}</b><div class="muted">${ms?.[String(nx+1)]?.test?"R\u00e9aliser l'exercice d\u00e9bloqu\u00e9.":"Consulter le cours puis valider le test du module."}</div></div></div><div class="cardfoot"><button class="btn" onclick="openModule(${nx+1})">Commencer le module \u2192</button></div></div>
+ </div>
+ <div class="dashcol">
+   <div class="card cardtodo"><div class="seclabel">\u00c0 faire</div>${todoHTML}</div>
+   <div class="card" style="margin-top:16px"><div class="seclabel">Mes statistiques</div><div class="grid g3" style="margin-top:10px;gap:10px">
+    <div><div class="muted">Progression</div><div class="kpi">${progress()}%</div><div class="progress"><div class="bar" style="width:${progress()}%"></div></div></div>
+    <div><div class="muted">Moyenne g\u00e9n\u00e9rale</div><div class="kpi">${avg||bestScore()}%</div><span class="badge doing">Toutes tentatives</span></div>
+    <div><div class="muted">Tests r\u00e9ussis</div><div class="kpi">${testsPassed}</div><span class="badge ok">\u2713 Historique conserv\u00e9</span></div>
+   </div></div>
+ </div>
+</div>
   <div style="height:16px"></div>
   <div class="card" style="margin-top:16px"><h3>\ud83d\udcc5 Prochaines sessions</h3>${upcomingSessionsHTML(3)}</div>
   <div class="card" style="margin-top:16px"><h3>\ud83d\udcda Ma formation : ${t.name}</h3><div class="list" style="margin-top:12px">${t.modules.map((m,i)=>`<div class="listrow"><div class="num">${i+1}</div><div class="grow"><b>${m[0]}</b><div class="progress" style="margin-top:8px"><div class="bar ${modPct(i+1)===100?'green':''}" style="width:${modPct(i+1)}%"></div><div class="muted" style="margin-top:4px">\u23f1 ${fmtDuration(moduleTime(t.name,i+1))} sur ce module</div></div></div><b>${modPct(i+1)}%</b></div>`).join('')}</div></div>
@@ -2265,7 +2276,7 @@ function exportsPageHTML(){return `${head("\u2b07\ufe0f Rapports & exports","T\u
 .ece-ansrow input[type=radio]{accent-color:var(--orange);width:18px;height:18px}
 .ece-ansrow input[type=text]{flex:1}
 @media(max-width:900px){.ece-qgrid{grid-template-columns:1fr 1fr}.ece-answers{grid-template-columns:1fr}}
-/* V2.65 : banque de questions lisible - couleurs explicites, tailles accrues,
+/* V2.66 : banque de questions lisible - couleurs explicites, tailles accrues,
 alignement a gauche force, repere des questions vides et variante sombre */
 .ece-qbank{color:var(--text);text-align:left}
 .ece-qbank .qbsub{font-size:14.5px}

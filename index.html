@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.61</title>
+<title>Plateforme SISSI — V2.62</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit}
 .card h3 svg.stepico,.card h3 svg.brandico{vertical-align:-6px;margin-right:10px}
 h2 svg.brandico{vertical-align:-7px;margin-right:10px}
 .brandico{flex:none;margin-right:10px;vertical-align:-7px}
-/* V2.61 : design affine - logo agrandi, filigrane discret, touches dorées */
+/* V2.62 : design affine - logo agrandi, filigrane discret, touches dorées */
 .card{position:relative}
 .card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda6b8c,transparent);pointer-events:none}
 .modalbox{position:relative}
@@ -89,14 +89,14 @@ body{font-size:16px}
 .seclabel{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
 .ftitle{font-size:1.28em;font-weight:800;color:var(--brown)}
 b>span.ftitle,h2 span.ftitle,h3 span.ftitle{display:inline}
-/* V2.61 : en-tete de page formation - les deux parties de la ligne
+/* V2.62 : en-tete de page formation - les deux parties de la ligne
 "Ma formation - Excel Perfectionnement" ont exactement la meme taille
 d'ecriture (le span ftitle ne grossit plus a l'interieur d'un h2) */
 h2 span.ftitle{font-size:1em}
-/* V2.61 : mode sombre - reponses du test lisibles : la reponse selectionnee
+/* V2.62 : mode sombre - reponses du test lisibles : la reponse selectionnee
 garde son fond beige clair mais reprend une police foncee lisible */
 body.dark .option.selected{color:#4a2c12}
-/* V2.61 : page de connexion - grand logo en arriere-plan et decoupe en deux
+/* V2.62 : page de connexion - grand logo en arriere-plan et decoupe en deux
 panneaux pleine hauteur : marque opaque a gauche, formulaire en verre depoli
 legerement transparent a droite ; variantes mode sombre incluses */
 .login{padding:0}
@@ -109,7 +109,7 @@ body.dark .logchips span{background:#243040d9;border-color:#2c3a4d;color:#ffd98a
 .loginbox{width:min(480px,92vw);margin:auto;background:rgba(253,246,227,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #f0e2c6}
 body.dark .loginbox{background:rgba(19,26,38,.8);border-color:#2c3a4d}
 @media(max-width:900px){.loginwrap{grid-template-columns:1fr}.loginbrand{padding:42px 22px 30px;border-right:0;border-bottom:1px solid #f0e2c6}.loginbox{margin:34px auto 44px}body.dark .loginbrand{border-bottom-color:#2c3a4d}}
-/* V2.61 : page de connexion style photo - paysage alpin enneige (SVG inline)
+/* V2.62 : page de connexion style photo - paysage alpin enneige (SVG inline)
 dans le panneau de marque, textes en clair lisibles par-dessus ; formulaire
 opaque papier a droite avec petit logo rond */
 .loginbrand{position:relative;overflow:hidden;color:#fff;background:#e0813a}
@@ -120,11 +120,11 @@ opaque papier a droite avec petit logo rond */
 body.dark .loginbox{background:#1e2836;border-color:#2c3a4d}
 .minilogo{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:var(--logo) center/contain no-repeat #fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 8px 18px #00000038}
 body.dark .minilogo{box-shadow:0 0 0 3px #1e2836,0 0 0 5px #f0b429,0 8px 18px #00000059}
-/* V2.61 : vraie photo de montagnes enneigees (CC0, Wikimedia Commons) en fond
+/* V2.62 : vraie photo de montagnes enneigees (CC0, Wikimedia Commons) en fond
 de toute la page de connexion, voile pleine page pour la lisibilite ; carte de
 connexion opaque a droite ; panneau de marque transparent par-dessus la photo */
 .loginbrand{background:none;border-right:0;box-shadow:none}
-/* V2.61 : page de connexion comme la maquette - image personnelle
+/* V2.62 : page de connexion comme la maquette - image personnelle
 "Sylvie Serenity dans les Alpes enneigees" en panneau de gauche (cover),
 textes en haut a gauche, pastilles + TOSA en bas sur voile, formulaire
 opaque a droite */
@@ -138,14 +138,14 @@ body.dark .loginbrand::before{background:linear-gradient(180deg,#0b0e178c,#0b0e1
 .logchips{margin-top:0;max-width:none;justify-content:flex-start}
 .tosaline{margin:0;color:#fff;font-weight:800;font-size:17px;font-family:'Playfair Display',Georgia,serif;text-shadow:0 2px 12px #3a241599}
 @media(max-width:900px){.loginbrand{min-height:64vh}}
-/* V2.61 : la banniere personnelle "Sylvie Serenity - Plateforme de Formation"
+/* V2.62 : la banniere personnelle "Sylvie Serenity - Plateforme de Formation"
 devient le fond de toute la page de connexion ; la carte de connexion opaque
 se place a droite sur la zone libre de la banniere ; le panneau de marque
 separe est retire (la banniere porte deja le logo, le titre et les icones) */
 .loginwrap{display:flex;justify-content:flex-end;align-items:center;gap:0;padding:0 min(7vw,90px);min-height:100vh}
 .loginbox{margin:auto 0 auto auto}
 @media(max-width:900px){.loginbox{margin:26px auto 36px}}
-/* V2.61 : carte de connexion reduite pour laisser voir la banniere ;
+/* V2.62 : carte de connexion reduite pour laisser voir la banniere ;
 largeur, marges internes, tailles de texte et logo allegées ; la banniere
 est annee a gauche pour rester lisible sur les ecrans hauts */
 .loginbox{width:min(430px,88vw);margin:auto 24px auto auto;padding:28px 30px}
@@ -156,7 +156,7 @@ est annee a gauche pour rester lisible sur les ecrans hauts */
 .loginbox label{font-size:14px}
 .loginbox .lead{font-size:15px;margin:0 0 14px}
 .langflag{width:52px;height:37px}
-/* V2.61 : la banniere personnelle "Plateforme de formation" (Sylvie
+/* V2.62 : la banniere personnelle "Plateforme de formation" (Sylvie
 Serenity) devient le fond de toute la page de connexion ; carte de
 connexion opaque a droite sur la zone libre ; voile sombre discret en
 mode sombre */
@@ -253,7 +253,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.61 : mode sombre anthracite bleu nuit */
+/* V2.62 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#0f1420,#0b0e17 55%,#101623) fixed;color:#f2f6fb}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -263,7 +263,7 @@ body.dark .card{background:#1e2836;border-color:#2c3a4d;box-shadow:0 6px 20px #0
 body.dark .hero{background:linear-gradient(120deg,#1e2d47,#18202d 45%,#253a58);background-size:180% 180%;color:#ffe3c2}
 body.dark .hero .btn.light{background:#f6f9ff;color:#1c2b45}
 body.dark .input{background:#0f141d;border-color:#263140;color:#e9eef6}
-/* V2.61 : mode sombre de la connexion - les fieldwrap (e-mail, mot de
+/* V2.62 : mode sombre de la connexion - les fieldwrap (e-mail, mot de
 passe) gardaient leur fond blanc ; variantes sombres + police claire et
 listes deroulantes natives en sombre (color-scheme) */
 body.dark .fieldwrap{background:#0f141d;border-color:#263140}
@@ -294,7 +294,7 @@ body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
 .topflags{margin:0;gap:6px}
 .topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
-/* V2.61 : menu utilisateur (bulle d'initiales) */
+/* V2.62 : menu utilisateur (bulle d'initiales) */
 .usermenu{position:relative;display:inline-flex}
 .userdrop{position:absolute;right:0;top:calc(100% + 8px);background:#fdf6e3;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 14px 34px #00000026;min-width:210px;padding:8px;z-index:60;animation:fadeUp .18s ease both}
 .userdrop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
@@ -306,7 +306,7 @@ body.dark .userdrop{background:#1e2836;border-color:#2c3a4d}
 body.dark .userdrop button{color:#e9eef6}
 body.dark .userdrop button:hover{background:#223042}
 #avatarBtn{cursor:pointer;border:0;font-family:inherit;font-size:18px;padding:0}
-/* V2.61 : connexion lisible + drapeaux SVG + filigrane de connexion */
+/* V2.62 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -327,7 +327,7 @@ body.dark .userdrop button:hover{background:#223042}
 .modalbox .input{font-size:17px}
 .modalbox label{font-size:15px;font-weight:600}
 .modalbox .btn{font-size:16px}
-/* V2.61 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
+/* V2.62 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
 .content{padding:28px 28px 46px}
 .muted{line-height:1.55}
 .badge{letter-spacing:.2px}
@@ -345,7 +345,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .side::-webkit-scrollbar-thumb,.modalbox::-webkit-scrollbar-thumb{background:#e0813a38;border-radius:99px}
 .side::-webkit-scrollbar-track,.modalbox::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* V2.61 : cartes du tableau de bord homogenes + animations petillantes */
+/* V2.62 : cartes du tableau de bord homogenes + animations petillantes */
 .dash3>.card{display:flex;flex-direction:column}
 .dash3 .cardfoot{margin-top:auto;padding-top:14px}
 .btn{position:relative;overflow:hidden}
@@ -360,7 +360,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes heroText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .kpi{transition:transform .25s}
 .card:hover .kpi{transform:scale(1.04)}
-/* V2.61 : cloche de notifications dans la barre du haut */
+/* V2.62 : cloche de notifications dans la barre du haut */
 .notifbell{position:relative}
 #notifBtn{cursor:pointer;border:0;font-family:inherit;font-size:17px;padding:0}
 .notifbadge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--brown));color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #88281040}
@@ -375,7 +375,7 @@ body.dark .notifitem{color:#e9eef6}
 body.dark .notifitem:hover{background:#223042}
 body.dark .notifitem.unread{background:#f0b4291f}
 .notifitem .ndate{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-/* V2.61 : filigrane de fond - douces formes dans les tons du logo */
+/* V2.62 : filigrane de fond - douces formes dans les tons du logo */
 .bgshapes{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at 86% 10%,#ffda6b1f 0px,#ffda6b00 340px),radial-gradient(circle at 10% 92%,#e0813a17 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#ecc28d14 0px,#ecc28d00 300px);animation:bgdrift 36s ease-in-out infinite alternate}
 .bgshapes:before,.bgshapes:after{content:"";position:absolute;border-radius:50%}
 .bgshapes:before{width:420px;height:420px;right:-120px;top:-140px;border:1.5px solid #8828100d;box-shadow:0 0 0 60px #ffda6b0a}
@@ -383,7 +383,7 @@ body.dark .notifitem.unread{background:#f0b4291f}
 @keyframes bgdrift{from{background-position:0 0,0 0,0 0}to{background-position:-40px 24px,30px -20px,-20px -30px}}
 body.dark .bgshapes{background:radial-gradient(circle at 86% 10%,#f0b42914 0px,#f0b42900 340px),radial-gradient(circle at 10% 92%,#e0813a12 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#f0b4290e 0px,#f0b42900 300px)}
 body.dark .bgshapes:before,body.dark .bgshapes:after{border-color:#f0b42914}
-/* V2.61 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
+/* V2.62 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
 body.dark h1,body.dark h2,body.dark h3{background:linear-gradient(120deg,#ffd98a,#f0b429 55%,#e0813a);-webkit-background-clip:text;background-clip:text}
 body.dark .listrow{background:#243040;border-color:#2c3a4d;box-shadow:0 4px 14px #00000059}
 body.dark .kpi{color:#ffd98a}
@@ -411,7 +411,7 @@ body.dark .kpi{color:#ffd98a}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.61.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.62.</p>
   </div>
  </div>
 </div>
@@ -2198,6 +2198,31 @@ function exportsPageHTML(){return `${head("\u2b07\ufe0f Rapports & exports","T\u
 .ece-ansrow input[type=radio]{accent-color:var(--orange);width:18px;height:18px}
 .ece-ansrow input[type=text]{flex:1}
 @media(max-width:900px){.ece-qgrid{grid-template-columns:1fr 1fr}.ece-answers{grid-template-columns:1fr}}
+/* V2.62 : banque de questions lisible - couleurs explicites, tailles accrues,
+alignement a gauche force, repere des questions vides et variante sombre */
+.ece-qbank{color:var(--text);text-align:left}
+.ece-qbank .qbsub{font-size:14.5px}
+.ece-count{font-size:13.5px}
+.ece-qrow-top,.ece-answers,.ece-qrow-top strong{text-align:left}
+.ece-qrow-top strong{color:var(--text);font-size:16px}
+.ece-draft{color:var(--muted);font-style:italic;font-weight:500}
+.ece-ans{color:var(--text);font-size:14px}
+.ece-ans.ok{color:var(--green);background:#e9f7ef;border-radius:8px;padding:3px 8px}
+.ece-qbadge{font-size:12px}
+.ece-qbank button{font-size:14px}
+.ece-editor label{font-size:13.5px}
+body.dark .ece-qbank{background:linear-gradient(165deg,#1a2333,#141b28);border-color:#2c3a4d}
+body.dark .ece-qbank h2{background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:#f0b429;color:#f0b429}
+body.dark .ece-qbank .qbsub,body.dark .ece-count,body.dark .ece-editor label,body.dark .ece-draft{color:#9fb0c3}
+body.dark .ece-qbank .qrow{background:#0f141d;border-color:#263140;box-shadow:0 1px 4px #00000059}
+body.dark .ece-qgrid select,body.dark .ece-qgrid input,body.dark .ece-qbank textarea{background:#0f141d;border-color:#263140;color:#e9eef6}
+body.dark .ece-qbadge{background:#243040d9;color:#ffd98a}
+body.dark .ece-ans{color:#e9eef6}
+body.dark .ece-ans.ok{color:#7fd8a8;background:#173226}
+body.dark .ece-qbank .ghost{background:#1a2333;border-color:#2c3a4d;color:#ffd98a}
+body.dark .ece-close{background:#1a2333;border-color:#2c3a4d;color:#ffd98a}
+body.dark .ece-editor{background:#0f141d;border-color:var(--orange)}
+
 </style>
 <div id="eceQBankOverlay" class="ece-qbank-overlay" onclick="closeQuestionBank()"></div>
 <section id="eceQuestionBank" class="ece-qbank" aria-label="Banque de questions">
@@ -2259,7 +2284,7 @@ function exportsPageHTML(){return `${head("\u2b07\ufe0f Rapports & exports","T\u
     const cnt=document.getElementById('qbCount'); if(cnt)cnt.textContent=rows.length+' question(s) dans cette sélection';
     box.innerHTML=rows.length?rows.map(x=>`
       <div class="qrow" data-id="${x.id}">
-        <div class="ece-qrow-top"><strong>${esc(x.question)}</strong><span class="ece-qbadge">${esc(x.difficulty||'Débutant')}</span></div>
+        <div class="ece-qrow-top"><strong>${x.question?esc(x.question):'<em class="ece-draft">Question en cours de r\u00e9daction\u2026</em>'}</strong><span class="ece-qbadge">${esc(x.difficulty||'Débutant')}</span></div>
         <div class="ece-answers">${x.answers.map((a,i)=>`<div class="ece-ans ${i===x.correct?'ok':''}">${i===x.correct?'✓':'○'} ${String.fromCharCode(65+i)}. ${esc(a)}</div>`).join('')}</div>
         <div class="qactions">
           <button class="ghost" onclick="editQuestion('${x.id}')">✏️ Modifier</button>

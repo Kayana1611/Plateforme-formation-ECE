@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme SISSI — V2.62</title>
+<title>Plateforme SISSI — V2.63</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit}
 .card h3 svg.stepico,.card h3 svg.brandico{vertical-align:-6px;margin-right:10px}
 h2 svg.brandico{vertical-align:-7px;margin-right:10px}
 .brandico{flex:none;margin-right:10px;vertical-align:-7px}
-/* V2.62 : design affine - logo agrandi, filigrane discret, touches dorées */
+/* V2.63 : design affine - logo agrandi, filigrane discret, touches dorées */
 .card{position:relative}
 .card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda6b8c,transparent);pointer-events:none}
 .modalbox{position:relative}
@@ -89,14 +89,14 @@ body{font-size:16px}
 .seclabel{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
 .ftitle{font-size:1.28em;font-weight:800;color:var(--brown)}
 b>span.ftitle,h2 span.ftitle,h3 span.ftitle{display:inline}
-/* V2.62 : en-tete de page formation - les deux parties de la ligne
+/* V2.63 : en-tete de page formation - les deux parties de la ligne
 "Ma formation - Excel Perfectionnement" ont exactement la meme taille
 d'ecriture (le span ftitle ne grossit plus a l'interieur d'un h2) */
 h2 span.ftitle{font-size:1em}
-/* V2.62 : mode sombre - reponses du test lisibles : la reponse selectionnee
+/* V2.63 : mode sombre - reponses du test lisibles : la reponse selectionnee
 garde son fond beige clair mais reprend une police foncee lisible */
 body.dark .option.selected{color:#4a2c12}
-/* V2.62 : page de connexion - grand logo en arriere-plan et decoupe en deux
+/* V2.63 : page de connexion - grand logo en arriere-plan et decoupe en deux
 panneaux pleine hauteur : marque opaque a gauche, formulaire en verre depoli
 legerement transparent a droite ; variantes mode sombre incluses */
 .login{padding:0}
@@ -109,7 +109,7 @@ body.dark .logchips span{background:#243040d9;border-color:#2c3a4d;color:#ffd98a
 .loginbox{width:min(480px,92vw);margin:auto;background:rgba(253,246,227,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #f0e2c6}
 body.dark .loginbox{background:rgba(19,26,38,.8);border-color:#2c3a4d}
 @media(max-width:900px){.loginwrap{grid-template-columns:1fr}.loginbrand{padding:42px 22px 30px;border-right:0;border-bottom:1px solid #f0e2c6}.loginbox{margin:34px auto 44px}body.dark .loginbrand{border-bottom-color:#2c3a4d}}
-/* V2.62 : page de connexion style photo - paysage alpin enneige (SVG inline)
+/* V2.63 : page de connexion style photo - paysage alpin enneige (SVG inline)
 dans le panneau de marque, textes en clair lisibles par-dessus ; formulaire
 opaque papier a droite avec petit logo rond */
 .loginbrand{position:relative;overflow:hidden;color:#fff;background:#e0813a}
@@ -120,11 +120,11 @@ opaque papier a droite avec petit logo rond */
 body.dark .loginbox{background:#1e2836;border-color:#2c3a4d}
 .minilogo{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:var(--logo) center/contain no-repeat #fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 8px 18px #00000038}
 body.dark .minilogo{box-shadow:0 0 0 3px #1e2836,0 0 0 5px #f0b429,0 8px 18px #00000059}
-/* V2.62 : vraie photo de montagnes enneigees (CC0, Wikimedia Commons) en fond
+/* V2.63 : vraie photo de montagnes enneigees (CC0, Wikimedia Commons) en fond
 de toute la page de connexion, voile pleine page pour la lisibilite ; carte de
 connexion opaque a droite ; panneau de marque transparent par-dessus la photo */
 .loginbrand{background:none;border-right:0;box-shadow:none}
-/* V2.62 : page de connexion comme la maquette - image personnelle
+/* V2.63 : page de connexion comme la maquette - image personnelle
 "Sylvie Serenity dans les Alpes enneigees" en panneau de gauche (cover),
 textes en haut a gauche, pastilles + TOSA en bas sur voile, formulaire
 opaque a droite */
@@ -138,14 +138,14 @@ body.dark .loginbrand::before{background:linear-gradient(180deg,#0b0e178c,#0b0e1
 .logchips{margin-top:0;max-width:none;justify-content:flex-start}
 .tosaline{margin:0;color:#fff;font-weight:800;font-size:17px;font-family:'Playfair Display',Georgia,serif;text-shadow:0 2px 12px #3a241599}
 @media(max-width:900px){.loginbrand{min-height:64vh}}
-/* V2.62 : la banniere personnelle "Sylvie Serenity - Plateforme de Formation"
+/* V2.63 : la banniere personnelle "Sylvie Serenity - Plateforme de Formation"
 devient le fond de toute la page de connexion ; la carte de connexion opaque
 se place a droite sur la zone libre de la banniere ; le panneau de marque
 separe est retire (la banniere porte deja le logo, le titre et les icones) */
 .loginwrap{display:flex;justify-content:flex-end;align-items:center;gap:0;padding:0 min(7vw,90px);min-height:100vh}
 .loginbox{margin:auto 0 auto auto}
 @media(max-width:900px){.loginbox{margin:26px auto 36px}}
-/* V2.62 : carte de connexion reduite pour laisser voir la banniere ;
+/* V2.63 : carte de connexion reduite pour laisser voir la banniere ;
 largeur, marges internes, tailles de texte et logo allegées ; la banniere
 est annee a gauche pour rester lisible sur les ecrans hauts */
 .loginbox{width:min(430px,88vw);margin:auto 24px auto auto;padding:28px 30px}
@@ -156,7 +156,7 @@ est annee a gauche pour rester lisible sur les ecrans hauts */
 .loginbox label{font-size:14px}
 .loginbox .lead{font-size:15px;margin:0 0 14px}
 .langflag{width:52px;height:37px}
-/* V2.62 : la banniere personnelle "Plateforme de formation" (Sylvie
+/* V2.63 : la banniere personnelle "Plateforme de formation" (Sylvie
 Serenity) devient le fond de toute la page de connexion ; carte de
 connexion opaque a droite sur la zone libre ; voile sombre discret en
 mode sombre */
@@ -253,7 +253,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V2.62 : mode sombre anthracite bleu nuit */
+/* V2.63 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#0f1420,#0b0e17 55%,#101623) fixed;color:#f2f6fb}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -263,7 +263,7 @@ body.dark .card{background:#1e2836;border-color:#2c3a4d;box-shadow:0 6px 20px #0
 body.dark .hero{background:linear-gradient(120deg,#1e2d47,#18202d 45%,#253a58);background-size:180% 180%;color:#ffe3c2}
 body.dark .hero .btn.light{background:#f6f9ff;color:#1c2b45}
 body.dark .input{background:#0f141d;border-color:#263140;color:#e9eef6}
-/* V2.62 : mode sombre de la connexion - les fieldwrap (e-mail, mot de
+/* V2.63 : mode sombre de la connexion - les fieldwrap (e-mail, mot de
 passe) gardaient leur fond blanc ; variantes sombres + police claire et
 listes deroulantes natives en sombre (color-scheme) */
 body.dark .fieldwrap{background:#0f141d;border-color:#263140}
@@ -294,7 +294,7 @@ body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
 .topflags{margin:0;gap:6px}
 .topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
-/* V2.62 : menu utilisateur (bulle d'initiales) */
+/* V2.63 : menu utilisateur (bulle d'initiales) */
 .usermenu{position:relative;display:inline-flex}
 .userdrop{position:absolute;right:0;top:calc(100% + 8px);background:#fdf6e3;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 14px 34px #00000026;min-width:210px;padding:8px;z-index:60;animation:fadeUp .18s ease both}
 .userdrop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
@@ -306,7 +306,7 @@ body.dark .userdrop{background:#1e2836;border-color:#2c3a4d}
 body.dark .userdrop button{color:#e9eef6}
 body.dark .userdrop button:hover{background:#223042}
 #avatarBtn{cursor:pointer;border:0;font-family:inherit;font-size:18px;padding:0}
-/* V2.62 : connexion lisible + drapeaux SVG + filigrane de connexion */
+/* V2.63 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -324,10 +324,15 @@ body.dark .userdrop button:hover{background:#223042}
 .langflag{width:60px;height:42px}
 .langflag svg{display:block;border-radius:4px}
 .loginwm{position:absolute;right:3%;bottom:5%;width:min(17vw,190px);height:min(17vw,190px);background:var(--logo) center/contain no-repeat;opacity:.04;pointer-events:none}
+/* V2.63 : filigrane par domaine de formation (PC, clavier, raccourcis...) */
+.domainwm{position:fixed;right:2vw;bottom:3vh;width:min(30vw,340px);height:min(30vw,340px);opacity:.055;pointer-events:none;z-index:0}
+.domainwm svg{width:100%;height:100%}
+body.dark .domainwm{opacity:.07;filter:invert(1) hue-rotate(180deg)}
+@media(max-width:900px){.domainwm{width:54vw;height:54vw;opacity:.05}}
 .modalbox .input{font-size:17px}
 .modalbox label{font-size:15px;font-weight:600}
 .modalbox .btn{font-size:16px}
-/* V2.62 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
+/* V2.63 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
 .content{padding:28px 28px 46px}
 .muted{line-height:1.55}
 .badge{letter-spacing:.2px}
@@ -345,7 +350,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .side::-webkit-scrollbar-thumb,.modalbox::-webkit-scrollbar-thumb{background:#e0813a38;border-radius:99px}
 .side::-webkit-scrollbar-track,.modalbox::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* V2.62 : cartes du tableau de bord homogenes + animations petillantes */
+/* V2.63 : cartes du tableau de bord homogenes + animations petillantes */
 .dash3>.card{display:flex;flex-direction:column}
 .dash3 .cardfoot{margin-top:auto;padding-top:14px}
 .btn{position:relative;overflow:hidden}
@@ -360,7 +365,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes heroText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .kpi{transition:transform .25s}
 .card:hover .kpi{transform:scale(1.04)}
-/* V2.62 : cloche de notifications dans la barre du haut */
+/* V2.63 : cloche de notifications dans la barre du haut */
 .notifbell{position:relative}
 #notifBtn{cursor:pointer;border:0;font-family:inherit;font-size:17px;padding:0}
 .notifbadge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--brown));color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #88281040}
@@ -375,7 +380,7 @@ body.dark .notifitem{color:#e9eef6}
 body.dark .notifitem:hover{background:#223042}
 body.dark .notifitem.unread{background:#f0b4291f}
 .notifitem .ndate{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-/* V2.62 : filigrane de fond - douces formes dans les tons du logo */
+/* V2.63 : filigrane de fond - douces formes dans les tons du logo */
 .bgshapes{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at 86% 10%,#ffda6b1f 0px,#ffda6b00 340px),radial-gradient(circle at 10% 92%,#e0813a17 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#ecc28d14 0px,#ecc28d00 300px);animation:bgdrift 36s ease-in-out infinite alternate}
 .bgshapes:before,.bgshapes:after{content:"";position:absolute;border-radius:50%}
 .bgshapes:before{width:420px;height:420px;right:-120px;top:-140px;border:1.5px solid #8828100d;box-shadow:0 0 0 60px #ffda6b0a}
@@ -383,7 +388,7 @@ body.dark .notifitem.unread{background:#f0b4291f}
 @keyframes bgdrift{from{background-position:0 0,0 0,0 0}to{background-position:-40px 24px,30px -20px,-20px -30px}}
 body.dark .bgshapes{background:radial-gradient(circle at 86% 10%,#f0b42914 0px,#f0b42900 340px),radial-gradient(circle at 10% 92%,#e0813a12 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#f0b4290e 0px,#f0b42900 300px)}
 body.dark .bgshapes:before,body.dark .bgshapes:after{border-color:#f0b42914}
-/* V2.62 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
+/* V2.63 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
 body.dark h1,body.dark h2,body.dark h3{background:linear-gradient(120deg,#ffd98a,#f0b429 55%,#e0813a);-webkit-background-clip:text;background-clip:text}
 body.dark .listrow{background:#243040;border-color:#2c3a4d;box-shadow:0 4px 14px #00000059}
 body.dark .kpi{color:#ffd98a}
@@ -411,13 +416,14 @@ body.dark .kpi{color:#ffd98a}
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.62.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V2.63.</p>
   </div>
  </div>
 </div>
 
 <div class="bgshapes" aria-hidden="true"></div>
 <div id="app" class="app hidden">
+<div id="domainWM" class="domainwm" aria-hidden="true"></div>
 <aside class="side"><div class="logo-side" role="img" aria-label="Logo SISSI"></div><div class="brand">Plateforme <span>SISSI</span></div><div id="nav" class="nav"></div></aside>
 <main class="main"><header class="top"><span id="roleLabel" class="muted"></span><div class="langflags topflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="Français" aria-label="Français"><svg width="26" height="18" viewBox="0 0 3 2" role="img" aria-label="Français"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"><svg width="26" height="18" viewBox="0 0 60 30" role="img" aria-label="English"><clipPath id="uksT"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uktT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uksT)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uktT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button></div><button id="darkBtn" class="btn secondary" style="padding:7px 12px" onclick="toggleDark()" title="Mode sombre / Dark mode">🌙</button><div class="usermenu"><button type="button" class="avatar notifbell" id="notifBtn" onclick="toggleNotifDrop(event)" title="Notifications">🔔<span id="notifBadge" class="notifbadge hidden"></span></button><div id="notifdrop" class="userdrop notifdrop hidden"></div></div><div class="usermenu"><button type="button" class="avatar" id="avatarBtn" onclick="toggleUserMenu(event)">S</button><div id="userdrop" class="userdrop hidden"></div></div></header><div id="content" class="content"></div></main>
 </div>
@@ -1017,7 +1023,7 @@ function buildNav(){
  ? common.concat([["learners","\ud83d\udc65 Mes apprenants"],["corrections","\ud83d\udcbb Exercices \u00e0 corriger"],["results","\ud83d\udcdd Tests & r\u00e9sultats"],["contentedit","\u270f\ufe0f \u00c9dition contenus"],["questionbank","\ud83d\udcdd Banque de questions"],["messages","\ud83d\udcac Messages"]])
  : session.role==="admin"
  ? common.concat([["users","\ud83d\udc65 Utilisateurs"],["catalog","\ud83d\udcda Catalogue"],["testsadmin","\ud83d\udcdd Tests & \u00e9valuations"],["contentedit","\u270f\ufe0f \u00c9dition contenus"],["questionbank","\ud83d\udcdd Banque de questions"],["payments","\ud83d\udcb3 Inscriptions & paiements"],["stats","\ud83d\udcca Statistiques"],["exports","\u2b07\ufe0f Rapports & exports"],["security","\ud83d\udd10 S\u00e9curit\u00e9"]])
- : common.concat([["learners","\ud83d\udc65 Suivi des apprenants"],["pilotage","\ud83d\udcca Pilotage global"],["stats","\ud83d\udcc8 Statistiques"],["formations","\ud83d\udcda Activit\u00e9 des formations"],["contentedit","\u270f\ufe0f \u00c9dition contenus"],["exports","\u2b07\ufe0f Rapports & exports"]]);
+ : common.concat([["learners","\ud83d\udc65 Suivi des apprenants"],["pilotage","\ud83d\udcca Pilotage global"],["stats","\ud83d\udcc8 Statistiques"],["formations","\ud83d\udcda Activit\u00e9 des formations"],["exports","\u2b07\ufe0f Rapports & exports"]]);
  arr.splice(arr.length-1,0,["calendar","\ud83d\udcc5 Calendrier"])
 if(LANG==='en'){const NE={'\ud83c\udfe0 Tableau de bord':'\ud83c\udfe0 Dashboard','\ud83d\udcda Ma formation':'\ud83d\udcda My training','\ud83d\udcdd Tests & \u00e9valuations':'\ud83d\udcdd Tests & assessments','\ud83c\udfaf Simulateur TOSA':'\ud83c\udfaf TOSA simulator','\ud83d\udcca Mes scores & progression':'\ud83d\udcca My scores & progress','\ud83d\udcbb Mes exercices':'\ud83d\udcbb My exercises','\ud83c\udfc6 Mes comp\u00e9tences':'\ud83c\udfc6 My skills','\ud83d\udcc2 Mes ressources':'\ud83d\udcc2 My resources','\ud83d\udcdc Mes documents':'\ud83d\udcdc My documents','\ud83d\udcac Messages':'\ud83d\udcac Messages','\ud83d\udc64 Mon profil':'\ud83d\udc64 My profile','\ud83d\udcc5 Calendrier':'\ud83d\udcc5 Calendar','\ud83d\udc65 Mes apprenants':'\ud83d\udc65 My learners','\ud83d\udcbb Exercices \u00e0 corriger':'\ud83d\udcbb Exercises to grade','\ud83d\udcdd Tests & r\u00e9sultats':'\ud83d\udcdd Tests & results','\u270f\ufe0f \u00c9dition contenus':'\u270f\ufe0f Content editing','\ud83d\udcdd Banque de questions':'\ud83d\udcdd Question bank','\ud83d\udee0\ufe0f Utilisateurs':'\ud83d\udee0\ufe0f Users','\ud83d\udcda Catalogue':'\ud83d\udcda Catalog','\ud83d\udcb3 Inscriptions & paiements':'\ud83d\udcb3 Enrolments & payments','\ud83d\udcca Statistiques':'\ud83d\udcca Statistics','\u2b07\ufe0f Rapports & exports':'\u2b07\ufe0f Reports & exports','\ud83d\udd10 S\u00e9curit\u00e9':'\ud83d\udd10 Security','\ud83d\udc65 Suivi des apprenants':'\ud83d\udc65 Learner follow-up','\ud83d\udcca Pilotage global':'\ud83d\udcca Global steering','\ud83d\udcc8 Statistiques':'\ud83d\udcc8 Statistics','\ud83d\udcda Activit\u00e9 des formations':'\ud83d\udcda Training activity','\ud83d\udeaa D\u00e9connexion':'\ud83d\udeaa Logout','\u2600\ufe0f Mode clair':'\u2600\ufe0f Light mode','\ud83c\udf19 Mode sombre':'\ud83c\udf19 Dark mode'};arr=arr.map(x=>[x[0],NE[x[1]]||x[1]]);}
  document.getElementById("nav").innerHTML=arr.map(x=>`<button class="${x[0]===page?'active':''}" onclick="${x[0]==='logout'?'logout()':x[0]==='darkmode'?'toggleDark()':x[0]==='questionbank'?'openQuestionBank()':`show('${x[0]}')`}">${x[1]}</button>`).join("");
@@ -1027,6 +1033,22 @@ let suppressBrowserHistory=false;
 function currentUrlPage(){
   const raw=(location.hash||'').replace(/^#/, '').trim();
   return raw || null;
+}
+function domainWMFor(name){
+ const n=String(name||''), c='#882810';
+ const K=(x,y,w,h,r)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="none" stroke="'+c+'" stroke-width="3"/>';
+ if(n.indexOf('Word')===0) return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'+K(58,14,84,112,8)+'<line x1="72" y1="38" x2="128" y2="38" stroke="'+c+'" stroke-width="3"/><line x1="72" y1="56" x2="128" y2="56" stroke="'+c+'" stroke-width="3"/><line x1="72" y1="74" x2="112" y2="74" stroke="'+c+'" stroke-width="3"/><line x1="72" y1="92" x2="122" y2="92" stroke="'+c+'" stroke-width="3"/>'+K(16,134,168,50,8)+[0,1,2,3,4,5,6,7].map(i=>K(24+i*19.5,142,13,13,3).replace('stroke-width="3"','stroke-width="2"')).join('')+K(30,164,26,12,3).replace('stroke-width="3"','stroke-width="2"')+K(62,164,26,12,3).replace('stroke-width="3"','stroke-width="2"')+K(94,164,26,12,3).replace('stroke-width="3"','stroke-width="2"')+K(126,164,48,12,3).replace('stroke-width="3"','stroke-width="2"')+'</svg>';
+ if(n.indexOf('Excel')===0) return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'+K(20,18,160,104,8)+'<line x1="20" y1="42" x2="180" y2="42" stroke="'+c+'" stroke-width="2"/><line x1="20" y1="66" x2="180" y2="66" stroke="'+c+'" stroke-width="2"/><line x1="20" y1="90" x2="180" y2="90" stroke="'+c+'" stroke-width="2"/><line x1="73" y1="18" x2="73" y2="122" stroke="'+c+'" stroke-width="2"/><line x1="126" y1="18" x2="126" y2="122" stroke="'+c+'" stroke-width="2"/><rect x="40" y="132" width="24" height="52" rx="3" fill="none" stroke="'+c+'" stroke-width="3"/><rect x="82" y="112" width="24" height="72" rx="3" fill="none" stroke="'+c+'" stroke-width="3"/><rect x="124" y="90" width="24" height="94" rx="3" fill="none" stroke="'+c+'" stroke-width="3"/><line x1="30" y1="188" x2="170" y2="188" stroke="'+c+'" stroke-width="3"/></svg>';
+ if(n==='DigComp') return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'+K(36,18,128,86,8)+'<line x1="100" y1="104" x2="100" y2="122" stroke="'+c+'" stroke-width="3"/><line x1="70" y1="122" x2="130" y2="122" stroke="'+c+'" stroke-width="3"/><rect x="80" y="132" width="40" height="32" rx="4" fill="none" stroke="'+c+'" stroke-width="3"/><path d="M88 132v-9a12 12 0 0 1 24 0v9" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="100" cy="147" r="4" fill="'+c+'"/><path d="M150 150a34 34 0 0 0-34-34M162 162a46 46 0 0 0-46-46" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/></svg>';
+ if(n==='Canva') return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 24a76 76 0 1 0 0 152c14 0 20-8 16-18-5-12 2-22 16-22h22a22 22 0 0 0 22-22A76 76 0 0 0 100 24z" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="70" cy="70" r="9" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="126" cy="58" r="9" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="146" cy="104" r="9" fill="none" stroke="'+c+'" stroke-width="3"/><line x1="52" y1="150" x2="120" y2="60" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><path d="M120 60l10-8 6 12-12 4z" fill="'+c+'"/></svg>';
+ if(n.indexOf('IA')>=0) return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'+K(62,62,76,76,12)+K(80,80,40,40,6)+'<line x1="100" y1="24" x2="100" y2="62" stroke="'+c+'" stroke-width="3"/><line x1="100" y1="138" x2="100" y2="176" stroke="'+c+'" stroke-width="3"/><line x1="24" y1="100" x2="62" y2="100" stroke="'+c+'" stroke-width="3"/><line x1="138" y1="100" x2="176" y2="100" stroke="'+c+'" stroke-width="3"/><line x1="44" y1="44" x2="72" y2="72" stroke="'+c+'" stroke-width="3"/><line x1="156" y1="44" x2="128" y2="72" stroke="'+c+'" stroke-width="3"/><line x1="44" y1="156" x2="72" y2="128" stroke="'+c+'" stroke-width="3"/><line x1="156" y1="156" x2="128" y2="128" stroke="'+c+'" stroke-width="3"/><path d="M100 88l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="'+c+'"/></svg>';
+ return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'+K(40,40,120,80,8)+K(80,120,40,14,3)+'<line x1="60" y1="140" x2="140" y2="140" stroke="'+c+'" stroke-width="3"/><line x1="70" y1="160" x2="130" y2="160" stroke="'+c+'" stroke-width="3"/></svg>';
+}
+function updateDomainWM(){
+ const box=document.getElementById('domainWM'); if(!box) return;
+ const u=(typeof session!=='undefined'&&session)?currentUser():null;
+ const t=u?(u.activeTraining||u.training||(u.purchasedTrainings||[])[0]):null;
+ box.innerHTML=domainWMFor(t);
 }
 function show(p, opts={}){
   if(!p) return;
@@ -1039,7 +1061,7 @@ function show(p, opts={}){
     const current=currentUrlPage();
     if(current!==p) history.pushState(state, '', '#'+encodeURIComponent(p));
   }
-  buildNav(); render();
+  buildNav(); render(); updateDomainWM();
 }
 function goBack(){
   if(history.length>1){ history.back(); }
@@ -1377,10 +1399,19 @@ function shuffleArray(arr){
   }
   return a;
 }
+function eceBankFor(tname,n){
+ try{
+  const raw=JSON.parse(localStorage.getItem("ece_question_bank_v1")||"null");
+  if(!raw) return null;
+  const qs=raw.filter(q=>q&&q.training===tname&&+q.module===n-1&&!q._draft&&q.question&&String(q.question).trim()&&q.answers&&q.answers.length>=2&&q.answers.filter(a=>String(a||"").trim()).length>=2);
+  if(qs.length<5) return null;
+  return qs.map(q=>[String(q.question),q.answers.map(a=>String(a||"")),(+q.correct||0)]);
+ }catch(e){ return null; }
+}
 function startTest(n){
   const level=training().name;
   const levelBanks=wordQuestionBanksByLevel[level]||extraQuestionBanks[level];
-  const bank=levelBanks ? levelBanks[String(n)] : null;
+  const bank=eceBankFor(level,n)||(levelBanks ? levelBanks[String(n)] : null);
   if(!bank || bank.length<5){
     toast("La banque de questions de ce module est insuffisante.");
     return;
@@ -1713,7 +1744,26 @@ const extraQuestionBanks={
 "3":[["Pour rédiger un mail, l'IA peut",[["Proposer une première version à corriger"],["L'envoyer seule"],["Signer à votre place"],["Lire vos pensées"]],0],["Générer une image avec l'IA se fait",[["En décrivant la scène souhaitée"],["En donnant votre mot de passe"],["En cliquant 100 fois"],["Impossible"]],0],["Un résumé automatique sert à",[["Obtenir l'essentiel d'un long texte"],["Allonger un texte"],["Traduire un site"],["Chiffrer"]],0],["Une traduction par IA",[["Doit être relue pour les nuances"],["Est toujours parfaite"],["Ne fonctionne pas"],["Supprime le texte"]],0],["Pour préparer un plan de formation, l'IA peut",[["Proposer une trame à personnaliser"],["Se former à votre place"],["Signer l'attestation"],["Remplacer les apprenants"]],0],["Dans un tableur, l'IA peut",[["Suggérer des formules ou analyser des données"],["Imprimer"],["Réparer le clavier"],["Rien"]],0],["Une transcription automatique sert à",[["Passer de l'oral au texte"],["Chiffrer un audio"],["Supprimer un son"],["Traduire un PDF"]],0],["Créer un questionnaire avec l'IA",[["Fait gagner du temps, à relire"],["Évite toute relecture"],["Est interdit"],["Supprime les réponses"]],0],["Pour l'accessibilité, l'IA peut",[["Générer des descriptions et des sous-titres"],["Rien"],["Seulement traduire"],["Seulement dessiner"]],0],["Le gain de temps apporté par l'IA dépend surtout de",[["La qualité de vos consignes"],["La taille de l'écran"],["La marque de l'ordinateur"],["La météo"]],0]],
 "4":[["Le RGPD s'applique-t-il à l'IA ?",[["Oui, pour les données personnelles utilisées"],["Non, jamais"],["Uniquement aux robots"],["Uniquement en dehors de l'Europe"]],0],["Un biais d'IA provient souvent de",[["Des données d'entraînement déséquilibrées"],["D'un écran cassé"],["D'un bug de souris"],["D'un mauvais mot de passe"]],0],["Utiliser une production d'IA dans un travail, c'est",[["L'assumer et respecter les règles de l'organisation"],["Cacher son usage systématiquement"],["Interdit partout"],["Sans conséquence"]],0],["Concernant le droit d'auteur, il faut",[["Vérifier les conditions d'utilisation des contenus générés"],["Ignorer la question"],["Copier sans vérifier"],["Supprimer les sources"]],0],["Dans une IA publique, ne saisissez jamais",[["D'informations personnelles ou confidentielles"],["De questions de cours"],["De prompts"],["De listes"]],0],["La supervision humaine avant une décision importante est",[["Nécessaire"],["Optionnelle"],["Interdite"],["Inutile"]],0],["Une limite majeure de l'IA générative est",[["Elle peut inventer des informations"],["Elle est trop lente"],["Elle ne parle qu'anglais"],["Elle coûte cher en électricité à l'usage"]],0],["Citer l'usage de l'IA est",[["Transparent et professionnel quand c'est requis"],["Interdit"],["Inutile"],["Réservé aux experts"]],0],["L'empreinte environnementale de l'IA",[["Doit être prise en compte (énergie des centres de données)"],["Est nulle"],["Est uniquement visuelle"],["Ne concerne pas les entreprises"]],0],["La bonne posture face à l'IA est",[["Curiosité associée à l'esprit critique"],["Méfiance totale"],["Confiance aveugle"],["Indifférence"]],0]]}
 };
-const extraTrainingExercises={
+const extraTrainingExercises={"Excel Initiation":[
+ {title:"Exercice 1 — Créer et enregistrer un classeur",brief:"Ouvrez Excel, créez un classeur, renommez la première feuille « Clients », saisissez 5 noms en colonne A et leur ville en colonne B, puis enregistrez au format .xlsx.",correction:"Corrigé : nouveau classeur (Ctrl+N), double-clic sur l'onglet pour renommer, saisie des données colonne A/B, Ctrl+S et choisir le format Classeur Excel (.xlsx).",criteria:["Feuille renommée","5 lignes saisies","Colonnes A et B remplies","Fichier enregistré en .xlsx"]},
+ {title:"Exercice 2 — Mettre en forme un tableau de suivi",brief:"Saisissez un tableau Ventes (Produit, Quantité, Prix unitaire), élargissez les colonnes, appliquez le format monétaire € aux prix, mettez l'en-tête en gras et ajoutez des bordures.",correction:"Corrigé : saisie de l'en-tête et des données, double-clic sur la bordure d'en-tête de colonne pour ajuster, Accueil > Format de nombre > Monétaire, bouton Gras, Accueil > Bordures > Toutes les bordures.",criteria:["Tableau saisi","Colonnes ajustées","Format € appliqué","En-tête en gras et bordures"]},
+ {title:"Exercice 3 — Calculer avec des formules",brief:"Dans un tableau de notes, calculez la moyenne de chaque ligne avec =MOYENNE, le total avec =SOMME, la meilleure note avec =MAX, puis recopiez les formules vers le bas avec la poignée de recopie.",correction:"Corrigé : =MOYENNE(B2:D2) puis recopie jusqu'en bas, =SOMME(B2:B10) sous la colonne, =MAX(B2:B10), recopie automatique des références relatives.",criteria:["Formule MOYENNE correcte","Formule SOMME","Formule MAX","Recopie vers le bas"]}
+],
+"Excel Perfectionnement":[
+ {title:"Exercice 1 — Organiser un classeur multi-feuilles",brief:"Créez les feuilles Janvier, Février et Synthèse, déplacez Synthèse en premier, saisissez un titre commun sur les trois feuilles groupées, puis affichez dans Synthèse la cellule A1 de Janvier avec une référence inter-feuilles.",correction:"Corrigé : bouton + pour ajouter les feuilles, glisser l'onglet Synthèse en tête, Ctrl+clic pour grouper Janvier et Février, saisie du titre, dans Synthèse taper =Janvier!A1.",criteria:["3 feuilles créées","Synthèse en première position","Saisie groupée","Référence =Janvier!A1"]},
+ {title:"Exercice 2 — Préparer une impression propre",brief:"Réglez la mise en page en paysage avec marges étroites, définissez la zone d'impression A1:C20, ajoutez un pied de page avec numéro de page, puis vérifiez l'aperçu avant impression.",correction:"Corrigé : Mise en page > Orientation > Paysage, Marges > Étroites, sélection A1:C20 puis Zone d'impression > Définir, Insertion > En-tête et pied > numéro de page, Ctrl+P pour l'aperçu.",criteria:["Orientation paysage","Marges étroites","Zone d'impression définie","Numéro de page en pied"]},
+ {title:"Exercice 3 — Créer un graphique simple",brief:"À partir d'un tableau de ventes par produit, insérez un histogramme, ajoutez le titre « Ventes 2025 », affichez les étiquettes de valeurs et changez la couleur de la série.",correction:"Corrigé : sélection du tableau, Insertion > Histogramme groupé, bouton Éléments > Titre du graphique, Éléments > Étiquettes de données, clic droit sur la série > Remplissage.",criteria:["Histogramme inséré","Titre ajouté","Étiquettes de valeurs","Couleur de série modifiée"]},
+ {title:"Exercice 4 — Trier et filtrer des données",brief:"Sur un tableau de commandes, triez par client (A→Z) puis par montant décroissant, activez le filtre automatique et affichez uniquement les commandes supérieures à 1 000 €.",correction:"Corrigé : Données > Trier (client puis montant décroissant), Données > Filtrer, filtre Nombre > Supérieur à > 1000.",criteria:["Tri multi-critères","Filtre activé","Filtre montant > 1000","Résultat cohérent"]},
+ {title:"Exercice 5 — Fonctions conditionnelles",brief:"Dans un tableau de factures, utilisez =SI pour afficher « Payée » ou « À relancer » selon le statut, comptez les factures à relancer avec =NB.SI et totalisez leur montant avec =SOMME.SI.",correction:'Corrigé : =SI(E2="Oui";"Payée";"À relancer") recopiée, =NB.SI(F2:F30;"À relancer"), =SOMME.SI(F2:F30;"À relancer";D2:D30).',criteria:["Formule SI correcte","NB.SI exact","SOMME.SI exact","Recopie sans erreur"]}
+],
+"Excel Expert":[
+ {title:"Exercice 1 — Méthodes et productivité",brief:"Nommez la plage Tarifs, utilisez le collage spécial valeurs pour figer un résultat, remplacez un terme dans tout le classeur avec Ctrl+H et figez les volets pour garder les en-têtes visibles.",correction:"Corrigé : Formules > Définir un nom, copier puis Collage spécial > Valeurs, Ctrl+H avec Rechercher/Remplacer, Affichage > Figer les volets.",criteria:["Plage nommée","Collage spécial valeurs","Remplacement global","Volets figés"]},
+ {title:"Exercice 2 — Rechercher des données",brief:"Construisez une recherche du nom du client à partir de son numéro avec =RECHERCHEV (correspondance exacte) et sécurisez le résultat avec =SIERREUR pour afficher « Inconnu » au lieu de #N/A.",correction:'Corrigé : =RECHERCHEV(A2;Clients!A:B;2;FAUX) puis enveloppement dans =SIERREUR(...;"Inconnu").',criteria:["RECHERCHEV exacte","Plage de recherche correcte","Index de colonne juste","SIERREUR en place"]},
+ {title:"Exercice 3 — Gérer une base de données",brief:"Convertissez une plage en tableau structuré (Ctrl+L), ajoutez une liste déroulante de villes par validation de données, puis supprimez les doublons.",correction:"Corrigé : sélection > Ctrl+L, Données > Validation > Liste, Données > Supprimer les doublons sur les colonnes clés.",criteria:["Tableau structuré créé","Liste déroulante en place","Doublons supprimés","Données intactes"]},
+ {title:"Exercice 4 — Tableau croisé dynamique",brief:"Créez un TCD à partir du tableau des ventes : produits en lignes, trimestres en colonnes, chiffre d'affaires en valeurs, puis ajoutez un segment sur la région.",correction:"Corrigé : Insertion > Tableau croisé dynamique, glisser les champs, Analyse > Insérer un segment > Région.",criteria:["TCD créé","Champs bien placés","Valeurs agrégées","Segment fonctionnel"]},
+ {title:"Exercice 5 — Graphiques avancés",brief:"Réalisez un graphique combiné histogramme + courbe avec axe secondaire sur un tableau mensuel, puis insérez des minigraphiques (sparklines) dans une colonne de synthèse.",correction:"Corrigé : Insertion > Graphique combiné, cocher Axe secondaire sur la courbe, Insertion > Minigraphiques sur la plage mensuelle.",criteria:["Graphique combiné","Axe secondaire activé","Légende claire","Sparklines insérées"]},
+ {title:"Exercice 6 — Lier et sécuriser un classeur",brief:"Liez une cellule de Synthèse à un classeur Budget, protégez la feuille avec un mot de passe en laissant les cellules de saisie déverrouillées.",correction:"Corrigé : =[Budget.xlsx]Feuil1!$B$2, Format de cellule > Protection pour déverrouiller les cellules de saisie, Révision > Protéger la feuille avec mot de passe.",criteria:["Liaison fonctionnelle","Cellules de saisie déverrouillées","Feuille protégée","Mot de passe demandé"]}
+],
 "DigComp":[
  {title:"Exercice 1 — Sécuriser et organiser mon poste",brief:"Faites l'inventaire de vos périphériques, vérifiez les mises à jour, verrouillez votre session et créez un mot de passe robuste.",correction:"Corrigé : lister les périphériques connectés, lancer la recherche de mises à jour, verrouiller la session avec Windows+L, choisir un mot de passe long mêlant lettres, chiffres et symboles.",criteria:["Inventaire des périphériques","Mises à jour vérifiées","Session verrouillée","Mot de passe robuste créé"]},
  {title:"Exercice 2 — Organiser une communication collaborative",brief:"Envoyez un mail avec Cc et pièce jointe nommée, créez un agenda partagé et partagez un document en lecture.",correction:"Corrigé : rédiger le mail, ajouter les destinataires en Cc, joindre un fichier nommé clairement, créer l'événement d'agenda avec partage, générer un lien de partage en lecture seule.",criteria:["Mail envoyé avec Cc","Pièce jointe nommée","Agenda partagé","Lien de partage en lecture"]},
@@ -1950,8 +2000,7 @@ function domainStats(learners){
   for(const u of learners){ for(const n of f.names){ const t=db.trainings.find(x=>x.name===n); if(!t) continue; total+=t.modules.length; done+=t.modules.filter((m,i)=>isModuleValidated(u,n,i+1)).length; } }
   return {label:f.label,done,total,pct:total?Math.round(done/total*100):0}; });
 }
-function domainBarsHTML(learners){ return `<div class="grid g2">${domainStats(learners).map(d=>`<div><div class="row"><b class="grow">${brandBadge(d.label)}${d.label}</b><b>${d.pct}%</b></div><div class="progress" style="margin-top:7px"><div class="bar ${d.pct>=100?'green':''}" style="width:${d.pct}%"></div></div><div class="muted">${d.done} / ${d.total} modules valid\u00e9s</div></div>`).join('')}</div>`; }
-function brandBadge(name,s=34){ const n=String(name||''); const open=(inner)=>'<svg class="brandico" width="'+s+'" height="'+s+'" viewBox="0 0 32 32" role="img" aria-label="'+n+'">'+inner+'</svg>';
+function domainBarsHTML(learners){ const G={'Word':'linear-gradient(90deg,#185ABD,#41A5EE)','Excel':'linear-gradient(90deg,#107C41,#33C481)','DigComp':'linear-gradient(90deg,#003399,#2a6fdb)','Canva':'linear-gradient(90deg,#7D2AE8,#00C4CC)','Découverte IA':'linear-gradient(90deg,#7B5CE0,#9F7BFF)'}; return `<div class="grid g3">${domainStats(learners).map(d=>{const g=G[d.label]||'linear-gradient(90deg,var(--orange),var(--amber))';return `<div class="card" style="margin:0"><div class="row">${brandBadge(d.label)}<b class="grow" style="margin-left:8px">${d.label}</b><span style="font-size:26px;font-weight:900;color:var(--brown)">${d.pct}%</span></div><div class="progress" style="margin-top:10px;height:14px;border-radius:99px"><div style="width:${d.pct}%;height:100%;border-radius:99px;background:${g}"></div></div><div class="muted" style="margin-top:6px">${d.done} / ${d.total} modules validés</div></div>`;}).join('')}</div>`; }function brandBadge(name,s=34){ const n=String(name||''); const open=(inner)=>'<svg class="brandico" width="'+s+'" height="'+s+'" viewBox="0 0 32 32" role="img" aria-label="'+n+'">'+inner+'</svg>';
  if(n.indexOf('Word')===0) return open('<defs><linearGradient id="bwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#41A5EE"/><stop offset="1" stop-color="#185ABD"/></linearGradient></defs><path d="M9 2h12l7 7v19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#c7d8ef" stroke-width="1"/><path d="M21 2l7 7h-7z" fill="#c7d8ef"/><rect x="2" y="9" width="17" height="17" rx="3" fill="url(#bwg)"/><text x="10.5" y="22" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">W</text>');
  if(n.indexOf('Excel')===0) return open('<defs><linearGradient id="bxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33C481"/><stop offset="1" stop-color="#107C41"/></linearGradient></defs><path d="M9 2h12l7 7v19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#c9ead9" stroke-width="1"/><path d="M21 2l7 7h-7z" fill="#c9ead9"/><rect x="2" y="9" width="17" height="17" rx="3" fill="url(#bxg)"/><text x="10.5" y="22" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">X</text>');
  if(n==='DigComp') return open('<defs><linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6fdb"/><stop offset="1" stop-color="#003399"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#bdg)"/><text x="16" y="21.5" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">DC</text>');
@@ -2141,10 +2190,22 @@ function renderManager(c){
  if(page==="dashboard") c.innerHTML=`<div class="hero"><div><h1>Pilotage 📊</h1><div class="muted">Vue globale de l’activité pédagogique et commerciale.</div></div></div><div class="grid g4"><div class="card"><div class="muted">Apprenants actifs</div><div class="kpi">${allLearners().length}</div></div><div class="card"><div class="muted">Formations actives</div><div class="kpi">${db.trainings.length}</div></div><div class="card"><div class="muted">Taux de réussite</div><div class="kpi">${db.attempts.length?Math.round(db.attempts.filter(a=>a.status==='passed').length/db.attempts.length*100):0}%</div></div><div class="card"><div class="muted">Modules validés</div><div class="kpi">${domainStats(allLearners()).reduce((n,d)=>n+d.done,0)}</div></div></div><div class="card" style="margin-top:18px"><h3>📊 Validations par domaine</h3>${domainBarsHTML(allLearners())}</div>`;
  else if(page==='learners'||page==='learnerDetail'){renderTrainer(c);return;}
  else if(page==='calendar'){renderTrainer(c);return;}
- else if(page==="pilotage") c.innerHTML=`${head("📊 Pilotage","Indicateurs clés de la plateforme")}<div class="grid g3"><div class="card"><h3>Progression moyenne</h3><div class="kpi">64%</div></div><div class="card"><h3>Score moyen</h3><div class="kpi">81%</div></div><div class="card"><h3>Abandons</h3><div class="kpi">4%</div></div></div>`;
+ else if(page==="pilotage"){const L=allLearners();const att=db.attempts||[];const passPct=att.length?Math.round(att.filter(a=>a.status==='passed').length/att.length*100):0;const avgS=att.length?Math.round(att.reduce((x,a)=>x+(a.score||0),0)/att.length):0;const ds=domainStats(L);const doneM=ds.reduce((x,d)=>x+d.done,0),totM=ds.reduce((x,d)=>x+d.total,0);const byT={};att.forEach(a=>{const k=a.trainingName||'—';(byT[k]=byT[k]||[]).push(a);});
+ c.innerHTML=`${head("📊 Pilotage","Chiffres clés et réussite par apprenant")}
+ <div class="grid g4">
+  <div class="card"><div class="muted">Apprenants actifs</div><div class="kpi">${L.length}</div><span class="badge ok">Suivi en direct</span></div>
+  <div class="card"><div class="muted">Modules validés</div><div class="kpi">${doneM}<span style="font-size:16px;color:var(--muted)"> / ${totM}</span></div><span class="badge doing">${totM?Math.round(doneM/totM*100):0}% du parcours global</span></div>
+  <div class="card"><div class="muted">Taux de réussite aux tests</div><div class="kpi">${passPct}%</div><div class="progress"><div class="bar green" style="width:${passPct}%"></div></div></div>
+  <div class="card"><div class="muted">Score moyen</div><div class="kpi">${avgS}%</div><div class="progress"><div class="bar" style="width:${avgS}%"></div></div></div>
+ </div>
+ <div class="card" style="margin-top:18px"><h3>📊 Validation par domaine</h3>${domainBarsHTML(L)}</div>
+ <div class="grid g2" style="margin-top:18px">
+  <div class="card"><h3>🏆 Réussite par apprenant</h3><div class="list">${L.map(u=>{const done=ds.reduce((x,d)=>x+d.done,0);const tot=domainStats([u]).reduce((x,d)=>x+d.total,0);const dn=domainStats([u]).reduce((x,d)=>x+d.done,0);const pct=tot?Math.round(dn/tot*100):0;const mine=att.filter(a=>a.userId===u.id);const pr=mine.length?Math.round(mine.filter(a=>a.status==='passed').length/mine.length*100):0;const sc=mine.length?Math.round(mine.reduce((x,a)=>x+(a.score||0),0)/mine.length):0;return `<div class="listrow"><div class="grow"><b>${escHTML(displayName(u))}</b><div class="muted">${(u.purchasedTrainings||[u.training]).join(' · ')}</div></div><div style="min-width:220px"><div class="row"><span class="muted">Progression</span><b>${pct}%</b></div><div class="progress"><div class="bar ${pct>=100?'green':''}" style="width:${pct}%"></div></div><div class="muted">Réussite ${pr}% · Score moyen ${sc}%</div></div></div>`;}).join('')}</div></div>
+  <div class="card"><h3>📈 Répartition des scores</h3>${[[0,50],[50,60],[60,70],[70,80],[80,90],[90,101]].map(b=>{const n=att.filter(a=>(a.score||0)>=b[0]&&(a.score||0)<b[1]).length;const p=att.length?Math.round(n/att.length*100):0;return `<div class="row" style="margin:10px 0"><span class="muted" style="min-width:110px">${b[0]} – ${b[1]} %</span><div class="progress" style="flex:1"><div class="bar ${b[0]>=70?'green':''}" style="width:${p}%"></div></div><b style="min-width:110px;text-align:right">${p}% · ${n} test(s)</b></div>`;}).join('')}</div>
+  <div class="card"><h3>📚 Réussite par formation</h3><div class="list">${Object.keys(byT).sort().map(k=>{const arr=byT[k],n=arr.length,p=Math.round(arr.filter(a=>a.status==='passed').length/n*100),av=Math.round(arr.reduce((x,a)=>x+(a.score||0),0)/n);return `<div class="listrow"><div class="grow"><b>${k}</b><div class="muted">${n} tentative(s) · score moyen ${av}%</div></div><span class="badge ${p>=80?'ok':p>=50?'doing':'warn'}">${p}%</span></div>`;}).join('')||'<p class="muted">Aucune tentative enregistrée.</p>'}</div></div>
+ </div>`;}
  else if(page==="stats") c.innerHTML=`${head("📈 Statistiques","Analyse par formation")}<div class="card"><table class="table"><tr><th>Formation</th><th>Inscrits</th><th>Progression</th><th>Réussite</th></tr><tr><td>Word</td><td>9</td><td>68%</td><td>86%</td></tr><tr><td>Excel</td><td>6</td><td>59%</td><td>79%</td></tr><tr><td>IA</td><td>3</td><td>72%</td><td>90%</td></tr></table></div>`;
  else if(page==="formations") c.innerHTML=`${head("📚 Formations","Vue catalogue et activité")}<div class="list">${db.trainings.map(t=>`<div class="listrow"><div class="grow"><b>${brandBadge(t.name)}${t.name}</b><div class="muted">${t.modules.length} modules · seuil ${t.threshold}%</div></div><span class="badge ok">Active</span></div>`).join("")}</div>`;
- else if(page==='contentedit') renderContentEditor(c);
  else c.innerHTML=exportsPageHTML();
 }
 function downloadJSON(){let b=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sissi-formation-demo.json";a.click();URL.revokeObjectURL(a.href);toast("Export téléchargé")}
@@ -2157,9 +2218,9 @@ function exportResultsCSV(){
  downloadFile('sissi-resultats-tests.csv',csvRows(rows),'text/csv;charset=utf-8');
 }
 function exportLearnersCSV(){
- const rows=[["Apprenant","Email","Formation","Modules valid\u00e9s","Modules total","Progression (%)","Statut"]];
- allLearners().forEach(u=>{(u.purchasedTrainings||[u.training]).forEach(name=>{const t=db.trainings.find(x=>x.name===name);if(!t)return;const done=t.modules.filter((m,i)=>isModuleValidated(u,name,i+1)).length;const pct=Math.round(done/t.modules.length*100);rows.push([displayName(u),u.email||'',name,done,t.modules.length,pct,pct===100?'Valid\u00e9e':done?'En cours':'\u00c0 commencer']);});});
- downloadFile('sissi-progression-apprenants.csv',csvRows(rows),'text/csv;charset=utf-8');
+ const rows=[["Nom","Prénom","Formations","Adresse e-mail"]];
+ allLearners().forEach(u=>{const forms=(u.purchasedTrainings||[u.training]).join(' + ');rows.push([u.lastName||'',u.firstName||'',forms,u.email||'']);});
+ downloadFile('sissi-apprenants.csv',csvRows(rows),'text/csv;charset=utf-8');
 }
 function exportsPageHTML(){return `${head("\u2b07\ufe0f Rapports & exports","T\u00e9l\u00e9chargez vos donn\u00e9es au format CSV, ouvrable directement dans Excel")}<div class="grid g3"><div class="card"><h3>\ud83d\udcca R\u00e9sultats des tests</h3><p class="muted">Toutes les tentatives : apprenant, date, formation, module, score et statut.</p><button class="btn" onclick="exportResultsCSV()">\u2b07\ufe0f Exporter les r\u00e9sultats (CSV)</button></div><div class="card"><h3>\ud83d\udc65 Progression des apprenants</h3><p class="muted">Modules valid\u00e9s et pourcentage de progression, apprenant par apprenant et par formation.</p><button class="btn" onclick="exportLearnersCSV()">\u2b07\ufe0f Exporter la progression (CSV)</button></div><div class="card"><h3>\ud83d\udce6 Sauvegarde compl\u00e8te</h3><p class="muted">Toutes les donn\u00e9es de la plateforme au format JSON (sauvegarde et restauration).</p><button class="btn secondary" onclick="downloadJSON()">\u2b07\ufe0f Exporter la sauvegarde (JSON)</button></div></div>`}
 // Aucun rendu applicatif avant connexion : on reste sur l'écran de connexion.
@@ -2198,7 +2259,7 @@ function exportsPageHTML(){return `${head("\u2b07\ufe0f Rapports & exports","T\u
 .ece-ansrow input[type=radio]{accent-color:var(--orange);width:18px;height:18px}
 .ece-ansrow input[type=text]{flex:1}
 @media(max-width:900px){.ece-qgrid{grid-template-columns:1fr 1fr}.ece-answers{grid-template-columns:1fr}}
-/* V2.62 : banque de questions lisible - couleurs explicites, tailles accrues,
+/* V2.63 : banque de questions lisible - couleurs explicites, tailles accrues,
 alignement a gauche force, repere des questions vides et variante sombre */
 .ece-qbank{color:var(--text);text-align:left}
 .ece-qbank .qbsub{font-size:14.5px}

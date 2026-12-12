@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programme de formation Word – 3 niveaux | ECE</title>
+<style>
+:root{--bg:#fbf6ea;--bg2:#f8f0c8;--card:#fffdf6;--card2:#f6ecd4;--line:#f0e2c6;--txt:#3a2415;--muted:#6f5b44;--w1:#882810;--w2:#e0813a;--w3:#b97f2b;--grad:linear-gradient(135deg,#882810,#e0813a);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;}
+body::before{content:"WORD";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:18vw;font-weight:900;color:rgba(136,40,16,.04);pointer-events:none;z-index:0;letter-spacing:1vw;}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:100;}
+header{position:fixed;top:0;left:0;right:0;height:58px;background:rgba(251,246,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:90;display:flex;align-items:center;padding:0 22px;gap:14px;}
+header .logo{font-weight:800;font-size:1.1em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+header .tag{margin-left:auto;font-size:.78em;color:var(--muted);}
+#burger{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 10px;cursor:pointer;}
+.layout{display:flex;padding-top:58px;position:relative;z-index:1;}
+nav{position:fixed;top:58px;left:0;bottom:0;width:240px;background:var(--bg2);border-right:1px solid var(--line);overflow-y:auto;padding:18px 12px;}
+nav a{display:block;padding:8px 13px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.84em;margin-bottom:3px;transition:.2s;border-left:3px solid transparent;}
+nav a:hover{background:var(--card2);color:var(--txt);}
+nav a.active{background:var(--card2);color:var(--w1);border-left-color:var(--w1);font-weight:600;}
+nav .grp{font-size:.68em;text-transform:uppercase;letter-spacing:1px;color:#9c8a70;margin:16px 8px 6px;font-weight:700;}
+main{margin-left:240px;flex:1;padding:36px;max-width:980px;}
+.hero{background:var(--grad);border-radius:18px;padding:42px 36px;color:#fff;position:relative;overflow:hidden;margin-bottom:30px;}
+.hero::after{content:"";position:absolute;top:-40%;right:-8%;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.12);}
+.hero h1{font-size:2em;position:relative;z-index:1;}.hero p{font-size:1.05em;opacity:.92;position:relative;z-index:1;margin-top:8px;}
+.hero .badges{margin-top:16px;position:relative;z-index:1;}.hero .badges span{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:5px 13px;margin:4px 4px 0 0;font-size:.8em;font-weight:600;}
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:30px;}
+.ov{border-radius:14px;padding:22px;color:#fff;position:relative;overflow:hidden;}
+.ov.b{background:linear-gradient(135deg,#882810,#611d08);}.ov.i{background:linear-gradient(135deg,#e0813a,#c4682a);}.ov.a{background:linear-gradient(135deg,#b97f2b,#96682a);}
+.ov .lvl{font-size:.75em;opacity:.85;text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+.ov h3{font-size:1.3em;margin:4px 0;}.ov .meta{font-size:.82em;opacity:.9;margin-top:8px;}
+section{margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.sec-head{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer;user-select:none;transition:.2s;}
+.sec-head:hover{background:var(--card2);}
+.sec-head .num{min-width:42px;height:42px;border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9em;}
+.l1 .num{background:linear-gradient(135deg,#882810,#611d08);}.l2 .num{background:linear-gradient(135deg,#e0813a,#c4682a);}.l3 .num{background:linear-gradient(135deg,#b97f2b,#96682a);}
+.sec-head h2{font-size:1.18em;font-weight:700;}
+.sec-head .chev{margin-left:auto;font-size:1.2em;color:var(--muted);transition:transform .3s;}
+section.open .chev{transform:rotate(180deg);}
+.sec-body{max-height:0;overflow:hidden;transition:max-height .5s ease;}
+section.open .sec-body{max-height:6000px;}
+.sec-inner{padding:0 24px 24px;}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;}
+.meta-row .pill{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:.8em;}
+.meta-row .pill b{color:var(--w1);}
+.l2 .meta-row .pill b{color:var(--w2);}.l3 .meta-row .pill b{color:var(--w3);}
+.box{background:rgba(136,40,16,.08);border:1px solid rgba(136,40,16,.35);border-radius:12px;padding:16px;margin:14px 0;font-size:.9em;}
+.box b{color:var(--w1);}.l2 .box{background:rgba(224,129,58,.08);border-color:rgba(224,129,58,.35);}.l2 .box b{color:var(--w2);}
+.l3 .box{background:rgba(185,127,43,.08);border-color:rgba(185,127,43,.35);}.l3 .box b{color:var(--w3);}
+h4.mod{margin:18px 0 8px;font-size:.98em;color:var(--w1);border-bottom:1px solid var(--line);padding-bottom:6px;}
+.l2 h4.mod{color:var(--w2);}.l3 h4.mod{color:var(--w3);}
+ul{margin:8px 0 8px 4px;list-style:none;}
+li{padding:5px 0 5px 24px;position:relative;font-size:.88em;color:var(--muted);}
+li::before{content:"▸";position:absolute;left:4px;color:var(--w1);font-weight:700;}
+.l2 li::before{color:var(--w2);}.l3 li::before{color:var(--w3);}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.82em;}
+th{background:var(--card2);color:var(--w1);padding:10px;text-align:left;border-bottom:2px solid var(--line);}
+.l2 th{color:var(--w2);}.l3 th{color:var(--w3);}
+td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top;}
+td:first-child{color:var(--txt);font-weight:600;}
+tr:hover td{background:rgba(136,40,16,.04);}
+footer{text-align:center;padding:36px;color:var(--muted);font-size:.82em;margin-left:240px;}
+@media(max-width:900px){nav{transform:translateX(-100%);transition:.3s;z-index:80;}nav.show{transform:translateX(0);}main,footer{margin-left:0;}#burger{display:block;}}
+
+/* Animations ECE */
+@keyframes eceUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+@keyframes eceSweep{0%{transform:translateX(-100%);}60%,100%{transform:translateX(100%);}}
+@keyframes ecePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+.hero{animation:eceUp .7s ease both;}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.22) 50%,transparent 68%);transform:translateX(-100%);animation:eceSweep 5.5s ease-in-out 1.2s infinite;pointer-events:none;z-index:0;}
+.hero h1,.hero p,.hero .badges{position:relative;z-index:1;}
+.overview .ov{animation:eceUp .6s ease both;transition:transform .25s ease,box-shadow .25s ease;}
+.overview .ov:nth-child(1){animation-delay:.12s;}
+.overview .ov:nth-child(2){animation-delay:.24s;}
+.overview .ov:nth-child(3){animation-delay:.36s;}
+.overview .ov:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(136,40,16,.16);}
+section:hover .num{animation:ecePulse 1.3s ease-in-out infinite;}
+nav a{transition:background .2s,color .2s,transform .2s;}
+nav a:hover{transform:translateX(3px);}
+li{transition:transform .2s ease,color .2s ease;}
+li:hover{color:var(--txt);transform:translateX(4px);}
+body.js section{opacity:0;transform:translateY(18px);}
+body.js section.inview{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}body.js section{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header><button id="burger">☰</button><span class="logo">📝 Programme Word – 3 niveaux</span><span class="tag">ECE · Qualiopi · TOSA</span></header>
+<div class="layout">
+<nav id="menu">
+<div class="grp">Parcours</div>
+<a href="#top">Vue d'ensemble</a>
+<div class="grp">Niveaux</div>
+<a href="#n1">1 · Débutant (7h)</a>
+<a href="#n2">2 · Intermédiaire (14h)</a>
+<a href="#n3">3 · Avancé (21h)</a>
+<div class="grp">Pilotage</div>
+<a href="#peda">Pédagogie & évaluation</a>
+<a href="#cert">Certification TOSA</a>
+</nav>
+<main>
+<div class="hero" id="top">
+<h1>Programme de formation Microsoft Word</h1>
+<p>Débutant → Intermédiaire → Avancé · Progression certifiante TOSA · Présentiel à Malijai</p>
+<div class="badges"><span>🏅 Qualiopi</span><span>🎫 TOSA inclus</span><span>👥 Groupe ≤ 6</span><span>🎫 100 % CPF</span></div>
+</div>
+
+<div class="overview">
+<div class="ov b"><div class="lvl">Niveau 1</div><h3>Débutant</h3><div class="meta">⏱️ 7h (1 jour) · 🎯 Score TOSA 351–550<br>Les fondamentaux du traitement de texte</div></div>
+<div class="ov i"><div class="lvl">Niveau 2</div><h3>Intermédiaire</h3><div class="meta">⏱️ 14h (2 jours) · 🎯 Score TOSA 551–780<br>Mise en forme professionnelle & documents structurés</div></div>
+<div class="ov a"><div class="lvl">Niveau 3</div><h3>Avancé</h3><div class="meta">⏱️ 21h (3 jours) · 🎯 Score TOSA 781–1000<br>Automatisation, modèles & documents longs</div></div>
+</div>
+
+<!-- NIVEAU 1 -->
+<section id="n1" class="l1 open"><div class="sec-head"><div class="num">1</div><h2>Niveau Débutant – Les fondamentaux</h2><span class="chev">▾</span></div>
+<div class="sec-body"><div class="sec-inner">
+<div class="meta-row"><span class="pill">Durée <b>7h</b> (1 jour)</span><span class="pill">Prérequis <b>Windows de base</b></span><span class="pill">Public <b>Tous niveaux</b></span><span class="pill">Tarif <b>590 € HT</b></span></div>
+<div class="box"><b>Objectif général :</b> créer, saisir et mettre en forme un document texte simple de façon autonome et sans erreur.</div>
+<h4 class="mod">Module 1 · Découvrir l'environnement Word</h4>
+<ul><li>Se repérer : rubans, barre d'outils d'accès rapide, volet de navigation</li><li>Créer, ouvrir, enregistrer et nommer un document</li><li>Gérer l'affichage, le zoom et les modes de présentation</li></ul>
+<h4 class="mod">Module 2 · Saisir et organiser le texte</h4>
+<ul><li>Saisir, sélectionner, déplacer et supprimer du texte</li><li>Corriger les erreurs (correcteur orthographique et grammatical)</li><li>Copier / couper / coller et utiliser le presse-papiers</li></ul>
+<h4 class="mod">Module 3 · Mettre en forme le texte</h4>
+<ul><li>Formater les caractères : police, taille, gras, italique, couleur</li><li>Structurer les paragraphes : alignement, interligne, espacement</li><li>Appliquer les styles rapides, puces et numérotation</li><li>Insérer caractères spéciaux et symboles</li></ul>
+<h4 class="mod">Module 4 · Imprimer un document simple</h4>
+<ul><li>Configurer l'orientation et les marges</li><li>Réaliser un aperçu avant impression et imprimer</li></ul>
+<div class="box"><b>✅ Évaluation :</b> exercices de mise en pratique + quiz de positionnement. <b>Livrable :</b> un courrier professionnel mis en forme.</div>
+</div></div></section>
+
+<!-- NIVEAU 2 -->
+<section id="n2" class="l2"><div class="sec-head"><div class="num">2</div><h2>Niveau Intermédiaire – Mise en forme professionnelle</h2><span class="chev">▾</span></div>
+<div class="sec-body"><div class="sec-inner">
+<div class="meta-row"><span class="pill">Durée <b>14h</b> (2 jours)</span><span class="pill">Prérequis <b>Niveau Débutant</b></span><span class="pill">Public <b>Utilisateurs réguliers</b></span><span class="pill">Tarif <b>1 100 € HT</b></span></div>
+<div class="box"><b>Objectif général :</b> concevoir des documents riches, structurés et esthétiques intégrant objets et tableaux.</div>
+<h4 class="mod">Module 1 · Insertions et illustrations</h4>
+<ul><li>Insérer images, illustrations, formes et icônes</li><li>Positionner, dimensionner, tourner et ajuster un objet</li><li>Maîtriser l'habillage d'une image autour du texte</li><li>Réaliser une capture d'écran intégrée</li></ul>
+<h4 class="mod">Module 2 · Maîtriser les tableaux</h4>
+<ul><li>Créer et structurer un tableau</li><li>Mettre en forme : bordures, trames, styles de tableau</li><li>Fusionner, diviser et aligner les cellules</li></ul>
+<h4 class="mod">Module 3 · Tabulations et organisation avancée</h4>
+<ul><li>Créer et gérer les tabulations (gauche, droite, décimale)</li><li>Utiliser les tabulations pour des mises en page précises</li></ul>
+<h4 class="mod">Module 4 · Mise en page et finitions</h4>
+<ul><li>Créer en-têtes et pieds de page</li><li>Numéroter les pages</li><li>Paramétrer une impression soignée</li></ul>
+<div class="box"><b>✅ Évaluation :</b> étude de cas fil rouge. <b>Livrable :</b> un rapport d'activité avec images, tableau et pagination.</div>
+</div></div></section>
+
+<!-- NIVEAU 3 -->
+<section id="n3" class="l3"><div class="sec-head"><div class="num">3</div><h2>Niveau Avancé – Automatisation & documents longs</h2><span class="chev">▾</span></div>
+<div class="sec-body"><div class="sec-inner">
+<div class="meta-row"><span class="pill">Durée <b>21h</b> (3 jours)</span><span class="pill">Prérequis <b>Niveau Intermédiaire</b></span><span class="pill">Public <b>Utilisateurs confirmés</b></span><span class="pill">Tarif <b>1 500 € HT</b></span></div>
+<div class="box"><b>Objectif général :</b> automatiser, industrialiser la production documentaire et gérer des documents longs et collaboratifs.</div>
+<h4 class="mod">Module 1 · Styles avancés et charte graphique</h4>
+<ul><li>Créer et personnaliser des styles de paragraphe et de caractère</li><li>Bâtir une charte graphique homogène et réutilisable</li></ul>
+<h4 class="mod">Module 2 · Modèles et productivité</h4>
+<ul><li>Créer et appliquer des modèles (.dotx)</li><li>Exploiter Rechercher/Remplacer avancé et outils de révision</li><li>Optimiser les raccourcis et le flux de travail</li></ul>
+<h4 class="mod">Module 3 · Documents longs et structurés</h4>
+<ul><li>Gérer les sauts de section et la pagination avancée</li><li>Insérer et actualiser une table des matières automatique</li><li>Utiliser les légendes, index et renvois</li></ul>
+<h4 class="mod">Module 4 · Publipostage et travail collaboratif</h4>
+<ul><li>Réaliser un publipostage simple et avancé (lettres, étiquettes)</li><li>Gérer les suivis de modifications et les commentaires</li><li>Protéger et partager un document</li></ul>
+<div class="box"><b>✅ Évaluation :</b> projet certifiant de synthèse. <b>Livrable :</b> un document long structuré (mémoire/rapport) avec TDM + publipostage.</div>
+</div></div></section>
+
+<!-- PÉDAGOGIE -->
+<section id="peda"><div class="sec-head"><div class="num" style="background:var(--grad);">🎓</div><h2>Pédagogie & évaluation</h2><span class="chev">▾</span></div>
+<div class="sec-body"><div class="sec-inner">
+<table><tr><th>Moment</th><th>Modalité</th><th>Outil</th></tr>
+<tr><td>Avant</td><td>Positionnement du niveau initial</td><td>Test d'entrée</td></tr>
+<tr><td>Pendant</td><td>Évaluation formative continue</td><td>Exercices, questionnement</td></tr>
+<tr><td>Fin</td><td>Évaluation sommative</td><td>Livrable + certification TOSA</td></tr>
+<tr><td>À froid</td><td>Mesure de l'impact en poste</td><td>Questionnaire</td></tr></table>
+<div class="box"><b>Méthode active :</b> apports théoriques brefs + pratique immédiate sur cas professionnels réels. Groupe limité à 6 pour un accompagnement individualisé.</div>
+</div></div></section>
+
+<!-- CERTIFICATION -->
+<section id="cert"><div class="sec-head"><div class="num" style="background:var(--grad);">🎫</div><h2>Certification TOSA Word</h2><span class="chev">▾</span></div>
+<div class="sec-body"><div class="sec-inner">
+<div class="box"><b>Chaque niveau vise un score TOSA cible :</b> Débutant (351–550) · Intermédiaire (551–780) · Avancé (781–1000). Certification incluse dans le tarif.</div>
+<table><tr><th>Niveau suivi</th><th>Score visé</th><th>Maîtrise attestée</th></tr>
+<tr><td>Débutant</td><td>351–550</td><td>Initié / Opérationnel</td></tr>
+<tr><td>Intermédiaire</td><td>551–780</td><td>Avancé</td></tr>
+<tr><td>Avancé</td><td>781–1000</td><td>Expert / Maîtrise</td></tr></table>
+<div class="box"><b>📦 Parcours complet :</b> Pack Progression (Débutant + Intermédiaire + coaching) à <b>1 590 € HT</b>, soit −10 % vs achat séparé.</div>
+</div></div></section>
+
+</main>
+</div>
+<footer>Association ECE · Malijai · Alpes-de-Haute-Provence (04) · Programme Word v1.0 · Novembre 2026</footer>
+<script>
+// Accordéons
+document.querySelectorAll('.sec-head').forEach(h=>{h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));});
+// Ouverture depuis le menu
+document.querySelectorAll('nav a').forEach(a=>{a.addEventListener('click',()=>{const t=document.querySelector(a.getAttribute('href'));if(t&&t.classList.contains('section'))t.classList.add('open');});});
+// Burger
+const b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',()=>m.classList.toggle('show'));
+// Progression + lien actif
+const secs=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')];
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;const sc=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=sc+'%';
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<=120)cur='#'+s.id;});
+  links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===cur));
+});
+document.body.classList.add('js');
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('inview');io.unobserve(en.target);}});},{threshold:.08});
+document.querySelectorAll('section').forEach(function(s){io.observe(s);});
+}else{
+document.querySelectorAll('section').forEach(function(s){s.classList.add('inview');});
+}
+</script>
+</body>
+</html>

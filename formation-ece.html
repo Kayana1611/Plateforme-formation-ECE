@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
-/* V1.10 : sonde de demarrage - badge toujours visible, detection navigateur ancien, capture des erreurs */
+/* V1.11 : sonde de demarrage - badge toujours visible, detection navigateur ancien, capture des erreurs */
 (function(){
  var ready=false;
  function find(){ return document.getElementById('homeDiag'); }
@@ -19,7 +19,7 @@
  ready=true;
 })();
 </script>
-<title>Formation ECE — V1.10</title>
+<title>Formation ECE — V1.11</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -165,7 +165,7 @@ button,input,select,textarea{font:inherit}
 .card h3 svg.stepico,.card h3 svg.brandico{vertical-align:-6px;margin-right:10px}
 h2 svg.brandico{vertical-align:-7px;margin-right:10px}
 .brandico{flex:none;margin-right:10px;vertical-align:-7px}
-/* V1.10 : design affine - logo agrandi, filigrane discret, touches dorées */
+/* V1.11 : design affine - logo agrandi, filigrane discret, touches dorées */
 .card{position:relative}
 .card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda6b8c,transparent);pointer-events:none}
 .modalbox{position:relative}
@@ -185,14 +185,14 @@ body{font-size:16px}
 .card.donecele{background:linear-gradient(135deg,#fdf4dc,#fae8cd);border:1.5px solid #e0b64f}
 body.dark .card.donecele{background:linear-gradient(135deg,#2b2312,#241d0e);border-color:#8a6d3b}
 b>span.ftitle,h2 span.ftitle,h3 span.ftitle{display:inline}
-/* V1.10 : en-tete de page formation - les deux parties de la ligne
+/* V1.11 : en-tete de page formation - les deux parties de la ligne
 "Ma formation - Excel Perfectionnement" ont exactement la meme taille
 d'ecriture (le span ftitle ne grossit plus a l'interieur d'un h2) */
 h2 span.ftitle{font-size:1em}
-/* V1.10 : mode sombre - reponses du test lisibles : la reponse selectionnee
+/* V1.11 : mode sombre - reponses du test lisibles : la reponse selectionnee
 garde son fond beige clair mais reprend une police foncee lisible */
 body.dark .option.selected{color:#4a2c12}
-/* V1.10 : page de connexion - grand logo en arriere-plan et decoupe en deux
+/* V1.11 : page de connexion - grand logo en arriere-plan et decoupe en deux
 panneaux pleine hauteur : marque opaque a gauche, formulaire en verre depoli
 legerement transparent a droite ; variantes mode sombre incluses */
 .login{padding:0}
@@ -205,7 +205,7 @@ body.dark .logchips span{background:#243040d9;border-color:#2c3a4d;color:#ffd98a
 .loginbox{width:min(480px,92vw);margin:auto;background:rgba(253,246,227,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #f0e2c6}
 body.dark .loginbox{background:rgba(19,26,38,.8);border-color:#2c3a4d}
 @media(max-width:900px){.loginwrap{grid-template-columns:1fr}.loginbrand{padding:42px 22px 30px;border-right:0;border-bottom:1px solid #f0e2c6}.loginbox{margin:34px auto 44px}body.dark .loginbrand{border-bottom-color:#2c3a4d}}
-/* V1.10 : page de connexion style photo - paysage alpin enneige (SVG inline)
+/* V1.11 : page de connexion style photo - paysage alpin enneige (SVG inline)
 dans le panneau de marque, textes en clair lisibles par-dessus ; formulaire
 opaque papier a droite avec petit logo rond */
 .loginbrand{position:relative;overflow:hidden;color:#fff;background:#e0813a}
@@ -216,11 +216,11 @@ opaque papier a droite avec petit logo rond */
 body.dark .loginbox{background:#1e2836;border-color:#2c3a4d}
 .minilogo{width:54px;height:54px;margin:0 auto 10px;border-radius:22%;background:var(--logo) center/contain no-repeat #fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 8px 18px #00000038}
 body.dark .minilogo{box-shadow:0 0 0 3px #1e2836,0 0 0 5px #f0b429,0 8px 18px #00000059}
-/* V1.10 : vraie photo de montagnes enneigees (CC0, Wikimedia Commons) en fond
+/* V1.11 : vraie photo de montagnes enneigees (CC0, Wikimedia Commons) en fond
 de toute la page de connexion, voile pleine page pour la lisibilite ; carte de
 connexion opaque a droite ; panneau de marque transparent par-dessus la photo */
 .loginbrand{background:none;border-right:0;box-shadow:none}
-/* V1.10 : page de connexion comme la maquette - image personnelle
+/* V1.11 : page de connexion comme la maquette - image personnelle
 "Sylvie Serenity dans les Alpes enneigees" en panneau de gauche (cover),
 textes en haut a gauche, pastilles + TOSA en bas sur voile, formulaire
 opaque a droite */
@@ -234,14 +234,14 @@ body.dark .loginbrand::before{background:linear-gradient(180deg,#0b0e178c,#0b0e1
 .logchips{margin-top:0;max-width:none;justify-content:flex-start}
 .tosaline{margin:0;color:#fff;font-weight:800;font-size:17px;font-family:'Playfair Display',Georgia,serif;text-shadow:0 2px 12px #3a241599}
 @media(max-width:900px){.loginbrand{min-height:64vh}}
-/* V1.10 : la banniere personnelle "Sylvie Serenity - Plateforme de Formation"
+/* V1.11 : la banniere personnelle "Sylvie Serenity - Plateforme de Formation"
 devient le fond de toute la page de connexion ; la carte de connexion opaque
 se place a droite sur la zone libre de la banniere ; le panneau de marque
 separe est retire (la banniere porte deja le logo, le titre et les icones) */
 .loginwrap{display:flex;justify-content:flex-end;align-items:center;gap:0;padding:0 min(7vw,90px);min-height:100vh}
 .loginbox{margin:auto 0 auto auto}
 @media(max-width:900px){.loginbox{margin:26px auto 36px}}
-/* V1.10 : carte de connexion reduite pour laisser voir la banniere ;
+/* V1.11 : carte de connexion reduite pour laisser voir la banniere ;
 largeur, marges internes, tailles de texte et logo allegées ; la banniere
 est annee a gauche pour rester lisible sur les ecrans hauts */
 .loginbox{width:min(430px,88vw);margin:auto 24px auto auto;padding:28px 30px}
@@ -252,11 +252,11 @@ est annee a gauche pour rester lisible sur les ecrans hauts */
 .loginbox label{font-size:14px}
 .loginbox .lead{font-size:15px;margin:0 0 14px}
 .langflag{width:52px;height:37px}
-/* V1.10 : la banniere personnelle "Plateforme de formation" (Sylvie
+/* V1.11 : la banniere personnelle "Plateforme de formation" (Sylvie
 Serenity) devient le fond de toute la page de connexion ; carte de
 connexion opaque a droite sur la zone libre ; voile sombre discret en
 mode sombre */
-/* V1.10 : tableau de bord apprenant selon la maquette - 2 colonnes (Ma formation /
+/* V1.11 : tableau de bord apprenant selon la maquette - 2 colonnes (Ma formation /
 Prochaine etape a gauche, A faire en jaune / Mes statistiques a droite), variantes sombre */
 .dash2{align-items:start}
 .dashcol{display:flex;flex-direction:column;gap:16px}
@@ -269,7 +269,7 @@ body.dark .cardtodo .listrow{background:#2e2a18}
 body.dark .login{background:radial-gradient(52vw 52vw at 24% 46%,#e0813a33,transparent 64%),radial-gradient(42vw 42vw at 36% 72%,#ffda6b1c,transparent 62%),linear-gradient(90deg,#18202e 0%,#10151f 62%)}
 body.dark .login::before{content:"";position:absolute;inset:0;background:#0b0e1738}
 @media(max-width:900px){.login{background:linear-gradient(180deg,#f6e9c9 0%,#fbf6ea 60%)}body.dark .login{background:linear-gradient(180deg,#18202e 0%,#10151f 60%)}}
-/* V1.10 : l'animation heroShift ne doit pas faire deriver la photo de connexion */
+/* V1.11 : l'animation heroShift ne doit pas faire deriver la photo de connexion */
 .login{animation:none}
 
 .backnav{display:flex;gap:8px;align-items:center;margin-bottom:14px}
@@ -314,10 +314,10 @@ h1,h2,h3{font-weight:700;letter-spacing:.2px}
 .tagline{font-weight:600;font-style:italic}
 .nav button{border-radius:12px;padding:10px 14px;margin:3px 0;font-weight:600}
 .nav button.active{background:linear-gradient(120deg,var(--orange),#f0a04b);color:#fff;font-weight:700;box-shadow:0 6px 16px #e8813a55}
-/* V1.10 : groupe bas de la navigation (profil, parametres, deconnexion) - charte ECE conservee */
+/* V1.11 : groupe bas de la navigation (profil, parametres, deconnexion) - charte ECE conservee */
 .navsep{height:1px;background:linear-gradient(90deg,transparent,#88281040,transparent);margin:10px 8px}
 body.dark .navsep{background:linear-gradient(90deg,transparent,#3a4a5f,transparent)}
-/* V1.10 : cartes tableau de bord (acces, activites), etapes module, bandeau resultat */
+/* V1.11 : cartes tableau de bord (acces, activites), etapes module, bandeau resultat */
 .dash2 .progress .bar{background:linear-gradient(90deg,#e8b64c,#e8813a)}
 .cardaccess .progress .bar{background:linear-gradient(90deg,#2f9e5f,#7fd6a0)}
 .acticon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe9b8,#ffd98a);font-size:17px;flex-shrink:0}
@@ -336,7 +336,7 @@ body.dark .stepline{background:#33415a}
 body.dark .dash2 .progress .bar{background:linear-gradient(90deg,#b97f2b,#e8813a)}
 body.dark .cardaccess .progress .bar{background:linear-gradient(90deg,#2f9e5f,#5fc089)}
 body.dark .crumbs b{color:#e9eef6}
-/* V1.10 : exercice pratique pleine page, test question par question, suivi des tentatives */
+/* V1.11 : exercice pratique pleine page, test question par question, suivi des tentatives */
 .option.selected{background:#eaf7ef;border-color:#2f9e5f}
 .option.selected .optletter{background:linear-gradient(135deg,#2f9e5f,#7fd6a0);color:#fff;border-color:transparent}
 .optcheck2{width:22px;height:22px;border:2px solid var(--border);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#2f9e5f;flex:none;font-size:14px}
@@ -398,7 +398,7 @@ h1,h2,h3{background:linear-gradient(120deg,#8a4a24,#e0813a 82%);-webkit-backgrou
 .rteditor blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
 .rtview{line-height:1.7}.rtview h3,.rtview h4{color:var(--brown)}
 .rtview blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--peach);background:#fffaf5;border-radius:0 8px 8px 0}
-/* V1.10 : mode sombre anthracite bleu nuit */
+/* V1.11 : mode sombre anthracite bleu nuit */
 body.dark{background:linear-gradient(160deg,#0f1420,#0b0e17 55%,#101623) fixed;color:#f2f6fb}
 body.dark .side{background:linear-gradient(180deg,#141a26,#0f141d),var(--logo) center bottom/68% no-repeat;background-size:auto,68%;color:#dce6f2;box-shadow:2px 0 18px #000000aa}
 body.dark .nav button{color:#c3d0e0}
@@ -408,7 +408,7 @@ body.dark .card{background:#1e2836;border-color:#2c3a4d;box-shadow:0 6px 20px #0
 body.dark .hero{background:linear-gradient(120deg,#1e2d47,#18202d 45%,#253a58);background-size:180% 180%;color:#ffe3c2}
 body.dark .hero .btn.light{background:#f6f9ff;color:#1c2b45}
 body.dark .input{background:#0f141d;border-color:#263140;color:#e9eef6}
-/* V1.10 : mode sombre de la connexion - les fieldwrap (e-mail, mot de
+/* V1.11 : mode sombre de la connexion - les fieldwrap (e-mail, mot de
 passe) gardaient leur fond blanc ; variantes sombres + police claire et
 listes deroulantes natives en sombre (color-scheme) */
 body.dark .fieldwrap{background:#0f141d;border-color:#263140}
@@ -439,7 +439,7 @@ body.dark .langflag{background:#0f141d;border-color:#2a3547}
 body.dark .langflag.active{background:#223042}
 .topflags{margin:0;gap:6px}
 .topflags .langflag{width:46px;height:31px;border-width:1.5px;border-radius:8px}
-/* V1.10 : menu utilisateur (bulle d'initiales) */
+/* V1.11 : menu utilisateur (bulle d'initiales) */
 .usermenu{position:relative;display:inline-flex}
 .userdrop{position:absolute;right:0;top:calc(100% + 8px);background:#fdf6e3;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 14px 34px #00000026;min-width:210px;padding:8px;z-index:60;animation:fadeUp .18s ease both}
 .userdrop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
@@ -451,7 +451,7 @@ body.dark .userdrop{background:#1e2836;border-color:#2c3a4d}
 body.dark .userdrop button{color:#e9eef6}
 body.dark .userdrop button:hover{background:#223042}
 #avatarBtn{cursor:pointer;border:0;font-family:inherit;font-size:18px;padding:0}
-/* V1.10 : connexion lisible + drapeaux SVG + filigrane de connexion */
+/* V1.11 : connexion lisible + drapeaux SVG + filigrane de connexion */
 .loginbrand h1{font-size:40px}
 .loginbrand{max-width:350px}
 .tagline{font-size:18px}
@@ -469,10 +469,10 @@ body.dark .userdrop button:hover{background:#223042}
 .langflag{width:60px;height:42px}
 .langflag svg{display:block;border-radius:4px}
 .loginwm{position:absolute;right:3%;bottom:5%;width:min(17vw,190px);height:min(17vw,190px);background:var(--logo) center/contain no-repeat;opacity:.04;pointer-events:none}
-.loginlogo{position:absolute;left:clamp(20px,6vw,110px);top:50%;transform:translateY(-50%);width:min(32vw,400px);height:min(32vw,400px);aspect-ratio:1;display:grid;place-items:center;pointer-events:none;z-index:1}
+.loginlogo{position:absolute;left:clamp(20px,6vw,110px);top:50%;transform:translateY(-50%);width:min(34vw,440px);height:min(34vw,440px);aspect-ratio:1;display:grid;place-items:center;pointer-events:none;z-index:1}
 .loginlogo:before{content:"";position:absolute;top:-8%;right:-8%;bottom:-8%;left:-8%;border-radius:50%;background:conic-gradient(from 0deg,#ffda6b,#e0813a,#882810,#f0b429,#ffda6b);filter:blur(36px);opacity:.45;animation:logospin 16s linear infinite}
-.loginlogo:after{content:"";position:absolute;top:6%;right:6%;bottom:6%;left:6%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fffdf6,#f6e3bd 72%,rgba(246,227,189,0) 73%);box-shadow:0 24px 70px #8828102e;animation:logopulse 5s ease-in-out infinite}
-.loginlogo i{position:absolute;top:16%;right:16%;bottom:16%;left:16%;border-radius:22%;background:var(--logo) center/contain no-repeat #fff;box-shadow:0 0 0 3px #fff,0 0 0 6px #ffda6b,0 18px 44px #88281038;animation:logofloat 6s ease-in-out infinite,logoin .7s ease both;z-index:2;overflow:hidden}
+.loginlogo:after{content:"";position:absolute;top:8%;right:8%;bottom:8%;left:8%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fffdf6,#f6e3bd 72%,rgba(246,227,189,0) 73%);box-shadow:0 24px 70px #8828102e;animation:logopulse 5s ease-in-out infinite}
+.loginlogo i{position:absolute;top:8%;right:8%;bottom:8%;left:8%;border-radius:22%;background:var(--logo) center/contain no-repeat #fff;box-shadow:0 0 0 3px #fff,0 18px 44px #88281038;animation:logofloat 6s ease-in-out infinite,logoin .7s ease both;z-index:2;overflow:hidden}
 .loginlogo i:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;background:linear-gradient(115deg,transparent 32%,#ffffffbf 48%,transparent 62%);background-size:260% 260%;background-position:120% 0;animation:logoshine 4.5s ease-in-out 1.2s infinite;pointer-events:none}
 @keyframes logospin{to{transform:rotate(360deg)}}
 @keyframes logofloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
@@ -481,10 +481,10 @@ body.dark .userdrop button:hover{background:#223042}
 @keyframes logoin{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
 body.dark .loginlogo:before{opacity:.3}
 body.dark .loginlogo:after{box-shadow:0 24px 70px #00000066}
-body.dark .loginlogo i{box-shadow:0 0 0 3px #fff,0 0 0 6px #f0b429,0 18px 44px #00000070}
-@media(max-width:900px){.loginlogo{position:relative;left:auto;top:auto;transform:none;margin:30px auto 4px;width:min(58vw,250px);height:min(58vw,250px)}.loginwrap{min-height:auto}}
+body.dark .loginlogo i{box-shadow:0 0 0 3px #fff,0 18px 44px #00000070}
+@media(max-width:900px){.loginlogo{position:relative;left:auto;top:auto;transform:none;margin:30px auto 4px;width:min(62vw,290px);height:min(62vw,290px)}.loginwrap{min-height:auto}}
 @media (prefers-reduced-motion: reduce){.loginlogo:before,.loginlogo:after,.loginlogo i,.loginlogo i:after{animation:none}}
-/* V1.10 : filigrane par domaine de formation (PC, clavier, raccourcis...) */
+/* V1.11 : filigrane par domaine de formation (PC, clavier, raccourcis...) */
 .domainwm{position:fixed;right:2vw;bottom:3vh;width:min(30vw,340px);height:min(30vw,340px);opacity:.055;pointer-events:none;z-index:0}
 .domainwm svg{width:100%;height:100%}
 body.dark .domainwm{opacity:.07;filter:invert(1) hue-rotate(180deg)}
@@ -492,7 +492,7 @@ body.dark .domainwm{opacity:.07;filter:invert(1) hue-rotate(180deg)}
 .modalbox .input{font-size:17px}
 .modalbox label{font-size:15px;font-weight:600}
 .modalbox .btn{font-size:16px}
-/* V1.10 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
+/* V1.11 : raffinement sobre - structure, lisibilite, focus, scrollbars ; animations conservees */
 .content{padding:28px 28px 46px}
 .muted{line-height:1.55}
 .badge{letter-spacing:.2px}
@@ -510,7 +510,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .side::-webkit-scrollbar-thumb,.modalbox::-webkit-scrollbar-thumb{background:#e0813a38;border-radius:99px}
 .side::-webkit-scrollbar-track,.modalbox::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* V1.10 : cartes du tableau de bord homogenes + animations petillantes */
+/* V1.11 : cartes du tableau de bord homogenes + animations petillantes */
 .dash3>.card{display:flex;flex-direction:column}
 .dash3 .cardfoot{margin-top:auto;padding-top:14px}
 .btn{position:relative;overflow:hidden}
@@ -525,7 +525,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes heroText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .kpi{transition:transform .25s}
 .card:hover .kpi{transform:scale(1.04)}
-/* V1.10 : cloche de notifications dans la barre du haut */
+/* V1.11 : cloche de notifications dans la barre du haut */
 .notifbell{position:relative}
 #notifBtn{cursor:pointer;border:0;font-family:inherit;font-size:17px;padding:0}
 .notifbadge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--brown));color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #88281040}
@@ -541,7 +541,7 @@ body.dark .notifitem{color:#e9eef6}
 body.dark .notifitem:hover{background:#223042}
 body.dark .notifitem.unread{background:#f0b4291f}
 .notifitem .ndate{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-/* V1.10 : filigrane de fond - douces formes dans les tons du logo */
+/* V1.11 : filigrane de fond - douces formes dans les tons du logo */
 .bgshapes{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at 86% 10%,#ffda6b1f 0px,#ffda6b00 340px),radial-gradient(circle at 10% 92%,#e0813a17 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#ecc28d14 0px,#ecc28d00 300px);animation:bgdrift 36s ease-in-out infinite alternate}
 .bgshapes:before,.bgshapes:after{content:"";position:absolute;border-radius:50%}
 .bgshapes:before{width:420px;height:420px;right:-120px;top:-140px;border:1.5px solid #8828100d;box-shadow:0 0 0 60px #ffda6b0a}
@@ -549,7 +549,7 @@ body.dark .notifitem.unread{background:#f0b4291f}
 @keyframes bgdrift{from{background-position:0 0,0 0,0 0}to{background-position:-40px 24px,30px -20px,-20px -30px}}
 body.dark .bgshapes{background:radial-gradient(circle at 86% 10%,#f0b42914 0px,#f0b42900 340px),radial-gradient(circle at 10% 92%,#e0813a12 0px,#e0813a00 380px),radial-gradient(circle at 78% 88%,#f0b4290e 0px,#f0b42900 300px)}
 body.dark .bgshapes:before,body.dark .bgshapes:after{border-color:#f0b42914}
-/* V1.10 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
+/* V1.11 : mode clair papier precieux + mode sombre encre profonde (lisibilite) */
 body.dark h1,body.dark h2,body.dark h3{background:linear-gradient(120deg,#ffd98a,#f0b429 55%,#e0813a);-webkit-background-clip:text;background-clip:text}
 body.dark .listrow{background:#243040;border-color:#2c3a4d;box-shadow:0 4px 14px #00000059}
 body.dark .kpi{color:#ffd98a}
@@ -575,12 +575,12 @@ body.dark .card:hover{box-shadow:0 12px 26px rgba(0,0,0,.45)}
 .progobj{margin-top:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,#fff6dd,#fdeecb);border:1px solid #ecd9a8}
 body.dark .progobj{background:linear-gradient(120deg,#2b2716,#221f10);border-color:#5a5230}
 .progcard{margin-top:12px;background:linear-gradient(160deg,#fffdf6,#fdf3e0);border:1px solid #f0e2c6}
-/* V1.10 : message d'erreur de connexion visible */
+/* V1.11 : message d'erreur de connexion visible */
 .loginerr{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(165deg,#fdeaea,#f7d7d7);border:1px solid #e0a9a9;color:#8a2f2f;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.5;margin:12px 0 2px;animation:rowIn .35s ease both}
 .loginerr.hidden{display:none!important}
 .loginerr .lerrico{font-size:16px;line-height:1.3}
 body.dark .loginerr{background:linear-gradient(165deg,#2b1b1b,#1e1313);border-color:#522a2a;color:#f0bcbc}
-/* V1.10 : programmes detailles de modules */
+/* V1.11 : programmes detailles de modules */
 .mdwrap{margin-top:16px}
 .mdwrap .mdcard{animation:rowIn .45s ease backwards}
 .mdwrap .mdcard:nth-child(2){animation-delay:.05s}
@@ -622,7 +622,7 @@ body.dark .progcard{background:linear-gradient(160deg,#1e2836,#131a26);border-co
  <div id="homeDiag" aria-live="polite" style="position:fixed;left:12px;bottom:12px;z-index:40;font-size:11.5px;line-height:1.4;padding:6px 11px;border-radius:10px;pointer-events:none;background:#fffdf6e0;color:#611d08;border:1px solid #e8d9b5;box-shadow:0 4px 14px #88281014;max-width:70vw">\u23f3 Initialisation de la plateforme\u2026</div>
  <noscript><div style="position:fixed;left:0;right:0;top:0;z-index:9999;background:#c0392b;color:#fff;padding:14px 18px;font-family:Arial,sans-serif;font-size:15px;text-align:center">JavaScript est d\u00e9sactiv\u00e9 ou bloqu\u00e9 dans ce navigateur : la plateforme ne peut pas fonctionner. Ouvrez le fichier dans Chrome, Edge ou Firefox avec JavaScript activ\u00e9.</div></noscript>
 <header class="homenav">
- <div style="display:flex;align-items:center;gap:10px"><div class="homelogo" aria-hidden="true"></div><span class="homebrand">Formation <b>ECE</b></span><span class="verchip" id="verchipNav">V1.10</span></div>
+ <div style="display:flex;align-items:center;gap:10px"><div class="homelogo" aria-hidden="true"></div><span class="homebrand">Formation <b>ECE</b></span><span class="verchip" id="verchipNav">V1.11</span></div>
  <nav>
   <a href="#formations" data-fr="Formations" data-en="Trainings">Formations</a>
   <a href="#qui" data-fr="Qui sommes-nous" data-en="About us">Qui sommes-nous</a>
@@ -708,7 +708,7 @@ body.dark .progcard{background:linear-gradient(160deg,#1e2836,#131a26);border-co
   <div class="loginbox">
    <div class="minilogo" aria-hidden="true"></div>
    <h2>Connexion à votre espace</h2>
-   <div style="text-align:center;margin:-4px 0 12px"><span class="verchip">Version V1.10</span></div>
+   <div style="text-align:center;margin:-4px 0 12px"><span class="verchip">Version V1.11</span></div>
    <p class="muted lead">Accédez à vos formations, tests et ressources</p>
    <div id="loginErr" class="loginerr hidden" role="alert"></div>
    <div class="langflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="FranÃ§ais" aria-label="FranÃ§ais"><svg width="34" height="23" viewBox="0 0 3 2" role="img" aria-label="Drapeau franÃ§ais"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"><svg width="34" height="23" viewBox="0 0 60 30" role="img" aria-label="Drapeau anglais"><clipPath id="uks"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uks)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button></div>
@@ -725,7 +725,7 @@ body.dark .progcard{background:linear-gradient(160deg,#1e2836,#131a26);border-co
    <button class="btn" style="width:100%" onclick="login()">Se connecter</button>
    <div class="loginlinks"><a href="javascript:void(0)" onclick="toast('En démo : utilisez le mot de passe demo')">Mot de passe oublié ?</a> · <a href="javascript:void(0)" onclick="showDemoAccounts()">Identifiants de démonstration</a></div>
    <p class="loginsignup">Pas encore de compte ? <a href="javascript:void(0)" onclick="openSignup()">S’inscrire</a></p>
-   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V1.10.</p>
+   <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Démo locale : les données sont conservées dans le navigateur. Version V1.11.</p>
   </div>
  </div>
 </div>
@@ -734,7 +734,7 @@ body.dark .progcard{background:linear-gradient(160deg,#1e2836,#131a26);border-co
 <div id="app" class="app hidden">
 <div id="domainWM" class="domainwm" aria-hidden="true"></div>
 <aside class="side"><div class="logo-side" role="img" aria-label="Logo ECE"></div><div class="brand">Formation <span>ECE</span></div><div id="nav" class="nav"></div></aside>
-<main class="main"><header class="top"><span class="verchip" title="Version de la plateforme">ECE · V1.10</span><span id="roleLabel" class="muted"></span><div class="langflags topflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="Français" aria-label="Français"><svg width="26" height="18" viewBox="0 0 3 2" role="img" aria-label="Français"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"><svg width="26" height="18" viewBox="0 0 60 30" role="img" aria-label="English"><clipPath id="uksT"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uktT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uksT)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uktT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button></div><button id="darkBtn" class="btn secondary" style="padding:7px 12px" onclick="toggleDark()" title="Mode sombre / Dark mode">🌙</button><div class="usermenu"><button type="button" class="avatar notifbell" id="notifBtn" onclick="toggleNotifDrop(event)" title="Notifications">🔔<span id="notifBadge" class="notifbadge hidden"></span></button><div id="notifdrop" class="userdrop notifdrop hidden"></div></div><div class="usermenu"><button type="button" class="avatar" id="avatarBtn" onclick="toggleUserMenu(event)">S</button><div id="userdrop" class="userdrop hidden"></div></div></header><div id="content" class="content"></div></main>
+<main class="main"><header class="top"><span class="verchip" title="Version de la plateforme">ECE · V1.11</span><span id="roleLabel" class="muted"></span><div class="langflags topflags"><button type="button" class="langflag" data-lang="fr" onclick="setLang('fr')" title="Français" aria-label="Français"><svg width="26" height="18" viewBox="0 0 3 2" role="img" aria-label="Français"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button><button type="button" class="langflag" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"><svg width="26" height="18" viewBox="0 0 60 30" role="img" aria-label="English"><clipPath id="uksT"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uktT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uksT)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uktT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button></div><button id="darkBtn" class="btn secondary" style="padding:7px 12px" onclick="toggleDark()" title="Mode sombre / Dark mode">🌙</button><div class="usermenu"><button type="button" class="avatar notifbell" id="notifBtn" onclick="toggleNotifDrop(event)" title="Notifications">🔔<span id="notifBadge" class="notifbadge hidden"></span></button><div id="notifdrop" class="userdrop notifdrop hidden"></div></div><div class="usermenu"><button type="button" class="avatar" id="avatarBtn" onclick="toggleUserMenu(event)">S</button><div id="userdrop" class="userdrop hidden"></div></div></header><div id="content" class="content"></div></main>
 </div>
 <div id="modal" class="modal hidden"><div id="modalbox" class="modalbox"></div></div><div id="toast" class="toast"></div>
 <div id="attestSheet" class="hidden" aria-hidden="true"></div>
@@ -1438,7 +1438,7 @@ window.addEventListener('DOMContentLoaded',()=>{
    if(typeof homeCta!=='function')errs.push('bouton de connexion absent');
    try{ if(typeof db==='undefined'||!db.users||db.users.length<4)errs.push('base de donn\u00e9es incompl\u00e8te'); }catch(e){ errs.push('base illisible'); }
    if(errs.length){ d.textContent='\u26a0 Probl\u00e8me d\u00e9tect\u00e9 : '+errs.join(', ')+' \u2014 faites Ctrl+F5'; d.style.color='#7a1c1c'; }
-   else{ d.textContent='\u2714 Plateforme pr\u00eate (V1.10) \u2014 cliquez sur Connexion'; d.__ok=1; }
+   else{ d.textContent='\u2714 Plateforme pr\u00eate (V1.11) \u2014 cliquez sur Connexion'; d.__ok=1; }
   })();
 if(session) buildNav();
  document.addEventListener('click',function(e){const d=document.getElementById('userdrop');if(d&&!d.classList.contains('hidden')&&!e.target.closest('.usermenu'))d.classList.add('hidden');const nd=document.getElementById('notifdrop');if(nd&&!nd.classList.contains('hidden')&&!e.target.closest('.usermenu'))nd.classList.add('hidden');});
@@ -2965,7 +2965,7 @@ function exportsPageHTML(){return `${head("\u2b07\ufe0f Rapports & exports","T\u
 .ece-ansrow input[type=radio]{accent-color:var(--orange);width:18px;height:18px}
 .ece-ansrow input[type=text]{flex:1}
 @media(max-width:900px){.ece-qgrid{grid-template-columns:1fr 1fr}.ece-answers{grid-template-columns:1fr}}
-/* V1.10 : banque de questions lisible - couleurs explicites, tailles accrues,
+/* V1.11 : banque de questions lisible - couleurs explicites, tailles accrues,
 alignement a gauche force, repere des questions vides et variante sombre */
 .ece-qbank{color:var(--text);text-align:left}
 .ece-qbank .qbsub{font-size:14.5px}

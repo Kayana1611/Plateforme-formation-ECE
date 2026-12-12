@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programme de formation Excel – 3 niveaux | ECE</title>
+<style>
+:root{--bg:#fbf6ea;--bg2:#f8f0c8;--card:#fffdf6;--card2:#f6ecd4;--line:#f0e2c6;--txt:#3a2415;--muted:#6f5b44;--w1:#2e9f68;--w2:#e0813a;--w3:#882810;--grad:linear-gradient(135deg,#882810,#e0813a);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;}
+body::before{content:"EXCEL";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:16vw;font-weight:900;color:rgba(136,40,16,.04);pointer-events:none;z-index:0;letter-spacing:1vw;}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:100;}
+header{position:fixed;top:0;left:0;right:0;height:58px;background:rgba(251,246,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:90;display:flex;align-items:center;padding:0 22px;gap:14px;}
+header .logo{font-weight:800;font-size:1.1em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+header .tag{margin-left:auto;font-size:.78em;color:var(--muted);}
+#burger{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 10px;cursor:pointer;}
+.layout{display:flex;padding-top:58px;position:relative;z-index:1;}
+nav{position:fixed;top:58px;left:0;bottom:0;width:240px;background:var(--bg2);border-right:1px solid var(--line);overflow-y:auto;padding:18px 12px;}
+nav a{display:block;padding:8px 13px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.84em;margin-bottom:3px;transition:.2s;border-left:3px solid transparent;}
+nav a:hover{background:var(--card2);color:var(--txt);}
+nav a.active{background:var(--card2);color:var(--w1);border-left-color:var(--w1);font-weight:600;}
+nav .grp{font-size:.68em;text-transform:uppercase;letter-spacing:1px;color:#9c8a70;margin:16px 8px 6px;font-weight:700;}
+main{margin-left:240px;flex:1;padding:36px;max-width:980px;}
+.hero{background:var(--grad);border-radius:18px;padding:42px 36px;color:#fff;position:relative;overflow:hidden;margin-bottom:30px;}
+.hero::after{content:"";position:absolute;top:-40%;right:-8%;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.12);}
+.hero h1{font-size:2em;position:relative;z-index:1;}.hero p{font-size:1.05em;opacity:.92;position:relative;z-index:1;margin-top:8px;}
+.hero .badges{margin-top:16px;position:relative;z-index:1;}.hero .badges span{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:5px 13px;margin:4px 4px 0 0;font-size:.8em;font-weight:600;}
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:30px;}
+.ov{border-radius:14px;padding:22px;color:#fff;position:relative;overflow:hidden;}
+.ov.b{background:linear-gradient(135deg,#2e9f68,#1f7d50);}.ov.i{background:linear-gradient(135deg,#e0813a,#c4682a);}.ov.a{background:linear-gradient(135deg,#882810,#611d08);}
+.ov .lvl{font-size:.75em;opacity:.85;text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+.ov h3{font-size:1.3em;margin:4px 0;}.ov .meta{font-size:.82em;opacity:.9;margin-top:8px;}
+section{margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.sec-head{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer;user-select:none;transition:.2s;}
+.sec-head:hover{background:var(--card2);}
+.sec-head .num{min-width:42px;height:42px;border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9em;}
+.l1 .num{background:linear-gradient(135deg,#2e9f68,#1f7d50);}.l2 .num{background:linear-gradient(135deg,#e0813a,#c4682a);}.l3 .num{background:linear-gradient(135deg,#882810,#611d08);}
+.sec-head h2{font-size:1.18em;font-weight:700;}
+.sec-head .chev{margin-left:auto;font-size:1.2em;color:var(--muted);transition:transform .3s;}
+section.open .chev{transform:rotate(180deg);}
+.sec-body{max-height:0;overflow:hidden;transition:max-height .5s ease;}
+section.open .sec-body{max-height:6000px;}
+.sec-inner{padding:0 24px 24px;}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;}
+.meta-row .pill{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:.8em;}
+.meta-row .pill b{color:var(--w1);}
+.l2 .meta-row .pill b{color:var(--w2);}.l3 .meta-row .pill b{color:var(--w3);}
+.box{background:rgba(46,159,104,.08);border:1px solid rgba(46,159,104,.35);border-radius:12px;padding:16px;margin:14px 0;font-size:.9em;}
+.box b{color:var(--w1);}.l2 .box{background:rgba(224,129,58,.08);border-color:rgba(224,129,58,.35);}.l2 .box b{color:var(--w2);}
+.l3 .box{background:rgba(136,40,16,.08);border-color:rgba(136,40,16,.35);}.l3 .box b{color:var(--w3);}
+h4.mod{margin:18px 0 8px;font-size:.98em;color:var(--w1);border-bottom:1px solid var(--line);padding-bottom:6px;}
+.l2 h4.mod{color:var(--w2);}.l3 h4.mod{color:var(--w3);}
+ul{margin:8px 0 8px 4px;list-style:none;}
+li{padding:5px 0 5px 24px;position:relative;font-size:.88em;color:var(--muted);}
+li::before{content:"▸";position:absolute;left:4px;color:var(--w1);font-weight:700;}
+.l2 li::before{color:var(--w2);}.l3 li::before{color:var(--w3);}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.82em;}
+th{background:var(--card2);color:var(--w1);padding:10px;text-align:left;border-bottom:2px solid var(--line);}
+.l2 th{color:var(--w2);}.l3 th{color:var(--w3);}
+td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top;}
+td:first-child{color:var(--txt);font-weight:600;}
+tr:hover td{background:rgba(136,40,16,.04);}
+footer{text-align:center;padding:36px;color:var(--muted);font-size:.82em;margin-left:240px;}
+@media(max-width:900px){nav{transform:translateX(-100%);transition:.3s;z-index:80;}nav.show{transform:translateX(0);}main,footer{margin-left:0;}#burger{display:block;}}
+
+/* Animations ECE */
+@keyframes eceUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+@keyframes eceSweep{0%{transform:translateX(-100%);}60%,100%{transform:translateX(100%);}}
+@keyframes ecePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+.hero{animation:eceUp .7s ease both;}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.22) 50%,transparent 68%);transform:translateX(-100%);animation:eceSweep 5.5s ease-in-out 1.2s infinite;pointer-events:none;z-index:0;}
+.hero h1,.hero p,.hero .badges{position:relative;z-index:1;}
+.overview .ov{animation:eceUp .6s ease both;transition:transform .25s ease,box-shadow .25s ease;}
+.overview .ov:nth-child(1){animation-delay:.12s;}
+.overview .ov:nth-child(2){animation-delay:.24s;}
+.overview .ov:nth-child(3){animation-delay:.36s;}
+.overview .ov:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(136,40,16,.16);}
+section:hover .num{animation:ecePulse 1.3s ease-in-out infinite;}
+nav a{transition:background .2s,color .2s,transform .2s;}
+nav a:hover{transform:translateX(3px);}
+li{transition:transform .2s ease,color .2s ease;}
+li:hover{color:var(--txt);transform:translateX(4px);}
+body.js section{opacity:0;transform:translateY(18px);}
+body.js section.inview{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}body.js section{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header><button id="burger">☰</button><span class="logo">📊 Programme Excel – 3 niveaux</span><span class="tag">ECE · Qualiopi · TOSA</span></header>
+<div class="layout">
+<nav id="menu">
+<div class="grp">Parcours</div>
+<a href="#top">Vue d'ensemble</a>
+<div class="grp">Niveaux</div>
+<a href="#n1">1 · Initiation (7h)</a>
+<a href="#n2">2 · Perfectionnement (14h)</a>
+<a href="#n3">3 · Expert (21h)</a>
+<div class="grp">Pilotage</div>
+<a href="#peda">Pédagogie & évaluation</a>
+<a href="#cert">Certification TOSA</a>
+</nav>
+<main>
+<div class="hero" id="top">
+<h1>Programme de formation Microsoft Excel</h1>
+<p>Initiation → Perfectionnement → Expert · Progression certifiante TOSA · Présentiel à Malijai</p>
+<div class="badges"><span>🏅 Qualiopi</span><span>🎫 TOSA inclus</span><span>👥 Groupe ≤ 6</span><span>🎫 100 % CPF</span></div>
+</div>
+
+<div class="overview">
+<div class="ov b"><div class="lvl">Niveau 1</div><h3>Initiation</h3><div class="meta">⏱️ 7h (1 jour) · 🎯 Score TOSA 351–550<br>Se repérer, saisir et calculer les bases</div></div>
+<div class="ov i"><div class="lvl">Niveau 2</div><h3>Perfectionnement</h3><div class="meta">⏱️ 14h (2 jours) · 🎯 Score TOSA 551–780<br>Fonctions conditionnelles, tris, graphiques</div></div>
+<div class="ov a"><div class="lvl">Niveau 3</div><h3>Expert</h3><div class="meta">⏱️ 21h (3 jours) · 🎯 Score TOSA 781–1000<br>Recherche, TCD, liaisons & sécurisation</div></div>
+</div>
+
+<!-- NIVEAU 1 -->
+<section id="n1" class="l1 open"><div class="sec-head"><div class="num">1</div><h2>Niveau Initiation – Les fondamentaux du tableur</h2><span class="chev">▾</span></div>
+<div class="sec-body"><div class="sec-inner">
+<div class="meta-row"><span class="pill">Durée <b>7h</b> (1 jour)</span><span class="pill">Prérequis <b>Windows de base</b></span><span class="pill">Public <b>Tous niveaux</b></span><span class="pill">Tarif <b>590 € HT</b></span></div>
+<div class="box"><b>Objectif général :</b> se repérer dans un classeur, concevoir un tableau simple et réaliser les calculs de base en autonomie.</div>
+<h4 class="mod">Module 1 · Se repérer dans une feuille de calcul</h4>
+<ul><li>Identifier rubans, barre d'accès rapide et barre d'état</li><li>Comprendre les concepts : cellule, classeur, onglet</li><li>Saisir, déplacer, effacer et modifier des cellules</li></ul>
+<h4 class="mod">Module 2 · Concevoir et présenter un tableau simple</h4>
+<ul><li>Formater les cellules : bordures, polices, couleurs</li><li>Ajuster lignes et colonnes, insérer / supprimer / masquer</li><li>Appliquer les formats numériques (devise, date, pourcentage)</li><li>Fusionner des cellules et renvoyer à la ligne</li><li>Utiliser les thèmes et styles de tableau</li></ul>
+<h4 class="mod">Module 3 · Calculer avec Excel</h4>
+<ul><li>Saisir une formule de calcul</li><li>Effectuer une somme en ligne / colonne</li><li>Utiliser les fonctions statistiques : MIN, MAX, MOYENNE</li><li>Calculer des pourcentages</li><li>Distinguer référence relative et absolue</li><li>Faciliter les calculs : recopie incrémentée, coller avec liaison</li></ul>
+<div class="box"><b>✅ Évaluation :</b> exercices guidés + quiz de positionnement. <b>Livrable :</b> un tableau de suivi de dépenses avec totaux et pourcentages.</div>
+</div></div></section>
+
+<!-- NIVEAU 2 -->
+<section id="n2" class="l2"><div class="sec-head"><div class="num">2</div><h2>Niveau Perfectionnement – Analyser et présenter</h2><span class="chev">▾</span></div>
+<div class="sec-body"><div class="sec-inner">
+<div class="meta-row"><span class="pill">Durée <b>14h</b> (2 jours)</span><span class="pill">Prérequis <b>Niveau Initiation</b></span><span class="pill">Public <b>Utilisateurs réguliers</b></span><span class="pill">Tarif <b>1 100 € HT</b></span></div>
+<div class="box"><b>Objectif général :</b> structurer des feuilles, exploiter les fonctions conditionnelles, trier, filtrer et représenter les données par des graphiques.</div>
+<h4 class="mod">Module 1 · Gérer les feuilles de calcul</h4>
+<ul><li>Créer, nommer et colorer un onglet</li><li>Insérer, supprimer, masquer une feuille</li><li>Utiliser la notion de groupe de travail</li></ul>
+<h4 class="mod">Module 2 · Imprimer et paramétrer les impressions</h4>
+<ul><li>Définir mise en page et zone d'impression</li><li>Réaliser un aperçu et ajuster automatiquement</li><li>Gérer les sauts de page, en-têtes et pieds de page</li></ul>
+<h4 class="mod">Module 3 · Concevoir des graphiques simples</h4>
+<ul><li>Sélectionner les données source</li><li>Choisir et modifier le type de graphique</li><li>Mettre en forme titres, légendes et axes</li></ul>
+<h4 class="mod">Module 4 · Utiliser les tris et filtres</h4>
+<ul><li>Trier une base (critères et niveaux de tri)</li><li>Utiliser les filtres automatiques</li><li>Filtrer par segments, critères ou couleurs</li></ul>
+<h4 class="mod">Module 5 · Fonctions conditionnelles</h4>
+<ul><li>Utiliser les fonctions SI, SI imbriqués, ET, OU</li><li>Exploiter SOMME.SI et NB.SI à des fins statistiques</li><li>Appliquer la mise en forme conditionnelle</li></ul>
+<div class="box"><b>✅ Évaluation :</b> étude de cas fil rouge. <b>Livrable :</b> un tableau de bord commercial trié, filtré et illustré de graphiques.</div>
+</div></div></section>
+
+<!-- NIVEAU 3 -->
+<section id="n3" class="l3"><div class="sec-head"><div class="num">3</div><h2>Niveau Expert – Maîtriser et sécuriser les données</h2><span class="chev">▾</span></div>
+<div class="sec-body"><div class="sec-inner">
+<div class="meta-row"><span class="pill">Durée <b>21h</b> (3 jours)</span><span class="pill">Prérequis <b>Niveau Perfectionnement</b></span><span class="pill">Public <b>Utilisateurs confirmés</b></span><span class="pill">Tarif <b>1 500 € HT</b></span></div>
+<div class="box"><b>Objectif général :</b> automatiser les calculs avancés, rechercher et croiser les données, concevoir des tableaux croisés dynamiques et sécuriser les classeurs.</div>
+<h4 class="mod">Module 1 · Fonctions de base & méthodes de travail</h4>
+<ul><li>Automatiser les calculs et utiliser les cellules nommées</li><li>Maîtriser les références absolues / relatives</li><li>Gérer formats, recopies incrémentées et numérotations</li><li>Exploiter les fonctions date et heure</li></ul>
+<h4 class="mod">Module 2 · Maîtriser les fonctions de recherche</h4>
+<ul><li>Utiliser RECHERCHEV et RECHERCHEH</li><li>Maîtriser les fonctions INDEX et EQUIV</li></ul>
+<h4 class="mod">Module 3 · Gérer des bases de données</h4>
+<ul><li>Réaliser tris personnalisés et sous-totaux</li><li>Créer des listes déroulantes</li><li>Appliquer filtres avancés et conditionnels</li><li>Gérer doublons et valeurs vides</li><li>Effectuer des extractions multicritères</li></ul>
+<h4 class="mod">Module 4 · Concevoir des tableaux croisés dynamiques</h4>
+<ul><li>Créer et actualiser un TCD</li><li>Grouper, dissocier et filtrer les données</li><li>Créer des graphiques croisés dynamiques</li></ul>
+<h4 class="mod">Module 5 · Graphiques avancés</h4>
+<ul><li>Ajouter des séries de données</li><li>Réaliser des graphiques combinés</li></ul>
+<h4 class="mod">Module 6 · Lier et sécuriser les données</h4>
+<ul><li>Utiliser plages nommées et liaisons entre feuilles / classeurs</li><li>Protéger cellules, feuilles et classeur</li><li>Masquer des formules et des feuilles de calcul</li></ul>
+<div class="box"><b>✅ Évaluation :</b> projet certifiant de synthèse. <b>Livrable :</b> un classeur d'analyse complet (TCD + recherche + liaisons + protection).</div>
+</div></div></section>
+
+<!-- PÉDAGOGIE -->
+<section id="peda"><div class="sec-head"><div class="num" style="background:var(--grad);">🎓</div><h2>Pédagogie & évaluation</h2><span class="chev">▾</span></div>
+<div class="sec-body"><div class="sec-inner">
+<table><tr><th>Moment</th><th>Modalité</th><th>Outil</th></tr>
+<tr><td>Avant</td><td>Positionnement du niveau initial</td><td>Test d'entrée</td></tr>
+<tr><td>Pendant</td><td>Évaluation formative continue</td><td>Exercices, questionnement</td></tr>
+<tr><td>Fin</td><td>Évaluation sommative</td><td>Livrable + certification TOSA</td></tr>
+<tr><td>À froid</td><td>Mesure de l'impact en poste</td><td>Questionnaire</td></tr></table>
+<div class="box"><b>Méthode active :</b> apports théoriques brefs + pratique immédiate sur cas professionnels réels. Groupe limité à 6 pour un accompagnement individualisé.</div>
+</div></div></section>
+
+<!-- CERTIFICATION -->
+<section id="cert"><div class="sec-head"><div class="num" style="background:var(--grad);">🎫</div><h2>Certification TOSA Excel</h2><span class="chev">▾</span></div>
+<div class="sec-body"><div class="sec-inner">
+<div class="box"><b>Chaque niveau vise un score TOSA cible :</b> Initiation (351–550) · Perfectionnement (551–780) · Expert (781–1000). Certification incluse dans le tarif.</div>
+<table><tr><th>Niveau suivi</th><th>Score visé</th><th>Maîtrise attestée</th></tr>
+<tr><td>Initiation</td><td>351–550</td><td>Initié / Opérationnel</td></tr>
+<tr><td>Perfectionnement</td><td>551–780</td><td>Avancé</td></tr>
+<tr><td>Expert</td><td>781–1000</td><td>Expert / Maîtrise</td></tr></table>
+<div class="box"><b>📦 Parcours complet :</b> Pack Progression (Initiation + Perfectionnement + coaching) à <b>1 590 € HT</b>, soit −10 % vs achat séparé.</div>
+</div></div></section>
+
+</main>
+</div>
+<footer>Association ECE · Malijai · Alpes-de-Haute-Provence (04) · Programme Excel v1.0 · Novembre 2026</footer>
+<script>
+document.querySelectorAll('.sec-head').forEach(h=>{h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));});
+document.querySelectorAll('nav a').forEach(a=>{a.addEventListener('click',()=>{const t=document.querySelector(a.getAttribute('href'));if(t&&t.classList.contains('section'))t.classList.add('open');});});
+const b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',()=>m.classList.toggle('show'));
+const secs=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')];
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;const sc=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=sc+'%';
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<=120)cur='#'+s.id;});
+  links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===cur));
+});
+document.body.classList.add('js');
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('inview');io.unobserve(en.target);}});},{threshold:.08});
+document.querySelectorAll('section').forEach(function(s){io.observe(s);});
+}else{
+document.querySelectorAll('section').forEach(function(s){s.classList.add('inview');});
+}
+</script>
+</body>
+</html>
